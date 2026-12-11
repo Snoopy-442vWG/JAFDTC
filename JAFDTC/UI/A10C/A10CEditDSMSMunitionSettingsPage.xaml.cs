@@ -246,27 +246,10 @@ namespace JAFDTC.UI.A10C
             bool isNotLinked = !Config.IsLinked(SystemTag);
             Utilities.SetEnableState(uiMuniBtnReset, isNotLinked && !newSettings.IsDefault);
 
-            // Z diagram image for Battle Book profiles
-            BattleBookProfile bbSelected = string.IsNullOrEmpty(_selectedProfileName) ? null
-                : BattleBookProfiles.ForMunition(selectedMunition.ID).FirstOrDefault(bb => bb.Name == _selectedProfileName);
-            string zsledPath = (bbSelected != null)
-                ? System.IO.Path.Combine(AppContext.BaseDirectory, "Images", "zsled", bbSelected.ImageFile) : null;
-            if ((zsledPath != null) && System.IO.File.Exists(zsledPath))
-            {
-                uiImageZSled.Source = new BitmapImage(new Uri(zsledPath));
-                uiImageZSled.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                uiImageZSled.Source = null;
-                uiImageZSled.Visibility = Visibility.Collapsed;
-            }
-
             // profile selection controls
             bool isCustom = !string.IsNullOrEmpty(_selectedProfileName);
             uiBtnNewProfile.IsEnabled = isNotLinked;
             uiBtnDeleteProfile.IsEnabled = isNotLinked && isCustom;
-            uiComboBattleBook.IsEnabled = isNotLinked && (uiComboBattleBook.Items.Count > 0);
         }
 
         private void SetLabelColorMatchingControlEnabledState(TextBlock[] labels, Control control)
@@ -374,7 +357,7 @@ namespace JAFDTC.UI.A10C
         }
 
         /// <summary>
-        /// rebuild the contents of the profile selection and Battle Book dropdowns for the munition, selecting the
+        /// rebuild the contents of the profile selection dropdown for the munition, selecting the
         /// current profile.
         /// </summary>
         private void RebuildProfileLists(A10CMunition munition)
@@ -387,9 +370,6 @@ namespace JAFDTC.UI.A10C
             uiComboProfile.ItemsSource = items;
             int index = string.IsNullOrEmpty(_selectedProfileName) ? 0 : (_profileListNames.IndexOf(_selectedProfileName) + 1);
             uiComboProfile.SelectedIndex = (index > 0) ? index : 0;
-
-            uiComboBattleBook.ItemsSource = BattleBookProfiles.ForMunition(munition.ID);
-            uiComboBattleBook.SelectedIndex = -1;
 
             _isProfileListRebuilding = false;
         }
@@ -415,33 +395,6 @@ namespace JAFDTC.UI.A10C
             string name = (index == 0) ? null : _profileListNames[index - 1];
             if (name != _selectedProfileName)
                 SelectProfile(munition, name);
-        }
-
-        private async void ComboBattleBook_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (_isProfileListRebuilding || !IsMunitionSelectionValid(out A10CMunition munition))
-                return;
-            if (uiComboBattleBook.SelectedItem is BattleBookProfile bbProfile)
-            {
-                if (!DSMSConfig.HasCustomProfile(munition, bbProfile.Name))
-                {
-                    ContentDialogResult result = await Utilities.Message2BDialog(Content.XamlRoot, "Add Battle Book Profile?",
-                        $"Add the profile \"{bbProfile.Name}\" to this configuration? It will be created on the jet at upload.", "Add");
-                    if (result != ContentDialogResult.Primary)
-                    {
-                        _isProfileListRebuilding = true;
-                        uiComboBattleBook.SelectedIndex = -1;
-                        _isProfileListRebuilding = false;
-                        return;
-                    }
-                    MunitionSettings seed = new MunitionSettings(munition);
-                    bbProfile.ApplyTo(seed);
-                    DSMSConfig.AddCustomProfile(munition, bbProfile.Name, seed);
-                    Config.Save(this, SystemTag);
-                }
-                SelectProfile(munition, bbProfile.Name);
-                UpdateNonDefaultMunitionIcons();
-            }
         }
 
         /// <summary>

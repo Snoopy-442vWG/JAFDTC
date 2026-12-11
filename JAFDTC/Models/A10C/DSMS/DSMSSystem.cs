@@ -303,6 +303,61 @@ namespace JAFDTC.Models.A10C.DSMS
             }
         }
 
+        /// <summary>
+        /// merge the contents of other into this instance without overwriting anything that is already set here.
+        /// this is what linking a DSMS to another configuration does (for example, linking to a configuration
+        /// imported from DART): the other configuration's custom profiles and non-default munition settings are
+        /// added, but profiles and settings that already exist in this configuration are left alone.
+        ///
+        ///   - custom profiles are added only if this instance does not already have a profile with the same key
+        ///     or use the same profile name (profile names are shared across all munitions on the jet).
+        ///   - munition settings are copied only if the other instance's settings are not the defaults and this
+        ///     instance's settings for the munition are still the defaults.
+        ///   - laser code and profile order are copied only if this instance has not changed them.
+        ///
+        /// nothing is ever removed from this instance.
+        /// </summary>
+        public void MergeFrom(DSMSSystem other)
+        {
+            if ((other == null) || ReferenceEquals(other, this))
+                return;
+
+            if (IsLaserCodeDefault && !other.IsLaserCodeDefault)
+                LaserCode = other.LaserCode;
+
+            if (IsProfileOrderDefault && !other.IsProfileOrderDefault)
+            {
+                ProfileOrder = new List<int>(other.ProfileOrder);
+                _orderedProfilePositions = null;
+            }
+
+            List<A10CMunition> munitions = A10CMunition.GetMunitions();
+            foreach (KeyValuePair<int, MunitionSettings> kv in other._munitionSettingMap)
+            {
+                A10CMunition munition = munitions.FirstOrDefault(m => m.ID == kv.Key);
+                if ((munition == null) || kv.Value.IsDefault)
+                    continue;
+                MunitionSettings mine = GetMunitionSettings(munition);
+                if (mine.IsDefault)
+                    mine.CopyFrom(kv.Value);
+            }
+
+            foreach (KeyValuePair<string, MunitionSettings> kv in other._customProfileMap)
+            {
+                int sep = kv.Key.IndexOf('|');
+                if ((sep <= 0) || !int.TryParse(kv.Key.Substring(0, sep), out int munitionID))
+                    continue;
+                string name = kv.Key.Substring(sep + 1);
+                A10CMunition munition = munitions.FirstOrDefault(m => m.ID == munitionID);
+                if ((munition == null) || _customProfileMap.ContainsKey(kv.Key) || IsCustomProfileNameInUse(name) ||
+                    munitions.Any(m => m.Profile == name))
+                {
+                    continue;
+                }
+                AddCustomProfile(munition, name, kv.Value);
+            }
+        }
+
         // reset the instance to defaults
         public override void Reset()
         {

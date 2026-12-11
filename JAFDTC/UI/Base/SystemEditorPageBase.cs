@@ -506,6 +506,13 @@ namespace JAFDTC.UI.Base
                         continue;
 
                     // Don't re-set a text box with errors, because that will set it back to its pre-error value.
+                    //
+                    // Likewise, don't re-set a text box the user is typing in. The edit state does not have its text yet
+                    // (it is committed on lost focus), so a refresh queued by an earlier save (such as from the previous
+                    // field) would overwrite the text being typed with the old value.
+                    if (kv.Value.FocusState != FocusState.Unfocused)
+                        continue;
+
                     Utilities.SetTextBoxEnabledAndText(kv.Value, isEditable, true, (string)property.GetValue(editState));
                 }
 

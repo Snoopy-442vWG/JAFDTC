@@ -224,9 +224,6 @@
     <None Update="Images\bdu-50lgb.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Images\zsled\*.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Images\agm-65d.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

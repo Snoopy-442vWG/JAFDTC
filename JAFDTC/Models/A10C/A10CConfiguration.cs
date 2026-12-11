@@ -124,7 +124,7 @@ namespace JAFDTC.Models.A10C
             A10CConfiguration otherHawg = (A10CConfiguration)other;
             switch (systemTag)
             {
-                case DSMSSystem.SystemTag: DSMS = (DSMSSystem)otherHawg.DSMS.Clone(); break;
+                case DSMSSystem.SystemTag: DSMS.MergeFrom(otherHawg.DSMS); break;    // merge, never overwrite (442 vWG 1.5.4)
                 case HMCSSystem.SystemTag: HMCS = (HMCSSystem)otherHawg.HMCS.Clone(); break;
                 case IFFCCSystem.SystemTag: IFFCC = (IFFCCSystem)otherHawg.IFFCC.Clone(); break;
                 case MiscSystem.SystemTag: Misc = (MiscSystem)otherHawg.Misc.Clone(); break;

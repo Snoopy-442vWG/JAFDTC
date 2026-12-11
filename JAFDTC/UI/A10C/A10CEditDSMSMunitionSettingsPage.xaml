@@ -158,12 +158,7 @@ https://www.gnu.org/licenses/.
                       SelectionChanged="ComboProfile_SelectionChanged"
                       ToolTipService.ToolTip="Select the profile to edit: the jet's default profile for the munition or a custom profile"/>
             <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Margin="12,12,0,0" Orientation="Horizontal">
-                <ComboBox x:Name="uiComboBattleBook" Width="320" VerticalAlignment="Center"
-                          PlaceholderText="Add Battle Book profile..."
-                          DisplayMemberPath="Display"
-                          SelectionChanged="ComboBattleBook_SelectionChanged"
-                          ToolTipService.ToolTip="Add a profile from the v303 Battle Book Z diagrams and fill in its settings"/>
-                <Button Margin="12,0,0,0" x:Name="uiBtnNewProfile" Click="BtnNewProfile_Click"
+                <Button x:Name="uiBtnNewProfile" Click="BtnNewProfile_Click"
                         ToolTipService.ToolTip="Create a new custom profile with a name you choose">
                     New...
                 </Button>
@@ -172,11 +167,6 @@ https://www.gnu.org/licenses/.
                     Delete
                 </Button>
             </StackPanel>
-
-            <!-- Battle Book Z diagram for the selected profile -->
-            <Image Grid.Row="6" Grid.Column="2" Grid.RowSpan="12" Margin="240,12,12,0" x:Name="uiImageZSled"
-                   Width="400" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top"
-                   Visibility="Collapsed"/>
 
             <!-- Delivery Mode (CCIP/CCRP) -->
             <TextBlock Grid.Row="6" Grid.Column="0" Margin="12,12,0,0" x:Name="uiLabelDeliveryMode"
