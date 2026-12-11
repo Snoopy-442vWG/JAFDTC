@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+DartTheme.xaml : DART-style look for the 442 vWG build (light theme, navy and blue, green editable fields).
+
+Only theme resources are overridden here; no control templates, bindings, names, or code are changed, so every
+page keeps working exactly as before. To go back to the stock look, remove this dictionary (and RequestedTheme)
+from App.xaml.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="SystemAccentColor">#FF1A66CC</Color>
+            <Color x:Key="SystemAccentColorLight1">#FF3C83E0</Color>
+            <Color x:Key="SystemAccentColorLight2">#FF6D9BE0</Color>
+            <Color x:Key="SystemAccentColorLight3">#FF9BBBEA</Color>
+            <Color x:Key="SystemAccentColorDark1">#FF1555AB</Color>
+            <Color x:Key="SystemAccentColorDark2">#FF0F4AA0</Color>
+            <Color x:Key="SystemAccentColorDark3">#FF0A1F5C</Color>
+            <Color x:Key="TextFillColorPrimary">#FF0A1F44</Color>
+            <Color x:Key="TextFillColorSecondary">#FF374151</Color>
+            <Color x:Key="TextFillColorTertiary">#FF4B5563</Color>
+            <Color x:Key="TextFillColorDisabled">#FF6B7280</Color>
+            <Color x:Key="SolidBackgroundFillColorBase">#FFE6ECF5</Color>
+            <Color x:Key="SolidBackgroundFillColorSecondary">#FFDCE4F0</Color>
+            <Color x:Key="SolidBackgroundFillColorTertiary">#FFF4F6FA</Color>
+            <Color x:Key="LayerFillColorDefault">#FFFFFFFF</Color>
+            <Color x:Key="CardBackgroundFillColorDefault">#FFFFFFFF</Color>
+            <Color x:Key="DividerStrokeColorDefault">#FF9AA5B8</Color>
+            <Color x:Key="ControlStrokeColorDefault">#FF6B7280</Color>
+
+            <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FFE6ECF5"/>
+            <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="#FFF4F6FA"/>
+            <SolidColorBrush x:Key="ButtonBackground" Color="#FFF3F4F6"/>
+            <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FFE5E7EB"/>
+            <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FFD1D5DB"/>
+            <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#FFE5E7EB"/>
+            <SolidColorBrush x:Key="ButtonForeground" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="ButtonBorderBrush" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#FFB6BDC9"/>
+            <SolidColorBrush x:Key="AccentButtonBackground" Color="#FF1A66CC"/>
+            <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#FF1555AB"/>
+            <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#FF0F4AA0"/>
+            <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#FFB6BDC9"/>
+            <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#FF0F4AA0"/>
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#FF0F4AA0"/>
+            <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="#FF0A1F5C"/>
+            <SolidColorBrush x:Key="TextControlBackground" Color="#FF1FD11F"/>
+            <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FF3EE03E"/>
+            <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFA8F5A8"/>
+            <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#FFE5E7EB"/>
+            <SolidColorBrush x:Key="TextControlForeground" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="TextControlBorderBrush" Color="#FF0D8F12"/>
+            <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#FF0A6B0E"/>
+            <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#FF1A66CC"/>
+            <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#FFB6BDC9"/>
+            <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#FF14561A"/>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#FF14561A"/>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#FF14561A"/>
+            <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="ComboBoxBackground" Color="#FF1FD11F"/>
+            <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#FF3EE03E"/>
+            <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#FFA8F5A8"/>
+            <SolidColorBrush x:Key="ComboBoxBackgroundFocused" Color="#FF1FD11F"/>
+            <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#FFE5E7EB"/>
+            <SolidColorBrush x:Key="ComboBoxForeground" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ComboBoxForegroundPointerOver" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ComboBoxForegroundPressed" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="#FF6B7280"/>
+            <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#FF0D8F12"/>
+            <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#FF0A6B0E"/>
+            <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="#FF1A66CC"/>
+            <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#FFB6BDC9"/>
+            <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ComboBoxEditableDropDownGlyphForeground" Color="#FF04230A"/>
+            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#FFE3ECFA"/>
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FFCFE2FB"/>
+            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FFBCD6F8"/>
+            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FFCFE2FB"/>
+            <SolidColorBrush x:Key="ListViewItemForeground" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF1A66CC"/>
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#FFE3ECFA"/>
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#FFCFE2FB"/>
+            <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#FFBCD6F8"/>
+            <SolidColorBrush x:Key="ComboBoxItemSelectionIndicatorBrush" Color="#FF1A66CC"/>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
