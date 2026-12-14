@@ -69,7 +69,11 @@ https://www.gnu.org/licenses/.
                                   Visibility="Collapsed"
                                   Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
-                        <Image Grid.Column="1" Margin="0,4,0,4" Source="{x:Bind ImageFullPath}" VerticalAlignment="Center"/>
+                        <Ellipse Grid.Column="1" Width="42" Height="42" Margin="0,2,0,2" VerticalAlignment="Center" Stroke="#FF1A66CC" StrokeThickness="2">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{x:Bind ImageFullPath}" Stretch="UniformToFill"/>
+                            </Ellipse.Fill>
+                        </Ellipse>
                         <TextBlock Grid.Column="2" Text="{x:Bind Name}" VerticalAlignment="Center" 
                                    Style="{ThemeResource EditorParamStaticTextBlockStyle}" 
                                    Margin="6,0,0,0" />

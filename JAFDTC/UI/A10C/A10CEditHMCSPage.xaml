@@ -170,6 +170,7 @@ https://www.gnu.org/licenses/.
 
         <ScrollView Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Center" 
                     Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush }" Margin="0,12,0,24"
+                    VerticalScrollBarVisibility="Visible"
                     Name="uiSettingsScrollView">
             <Grid Name="uiSettingsGrid" Margin="0,0,24,0">
                 <Grid.ColumnDefinitions>
