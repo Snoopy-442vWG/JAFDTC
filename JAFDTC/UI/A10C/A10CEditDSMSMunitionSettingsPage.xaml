@@ -115,10 +115,10 @@ https://www.gnu.org/licenses/.
 
             <!-- Munition Settings (Common)
               -->
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Common Munition Settings:
-            </TextBlock>
+            <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                    Style="{StaticResource DartSectionTab}">
+                <TextBlock Style="{StaticResource DartSectionTabText}">COMMON MUNITION SETTINGS</TextBlock>
+            </Border>
 
             <!-- Laser Settings -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" x:Name="uiLabelLaserCode"
@@ -137,10 +137,10 @@ https://www.gnu.org/licenses/.
 
             <!-- Munition Settings (Selected)
               -->
-            <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Selected Munition Settings:
-            </TextBlock>
+            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,24,0,0"
+                    Style="{StaticResource DartSectionTab}">
+                <TextBlock Style="{StaticResource DartSectionTabText}">SELECTED MUNITION SETTINGS</TextBlock>
+            </Border>
             <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Margin="0,12,0,0" x:Name="uiTextMuniDesc"
                        HorizontalAlignment="Stretch"
                        Style="{StaticResource TableHeaderTextStyle}">

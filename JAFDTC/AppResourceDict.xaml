@@ -5,6 +5,22 @@
 
     <!-- style for table header text
       -->
+    <!-- 442 vWG: DART-style black section-header tab -->
+    <Style x:Key="DartSectionTab" TargetType="Border">
+        <Setter Property="Background" Value="#FF0B0B0B"/>
+        <Setter Property="Padding" Value="14,3,16,3"/>
+        <Setter Property="CornerRadius" Value="0"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="DartSectionTabText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="CharacterSpacing" Value="90"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
     <Style x:Key="TableHeaderTextStyle" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource TextFillColorTertiary}"/>
         <Setter Property="FontStyle" Value="Italic"/>
