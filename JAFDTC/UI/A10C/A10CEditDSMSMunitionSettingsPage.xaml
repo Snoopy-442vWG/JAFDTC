@@ -47,9 +47,14 @@ https://www.gnu.org/licenses/.
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
+        <InfoBar Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,8"
+                 IsOpen="True" IsClosable="False" Severity="Informational"
+                 Title="Green fields are editable"
+                 Message="Edit any green field; changes are written to the tape when you press Load Tape to Jet."/>
+
         <!-- Munition Selection
           -->
-        <ListView Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" x:Name="uiComboMunition" Margin="0,0,0,8"
+        <ListView Grid.Row="1" Grid.Column="0" x:Name="uiComboMunition" Margin="0,0,0,8"
                   ItemsSource="{x:Bind _munitions}" SelectionMode="Single"
                   SelectionChanged="ComboMunition_SelectionChanged"
                   ToolTipService.ToolTip="Select munition to alter settings">
@@ -84,7 +89,7 @@ https://www.gnu.org/licenses/.
 
         <!-- Munition Settings
           -->
-        <ScrollViewer Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2"
+        <ScrollViewer Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
                       VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto"
                       VerticalScrollMode="Enabled" HorizontalScrollMode="Enabled">
         <Grid Margin="12,0,16,0" HorizontalAlignment="Stretch">

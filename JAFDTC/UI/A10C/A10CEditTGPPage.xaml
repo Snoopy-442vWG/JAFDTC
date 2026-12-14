@@ -115,7 +115,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboLaserDesignatorMode"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select designator"
+                      ToolTipService.ToolTip="Which designator the pod fires: laser (LSR), IR pointer (IR), or both (BTH)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="LaserDesignator">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -151,7 +151,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboVideoMode"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select video mode"
+                      ToolTipService.ToolTip="TGP video mode: CCD day TV, white-hot IR, or black-hot IR"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="VideoMode">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -171,7 +171,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboCoordDisplay"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select coordinate display"
+                      ToolTipService.ToolTip="Coordinate format shown in the TGP (lat/long, MGRS, or off)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="CoordDisplay">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -191,7 +191,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboYardstick"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select coordinate display"
+                      ToolTipService.ToolTip="Yardstick distance units for TGP range readouts (metric or US)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="Yardstick">
                 <ComboBox.Items>
                     <!-- Must match enum order -->

@@ -74,6 +74,7 @@ https://www.gnu.org/licenses/.
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -81,16 +82,22 @@ https://www.gnu.org/licenses/.
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+
+        <InfoBar Grid.Row="0" Margin="12,4,12,8"
+                 IsOpen="True" IsClosable="False" Severity="Informational"
+                 Title="Green fields are editable"
+                 Message="Edit any green field; changes are written to the tape when you press Load Tape to Jet."/>
+
         <!-- DART white cards -->
-        <Border Style="{StaticResource DartCard}" Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Margin="12,0,12,8"/>
-        <Border Style="{StaticResource DartCard}" Grid.Row="3" Grid.Column="0" Margin="12,8,12,12"/>
+        <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="2" Grid.Column="0" Margin="12,0,12,8"/>
+        <Border Style="{StaticResource DartCard}" Grid.Row="4" Grid.Column="0" Margin="12,8,12,12"/>
 
         <!--
         ===============================================================================================================
         row 0 : profile editor selection
         ===============================================================================================================
         -->
-        <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
             <ComboBox Margin="24,12,0,6" Width="200"
                       x:Name="uiComboEditProfile"
                       SelectionChanged="uiComboEditProfile_SelectionChanged"
@@ -166,9 +173,9 @@ https://www.gnu.org/licenses/.
         rows 1 and 2 : profile settings
         ===============================================================================================================
         -->
-        <Border Grid.Row="1" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">PROFILE-SPECIFIC SETTINGS</TextBlock></Border>
+        <Border Grid.Row="2" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">PROFILE-SPECIFIC SETTINGS</TextBlock></Border>
 
-        <ScrollView Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Center" 
+        <ScrollView Grid.Row="3" VerticalAlignment="Stretch" HorizontalAlignment="Center" 
                     Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush }" Margin="0,12,0,24"
                     VerticalScrollBarVisibility="Visible"
                     Name="uiSettingsScrollView">
@@ -459,7 +466,7 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
 
-        <Grid Grid.Row="3">
+        <Grid Grid.Row="4">
             <Grid.RowDefinitions>
                 <RowDefinition/>
                 <RowDefinition/>
@@ -499,7 +506,7 @@ https://www.gnu.org/licenses/.
         row 4: link / reset
         ===============================================================================================================
         -->
-        <controls:LinkResetBtnsControl x:Name="uiCtlLinkResetBtns" Grid.Row="4"/>
+        <controls:LinkResetBtnsControl x:Name="uiCtlLinkResetBtns" Grid.Row="5"/>
 
     </Grid>
 </base:SystemEditorPageBase>

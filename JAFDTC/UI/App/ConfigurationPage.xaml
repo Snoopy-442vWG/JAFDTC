@@ -87,6 +87,10 @@ https://www.gnu.org/licenses/.
         <!-- brush for icons for editors without changes -->
         <SolidColorBrush x:Key="ItemDisabled" Color="#80DBE7FB"/>
 
+        <!-- Load-to-Jet pill fill, enabled vs disabled -->
+        <SolidColorBrush x:Key="LoadJetFillEnabled" Color="#FF1A66CC"/>
+        <SolidColorBrush x:Key="LoadJetFillDisabled" Color="#FF3A4556"/>
+
 
         <!-- DART-style gradient brushes (Stage 1) -->
         <LinearGradientBrush x:Key="DartHeaderBrush" StartPoint="0,0" EndPoint="1,0">
@@ -273,7 +277,7 @@ https://www.gnu.org/licenses/.
                             <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                         </ListView.Resources>
                         <ListView.Items>
-                            <Border Background="#FF1A66CC" CornerRadius="6" Padding="10,6" Margin="8,2,8,2">
+                            <Border x:Name="uiBorderLoadToJet" Background="{StaticResource LoadJetFillEnabled}" CornerRadius="6" Padding="10,6" Margin="8,2,8,2">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>

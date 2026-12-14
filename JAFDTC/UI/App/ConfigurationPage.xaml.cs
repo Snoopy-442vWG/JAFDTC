@@ -220,6 +220,7 @@ namespace JAFDTC.UI.App
                 uiIconLoadToJet.Glyph = "\xE709";
                 uiIconLoadToJet.Foreground = (SolidColorBrush)Resources["ItemEnabled"];
                 uiTextLoadToJet.Foreground = (SolidColorBrush)Resources["ItemEnabled"];
+                uiBorderLoadToJet.Background = (SolidColorBrush)Resources["LoadJetFillEnabled"];
             }
             else
             {
@@ -227,6 +228,7 @@ namespace JAFDTC.UI.App
                 uiIconLoadToJet.Glyph = (CurApp.IsDCSUploadInFlight) ? "\xEB4C" : "\xE709";
                 uiIconLoadToJet.Foreground = (SolidColorBrush)Resources["ItemDisabled"];
                 uiTextLoadToJet.Foreground = (SolidColorBrush)Resources["ItemDisabled"];
+                uiBorderLoadToJet.Background = (SolidColorBrush)Resources["LoadJetFillDisabled"];
             }
         }
 

@@ -399,6 +399,10 @@ namespace JAFDTC.UI.App
                     uiBarBtnExport.IsEnabled = isEnabled;
                     uiBarBtnLoadJet.IsEnabled = (isEnabled && CurApp.IsDCSAvailable && isJetMatched && 
                                                  !CurApp.IsDCSUploadInFlight);
+                    if (uiBarBtnLoadJet.IsEnabled)
+                        uiBarBtnLoadJet.Foreground = (SolidColorBrush)Resources["LoadJetFgEnabled"];
+                    else
+                        uiBarBtnLoadJet.ClearValue(Microsoft.UI.Xaml.Controls.Control.ForegroundProperty);
                     uiBarBtnLoadJetIcon.Glyph = (CurApp.IsDCSUploadInFlight) ? "\xEB4C" : "\xE709";
                     uiBarBtnFocusDCS.IsEnabled = CurApp.IsDCSAvailable;
                     IsRebuildPending = false;
