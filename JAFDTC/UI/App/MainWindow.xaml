@@ -67,7 +67,7 @@ https://www.gnu.org/licenses/.
                     <TextBlock FontSize="13" FontStyle="Italic" Foreground="#FFD6E3FA" Margin="0,2,0,0">442nd Virtual Wing</TextBlock>
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <TextBlock Foreground="#FF0B0B0B" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Right">v1.5.4</TextBlock>
+                    <TextBlock Foreground="#FF0B0B0B" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Right">v1.6.0</TextBlock>
                     <AutoSuggestBox Width="300" x:Name="uiAppConfigFilterBox" Margin="0,8,0,0"
                                     VerticalAlignment="Center"
                                     PlaceholderText="Filter configurations by name"

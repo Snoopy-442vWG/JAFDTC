@@ -63,8 +63,8 @@ namespace JAFDTC
 
         public static readonly JsonSerializerOptions JSONOptions = new() { WriteIndented = true };
 
-        public const string VersionJAFDTC = "v1.5.4";              // current version
+        public const string VersionJAFDTC = "v1.6.0";              // current version
 
-        public const string BuildJAFDTC = "version 1.5.4 of 11-Dec-26 (442 vWG build)";
+        public const string BuildJAFDTC = "version 1.6.0 of 14-Dec-26 (442 vWG build)";
     }
 }
