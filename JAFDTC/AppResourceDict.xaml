@@ -6,12 +6,25 @@
     <!-- style for table header text
       -->
     <!-- 442 vWG: DART-style black section-header tab -->
+    <!-- 442 vWG: DART-style white card panel -->
+    <Style x:Key="DartCard" TargetType="Border">
+        <Setter Property="Background" Value="#FFF7F7F7"/>
+        <Setter Property="BorderBrush" Value="#FFAEAEAE"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+
     <Style x:Key="DartSectionTab" TargetType="Border">
         <Setter Property="Background" Value="#FF0B0B0B"/>
-        <Setter Property="Padding" Value="14,3,16,3"/>
+        <Setter Property="Padding" Value="16,3,24,3"/>
         <Setter Property="CornerRadius" Value="0"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <CompositeTransform SkewX="-14"/>
+            </Setter.Value>
+        </Setter>
     </Style>
     <Style x:Key="DartSectionTabText" TargetType="TextBlock">
         <Setter Property="Foreground" Value="White"/>
@@ -19,6 +32,11 @@
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="CharacterSpacing" Value="90"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <CompositeTransform SkewX="14"/>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <Style x:Key="TableHeaderTextStyle" TargetType="TextBlock">
