@@ -161,6 +161,10 @@ namespace JAFDTC.UI.App
 
             ExtendsContentIntoTitleBar = true;
             AppWindow.TitleBar.PreferredHeightOption = Microsoft.UI.Windowing.TitleBarHeightOption.Tall;
+            AppWindow.TitleBar.ButtonForegroundColor = Microsoft.UI.Colors.Black;
+            AppWindow.TitleBar.ButtonHoverForegroundColor = Microsoft.UI.Colors.Black;
+            AppWindow.TitleBar.ButtonPressedForegroundColor = Microsoft.UI.Colors.Black;
+            AppWindow.TitleBar.ButtonInactiveForegroundColor = Microsoft.UI.Colors.DimGray;
 
             Closed += MainWindow_Closed;
             SizeChanged += MainWindow_SizeChanged;
