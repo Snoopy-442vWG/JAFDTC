@@ -739,7 +739,16 @@ namespace JAFDTC.UI.App
                              $"On borrowed time until ED releases their native solution (2 weeks!)...\n" +
                              $"\n" +
                              $"A Raven & fizzle & Rage / 51st VFW fork / 442 vWG fork by Snoopy";
-            await Utilities.Message1BDialog(Content.XamlRoot, $"JAFDTC {Settings.VersionJAFDTC}", content);
+            ContentDialog dialog = new()
+            {
+                XamlRoot = Content.XamlRoot,
+                Title = $"JAFDTC {Settings.VersionJAFDTC}",
+                Content = content,
+                PrimaryButtonText = "OK",
+                DefaultButton = ContentDialogButton.Primary,
+                Background = new SolidColorBrush(Microsoft.UI.Colors.Gray)
+            };
+            await dialog.ShowAsync(ContentDialogPlacement.Popup);
         }
 
         // ---- configuration list ------------------------------------------------------------------------------------
