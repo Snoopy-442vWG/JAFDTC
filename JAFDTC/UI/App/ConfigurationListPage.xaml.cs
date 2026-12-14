@@ -127,6 +127,14 @@ namespace JAFDTC.UI.App
             TextBlock item = (TextBlock)uiBarComboAirframe.Items[Settings.LastAirframeSelection];
             CurAirframe = (AirframeTypes)int.Parse((string)item.Tag);
 
+            // F-16C is soft-hidden for 1.6.0; if a saved selection resolves to it, fall back to the A-10C.
+            if (CurAirframe == AirframeTypes.F16C)
+            {
+                Settings.LastAirframeSelection = 0;
+                item = (TextBlock)uiBarComboAirframe.Items[0];
+                CurAirframe = (AirframeTypes)int.Parse((string)item.Tag);
+            }
+
             ConfigList = new ConfigurationList(CurAirframe);
 
             if (!string.IsNullOrEmpty(Settings.LastConfigFilenameSelection))
