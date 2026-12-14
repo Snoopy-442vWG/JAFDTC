@@ -52,6 +52,10 @@ https://www.gnu.org/licenses/.
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- DART white cards -->
+        <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="2" Margin="12,12,12,8"/>
+        <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="2" Margin="12,12,12,8"/>
+
         <!--
         ===============================================================================================================
         loadout
