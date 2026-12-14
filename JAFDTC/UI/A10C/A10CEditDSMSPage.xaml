@@ -41,7 +41,7 @@ https://www.gnu.org/licenses/.
                     <FontIcon Grid.Column="0"
                                   x:Name="uiIconMunitionTab"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                     <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -59,7 +59,7 @@ https://www.gnu.org/licenses/.
                     <FontIcon Grid.Column="0"
                                   x:Name="uiIconProfileTab"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                     <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">

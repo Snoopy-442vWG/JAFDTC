@@ -97,7 +97,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiStationSelectItem2Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -111,7 +111,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiStationSelectItem3Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -125,7 +125,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiStationSelectItem7Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -139,7 +139,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiStationSelectItem8Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -207,7 +207,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem0Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem0Text"
                                    VerticalAlignment="Center">
@@ -221,7 +221,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem1Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem1Text"
                                    VerticalAlignment="Center">
@@ -235,7 +235,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem2Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem2Text"
                                    VerticalAlignment="Center">
@@ -249,7 +249,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem3Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem3Text"
                                    VerticalAlignment="Center">
@@ -263,7 +263,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem4Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem4Text"
                                    VerticalAlignment="Center">
@@ -277,7 +277,7 @@ https://www.gnu.org/licenses/.
                         </Grid.ColumnDefinitions>
                         <FontIcon Grid.Column="0" x:Name="uiProgSelectItem5Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" x:Name="uiProgSelectItem5Text"
                                    VerticalAlignment="Center">

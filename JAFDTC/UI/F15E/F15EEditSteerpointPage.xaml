@@ -332,7 +332,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem1Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem1Text"
@@ -345,7 +345,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem2Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem2Text"
@@ -358,7 +358,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem3Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem3Text"
@@ -371,7 +371,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem4Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem4Text"
@@ -384,7 +384,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem5Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem5Text"
@@ -397,7 +397,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem6Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                        x:Name="uiRfptSelectItem6Text"
@@ -410,7 +410,7 @@ https://www.gnu.org/licenses/.
                             </Grid.ColumnDefinitions>
                             <FontIcon Grid.Column="0" x:Name="uiRfptSelectItem7Icon"
                                       VerticalAlignment="Center"
-                                      Foreground="{ThemeResource SystemAccentColor}"
+                                      Foreground="{StaticResource ChangedDotBrush}"
                                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                             <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                         x:Name="uiRfptSelectItem7Text"

@@ -207,9 +207,9 @@ https://www.gnu.org/licenses/.
                             <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#40FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
                             <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                             <MenuFlyout x:Name="uiNavListEditorsCtxMenuFlyout">
                                 <MenuFlyout.Items>
@@ -243,9 +243,9 @@ https://www.gnu.org/licenses/.
                             <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#40FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
                             <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                         </ListView.Resources>
                     </ListView>
@@ -266,9 +266,9 @@ https://www.gnu.org/licenses/.
                             <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
                             <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#33FFFFFF"/>
-                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#40FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
                             <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                         </ListView.Resources>
                         <ListView.Items>

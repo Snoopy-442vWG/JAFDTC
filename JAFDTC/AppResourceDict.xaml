@@ -73,7 +73,10 @@
     Seems like there has to be a better way to do this, but I couldn't find it.
     -->
     <SolidColorBrush x:Key="WarningFieldBorderBrush" Color="Orange"/>
-    <SolidColorBrush x:Key="WarningFieldBackgroundBrush" Color="LightYellow"/>
+    <SolidColorBrush x:Key="WarningFieldBackgroundBrush" Color="LightYellow"/>
+
+    <!-- 442 vWG: green "has changes" indicator dot (DART look) -->
+    <SolidColorBrush x:Key="ChangedDotBrush" Color="#FF2EA043"/>
     <Style x:Key="WarningTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource EditorParamEditTextBoxStyle}">
         <Setter Property="Foreground" Value="{ThemeResource TextBoxForegroundThemeBrush}" />
         <Setter Property="Background" Value="{ThemeResource WarningFieldBackgroundBrush}" />

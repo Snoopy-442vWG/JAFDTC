@@ -67,7 +67,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0" Tag="icon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <Image Grid.Column="1" Margin="0,4,0,4" Source="{x:Bind ImageFullPath}" VerticalAlignment="Center"/>
                         <TextBlock Grid.Column="2" Text="{x:Bind Name}" VerticalAlignment="Center" 

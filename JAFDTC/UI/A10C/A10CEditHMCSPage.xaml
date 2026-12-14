@@ -103,7 +103,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile1SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -119,7 +119,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile2SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -135,7 +135,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile3SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
