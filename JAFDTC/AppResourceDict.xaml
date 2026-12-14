@@ -8,10 +8,10 @@
     <!-- 442 vWG: DART-style black section-header tab -->
     <!-- 442 vWG: DART-style white card panel -->
     <Style x:Key="DartCard" TargetType="Border">
-        <Setter Property="Background" Value="#FFF7F7F7"/>
-        <Setter Property="BorderBrush" Value="#FFAEAEAE"/>
+        <Setter Property="Background" Value="#FFC0C0C0"/>
+        <Setter Property="BorderBrush" Value="#FF101010"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="CornerRadius" Value="3"/>
     </Style>
 
     <Style x:Key="DartSectionTab" TargetType="Border">
@@ -22,7 +22,7 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="RenderTransform">
             <Setter.Value>
-                <CompositeTransform SkewX="-14"/>
+                <CompositeTransform SkewX="16"/>
             </Setter.Value>
         </Setter>
     </Style>
@@ -34,7 +34,7 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="RenderTransform">
             <Setter.Value>
-                <CompositeTransform SkewX="14"/>
+                <CompositeTransform SkewX="-16"/>
             </Setter.Value>
         </Setter>
     </Style>
