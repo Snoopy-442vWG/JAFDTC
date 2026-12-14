@@ -56,10 +56,7 @@ https://www.gnu.org/licenses/.
         -->
 
         <!-- base tape template -->
-        <TextBlock Grid.Row="0" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Kneeboard Template Package:
-        </TextBlock>
+        <Border Grid.Row="0" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">KNEEBOARD TEMPLATE PACKAGE</TextBlock></Border>
         <Grid Grid.Row="1" Margin="24,0,12,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -89,10 +86,7 @@ https://www.gnu.org/licenses/.
         </Grid>
 
         <!-- merged systems grid -->
-        <TextBlock Grid.Row="2" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Kneeboards to Generate:
-        </TextBlock>
+        <Border Grid.Row="2" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">KNEEBOARDS TO GENERATE</TextBlock></Border>
         <GridView Grid.Row="3" x:Name="uiGridSystemItems"
                   Margin="12,12,12,0" HorizontalAlignment="Center"
                   SelectionMode="None">
@@ -119,10 +113,7 @@ https://www.gnu.org/licenses/.
         </GridView>
 
         <!-- output -->
-        <TextBlock Grid.Row="4" Margin="12,-2,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Location to Save Kneeboards:
-        </TextBlock>
+        <Border Grid.Row="4" Margin="12,-2,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">LOCATION TO SAVE KNEEBOARDS</TextBlock></Border>
         <Grid Grid.Row="5" Margin="24,0,12,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -162,10 +153,7 @@ https://www.gnu.org/licenses/.
         </StackPanel>
 
         <!-- behavior -->
-        <TextBlock Grid.Row="7" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Behaviors:
-        </TextBlock>
+        <Border Grid.Row="7" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">BEHAVIORS</TextBlock></Border>
 
         <CheckBox Grid.Row="8" Tag="EnableRebuild" x:Name="uiCkbxEnableRebuild"
                   Margin="24,6,24,0" HorizontalAlignment="Left"

@@ -57,10 +57,7 @@ https://www.gnu.org/licenses/.
         -->
 
         <!-- base tape template -->
-        <TextBlock Grid.Row="0" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Base DTC Tape:
-        </TextBlock>
+        <Border Grid.Row="0" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">BASE DTC TAPE</TextBlock></Border>
         <Grid Grid.Row="1" Margin="24,0,12,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -90,10 +87,7 @@ https://www.gnu.org/licenses/.
         </Grid>
 
         <!-- merged systems grid -->
-        <TextBlock Grid.Row="2" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Systems to Merge:
-        </TextBlock>
+        <Border Grid.Row="2" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">SYSTEMS TO MERGE</TextBlock></Border>
         <GridView Grid.Row="3" x:Name="uiGridSystemItems"
                   Margin="12,12,12,0" HorizontalAlignment="Center"
                   SelectionMode="None">
@@ -129,10 +123,7 @@ https://www.gnu.org/licenses/.
         </StackPanel>
 
         <!-- output -->
-        <TextBlock Grid.Row="5" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Location to Save Merged DTC Tape:
-        </TextBlock>
+        <Border Grid.Row="5" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">LOCATION TO SAVE MERGED DTC TAPE</TextBlock></Border>
         <Grid Grid.Row="6" Margin="24,0,12,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -172,10 +163,7 @@ https://www.gnu.org/licenses/.
         </StackPanel>
 
         <!-- behavior -->
-        <TextBlock Grid.Row="8" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Behaviors:
-        </TextBlock>
+        <Border Grid.Row="8" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">BEHAVIORS</TextBlock></Border>
 
         <CheckBox Grid.Row="9" Tag="EnableRebuild" x:Name="uiCkbxEnableRebuild"
                   Margin="24,12,24,0" HorizontalAlignment="Left"

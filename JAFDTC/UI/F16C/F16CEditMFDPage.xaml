@@ -149,11 +149,7 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
         <StackPanel Grid.Row="1" Margin="0,24,0,0">
-            <TextBlock Margin="0,0,12,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}"
-                       VerticalAlignment="Center">
-                MFD Display Format to OSB Mapping:
-            </TextBlock>
+            <Border Margin="0,0,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">MFD DISPLAY FORMAT TO OSB MAPPING</TextBlock></Border>
         </StackPanel>
 
         <!--

@@ -45,10 +45,7 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
         <StackPanel Grid.Row="0">
-            <TextBlock Style="{StaticResource EditorTitleTextBlockStyle}"
-                       VerticalAlignment="Center">
-                HTS Threat Class Definitions:
-            </TextBlock>
+            <Border Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">HTS THREAT CLASS DEFINITIONS</TextBlock></Border>
         </StackPanel>
 
         <!--

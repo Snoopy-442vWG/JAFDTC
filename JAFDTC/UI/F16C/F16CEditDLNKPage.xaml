@@ -63,10 +63,7 @@ https://www.gnu.org/licenses/.
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Configuration Setup:
-            </TextBlock>
+            <Border Grid.Row="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">CONFIGURATION SETUP</TextBlock></Border>
 
             <CheckBox Grid.Row="1" Margin="12,6,0,0" x:Name="uiMsnCkbxLink"
                       IsChecked="{x:Bind EditDLNK.IsLinkedMission, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
@@ -86,10 +83,7 @@ https://www.gnu.org/licenses/.
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             
-            <TextBlock Grid.Row="0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Ownship Setup:
-            </TextBlock>
+            <Border Grid.Row="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">OWNSHIP SETUP</TextBlock></Border>
 
             <Grid Grid.Row="1" Margin="12,6,0,0">
                 <StackPanel Orientation="Horizontal">
@@ -151,10 +145,7 @@ https://www.gnu.org/licenses/.
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Team TNDL Programming:
-            </TextBlock>
+            <Border Grid.Row="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TEAM TNDL PROGRAMMING</TextBlock></Border>
 
             <Grid Grid.Row="1" Margin="12,6,16,0">
                 <Grid>

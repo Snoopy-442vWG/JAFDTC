@@ -57,10 +57,7 @@ https://www.gnu.org/licenses/.
         loadout
         ===============================================================================================================
         -->
-        <TextBlock Grid.Row="0" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            Loadout Information:
-        </TextBlock>
+        <Border Grid.Row="0" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">LOADOUT INFORMATION</TextBlock></Border>
         <Grid Grid.Row="1" Margin="24,4,12,0">
             <Grid>
                 <Grid.RowDefinitions>
@@ -88,10 +85,7 @@ https://www.gnu.org/licenses/.
         munition setup 
         ===============================================================================================================
         -->
-        <TextBlock Grid.Row="2" Margin="12,12,12,0"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            SMS Munition Configuration:
-        </TextBlock>
+        <Border Grid.Row="2" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">SMS MUNITION CONFIGURATION</TextBlock></Border>
         <Grid Grid.Row="3" Margin="16,0,0,0"
               HorizontalAlignment="Stretch">
             <Grid.RowDefinitions>

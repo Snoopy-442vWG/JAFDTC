@@ -87,10 +87,7 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
         <StackPanel Grid.Row="1" Margin="12,24,12,0">
-            <TextBlock Style="{StaticResource EditorTitleTextBlockStyle}"
-                       VerticalAlignment="Center">
-                ALIC Table Programming:
-            </TextBlock>
+            <Border Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">ALIC TABLE PROGRAMMING</TextBlock></Border>
         </StackPanel>
 
         <!--
