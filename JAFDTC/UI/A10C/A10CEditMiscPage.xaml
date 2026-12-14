@@ -396,7 +396,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <CheckBox Margin="12,12,0,0" Grid.Row="9" Grid.Column="1"
                       x:Name="uiCheckIFFMode4On"
-                      Tag="IFFMode4On"
+                      ToolTipService.ToolTip="Turn IFF Mode 4 on when the tape loads" Tag="IFFMode4On"
                       Click="CheckBox_Clicked"/>
             
             <TextBlock Grid.Row="10" Grid.Column="0" Margin="12,12,0,0"

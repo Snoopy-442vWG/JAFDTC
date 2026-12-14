@@ -47,14 +47,9 @@ https://www.gnu.org/licenses/.
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <InfoBar Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,8"
-                 IsOpen="True" IsClosable="False" Severity="Informational"
-                 Title="Green fields are editable"
-                 Message="Edit any green field; changes are written to the tape when you press Load Tape to Jet."/>
-
         <!-- Munition Selection
           -->
-        <ListView Grid.Row="1" Grid.Column="0" x:Name="uiComboMunition" Margin="0,0,0,8"
+        <ListView Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" x:Name="uiComboMunition" Margin="0,0,0,8"
                   ItemsSource="{x:Bind _munitions}" SelectionMode="Single"
                   SelectionChanged="ComboMunition_SelectionChanged"
                   ToolTipService.ToolTip="Select munition to alter settings">
@@ -89,7 +84,7 @@ https://www.gnu.org/licenses/.
 
         <!-- Munition Settings
           -->
-        <ScrollViewer Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+        <ScrollViewer Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2"
                       VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto"
                       VerticalScrollMode="Enabled" HorizontalScrollMode="Enabled">
         <Grid Margin="12,0,16,0" HorizontalAlignment="Stretch">
@@ -189,7 +184,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="6" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboDeliveryMode"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="DeliveryMode">
+                      ToolTipService.ToolTip="Delivery mode for this munition (CCIP, CCRP, etc.)" Tag="DeliveryMode">
                 <!-- Must match order of A10C.DSMSSystem.DeliveryModes -->
                 <ComboBoxItem>CCIP</ComboBoxItem>
                 <ComboBoxItem>CCRP</ComboBoxItem>
@@ -204,7 +199,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="7" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboReleaseMode"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ReleaseMode">
+                      ToolTipService.ToolTip="Release mode: single, pairs, or ripple" Tag="ReleaseMode">
                 <ComboBoxItem>SGL</ComboBoxItem>
                 <ComboBoxItem>PRS</ComboBoxItem>
                 <ComboBoxItem>RIP SGL</ComboBoxItem>
@@ -250,7 +245,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="8" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboEscMnvr"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="EscapeManeuver">
+                      ToolTipService.ToolTip="Escape-maneuver cue flown after release" Tag="EscapeManeuver">
                 <!-- Must match order of A10C.DSMSSystem.EscapeManeuvers -->
                 <ComboBoxItem>NONE</ComboBoxItem>
                 <ComboBoxItem>CLM</ComboBoxItem>
@@ -267,7 +262,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="9" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboHOF"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="HOFOption">
+                      ToolTipService.ToolTip="Height of function (HOF) for submunition dispense, in feet" Tag="HOFOption">
                 <ComboBoxItem>300</ComboBoxItem>
                 <ComboBoxItem>500</ComboBoxItem>
                 <ComboBoxItem>700</ComboBoxItem>
@@ -289,7 +284,7 @@ https://www.gnu.org/licenses/.
                 <ComboBox Margin="6,0,0,0" x:Name="uiComboRPM"
                           VerticalAlignment="Center"
                           SelectionChanged="ComboBox_SelectionChanged"
-                          Tag="RPMOption">
+                          ToolTipService.ToolTip="Dispenser spin rate (RPM) that sets the submunition pattern" Tag="RPMOption">
                     <ComboBoxItem>0</ComboBoxItem>
                     <ComboBoxItem>500</ComboBoxItem>
                     <ComboBoxItem>1000</ComboBoxItem>
@@ -308,7 +303,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="10" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboFuze"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="FuzeOption">
+                      ToolTipService.ToolTip="Fuze arming selection for the munition (nose/tail)" Tag="FuzeOption">
                 <ComboBoxItem>N/T</ComboBoxItem>
                 <ComboBoxItem>N</ComboBoxItem>
                 <ComboBoxItem>T</ComboBoxItem>
@@ -324,7 +319,7 @@ https://www.gnu.org/licenses/.
                         Orientation="Horizontal">
                 <CheckBox Width="32" MinWidth="32" x:Name="uiCheckAutoLase"
                           Click="CheckBox_Clicked"
-                          Tag="AutoLase"/>
+                          ToolTipService.ToolTip="Automatically fire the laser ahead of impact for laser-guided weapons" Tag="AutoLase"/>
                 <TextBox Width="84" Margin="0,0,0,0" x:Name="uiTextLaseTime"
                          HorizontalAlignment="Left" VerticalAlignment="Center"
                          Style="{StaticResource EditorParamEditTextBoxStyle}"
