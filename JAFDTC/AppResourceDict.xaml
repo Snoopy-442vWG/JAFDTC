@@ -22,7 +22,7 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="RenderTransform">
             <Setter.Value>
-                <CompositeTransform SkewX="16" TranslateY="-10"/>
+                <CompositeTransform SkewX="16"/>
             </Setter.Value>
         </Setter>
     </Style>
