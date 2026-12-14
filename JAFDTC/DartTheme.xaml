@@ -20,6 +20,7 @@ RequestedTheme="Light") from App.xaml.
             <Color x:Key="SystemAccentColorDark2">#FF0F4AA0</Color>
             <Color x:Key="SystemAccentColorDark3">#FF0A1F5C</Color>
             <SolidColorBrush x:Key="ApplicationPageBackgroundThemeBrush" Color="#FFE6ECF5"/>
+            <SolidColorBrush x:Key="SystemControlBackgroundChromeMediumLowBrush" Color="#FFE6ECF5"/>
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
