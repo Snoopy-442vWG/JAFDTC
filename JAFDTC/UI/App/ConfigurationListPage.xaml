@@ -119,7 +119,7 @@ https://www.gnu.org/licenses/.
                               Click="CmdExport_Click"
                               ToolTipService.ToolTip="Export selected configuration to JAFDTC file"/>
                 <AppBarSeparator/>
-                <AppBarButton x:Name="uiBarBtnLoadJet" Label="Load to Jet"
+                <AppBarButton x:Name="uiBarBtnLoadJet" Foreground="#FF1A66CC" Label="Load to Jet"
                               Click="CmdLoadJet_Click"
                               ToolTipService.ToolTip="Upload selected configuration to jet">
                     <AppBarButton.Icon>

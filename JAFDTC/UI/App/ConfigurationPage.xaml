@@ -113,7 +113,7 @@ https://www.gnu.org/licenses/.
         row 0 : header row
         ===============================================================================================================
         -->
-        <Grid Grid.Row="0" Margin="0" Background="{StaticResource DartHeaderBrush}"
+        <Grid Grid.Row="0" Margin="0" Background="#FF13294B"
               VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -273,6 +273,7 @@ https://www.gnu.org/licenses/.
                             <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                         </ListView.Resources>
                         <ListView.Items>
+                            <Border Background="#FF1A66CC" CornerRadius="6" Padding="10,6" Margin="8,2,8,2">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -290,6 +291,7 @@ https://www.gnu.org/licenses/.
                                     Load Tape to Jet
                                 </TextBlock>
                             </Grid>
+                            </Border>
                         </ListView.Items>
                     </ListView>
                 </Grid>
