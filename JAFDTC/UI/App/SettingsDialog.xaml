@@ -29,7 +29,8 @@ https://www.gnu.org/licenses/.
     Title="JAFDTC Settings"
     DefaultButton="Primary"
     PrimaryButtonText="OK"
-    CloseButtonText="Cancel">
+    CloseButtonText="Cancel"
+    Background="Gray">
 
     <ContentDialog.Resources>
         <Style TargetType="local:SettingsDialog" BasedOn="{StaticResource DefaultContentDialogStyle}"/>
