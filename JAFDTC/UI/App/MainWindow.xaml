@@ -34,28 +34,50 @@ https://www.gnu.org/licenses/.
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- title bar area -->
-        <TitleBar Grid.Row="0" x:Name="uiAppTitleBar" Title="JAFDTC" Subtitle="1.5.4 (442 vWG)">
+        <TitleBar Grid.Row="0" x:Name="uiAppTitleBar" Title="JAFDTC" Subtitle="(442 vWG)">
             <TitleBar.IconSource>
                 <ImageIconSource ImageSource="ms-appx:///Assets/Square44x44Logo.scale-100.png" />
             </TitleBar.IconSource>
-            <TitleBar.Content>
-
-                <!-- configuration filter AutoSuggestBox is managed by the ConfigurationListPage -->
-
-                <AutoSuggestBox Width="450"
-                                x:Name="uiAppConfigFilterBox"
-                                VerticalAlignment="Center"
-                                PlaceholderText="Filter configurations by name"
-                                QueryIcon="Find"/>
-            </TitleBar.Content>
         </TitleBar>
 
+        <!-- DART-style branding banner -->
+        <Border Grid.Row="1" Padding="16,8">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#FF0A1F5C" Offset="0.0"/>
+                    <GradientStop Color="#FF2A5CA8" Offset="0.55"/>
+                    <GradientStop Color="#FF92B6EA" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Image Grid.Column="0" Width="48" Height="48" VerticalAlignment="Center"
+                       Source="ms-appx:///Assets/Square44x44Logo.altform-unplated_targetsize-256.png"/>
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock FontSize="18" Foreground="White"><Run FontWeight="Bold">JAFDTC</Run><Run xml:space="preserve"> = Just Another #%*@^!&amp; DTC</Run></TextBlock>
+                    <TextBlock FontSize="13" FontStyle="Italic" Foreground="#FFD6E3FA" Margin="0,2,0,0">Ready 442 Virtual Wing</TextBlock>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="12" HorizontalAlignment="Right">v1.5.4</TextBlock>
+                    <AutoSuggestBox Width="300" x:Name="uiAppConfigFilterBox" Margin="0,8,0,0"
+                                    VerticalAlignment="Center"
+                                    PlaceholderText="Filter configurations by name"
+                                    QueryIcon="Find"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
         <!-- main content area -->
-        <Frame Grid.Row="1"
+        <Frame Grid.Row="2"
                x:Name="uiAppContentFrame"
                Loaded="AppContentFrame_Loaded"
                Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"/>

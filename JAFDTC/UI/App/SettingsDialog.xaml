@@ -26,13 +26,19 @@ https://www.gnu.org/licenses/.
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="JAFDTC Settings"
     DefaultButton="Primary"
     PrimaryButtonText="OK"
     CloseButtonText="Cancel">
 
+    <ContentDialog.Title>
+        <Border Background="#FF0B0B0B" Padding="14,4,16,4" CornerRadius="0" HorizontalAlignment="Left">
+            <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="15" CharacterSpacing="90">JAFDTC SETTINGS</TextBlock>
+        </Border>
+    </ContentDialog.Title>
+
     <ContentDialog.Resources>
         <Style TargetType="local:SettingsDialog" BasedOn="{StaticResource DefaultContentDialogStyle}"/>
+        <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFC0C0C0"/>
     </ContentDialog.Resources>
 
     <Grid>
