@@ -79,6 +79,10 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="8" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="10" Grid.Column="3" Grid.ColumnSpan="5" Margin="0,0,-16,-8"/>
 
             <!--
             ==========================================
