@@ -164,7 +164,7 @@ https://www.gnu.org/licenses/.
                           ToolTipService.ToolTip="Export configuration to JAFDTC file">
                 <SymbolIcon Symbol="Upload" Foreground="White"/>
             </AppBarButton>
-            <Border Grid.Column="0" Grid.ColumnSpan="5" VerticalAlignment="Bottom" Height="3" Background="#FF0B0B0B"/>
+            <Border Grid.Column="0" Grid.ColumnSpan="5" VerticalAlignment="Bottom" Height="1" Background="#FF0B0B0B"/>
         </Grid>
 
         <!--
