@@ -85,7 +85,7 @@ https://www.gnu.org/licenses/.
         <!-- Munition Settings
           -->
         <ScrollViewer Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2"
-                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto"
                       VerticalScrollMode="Enabled" HorizontalScrollMode="Enabled">
         <Grid Margin="12,0,16,0" HorizontalAlignment="Stretch">
             <Grid.RowDefinitions>
@@ -118,7 +118,7 @@ https://www.gnu.org/licenses/.
             </Grid.ColumnDefinitions>
             <!-- DART white cards -->
             <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,-6"/>
-            <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="19" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,-6"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="19" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,0"/>
 
             <!-- Munition Settings (Common)
               -->
@@ -476,7 +476,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
 
             <!-- Reset Munition -->
-            <Button Grid.Row="20" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,0" x:Name="uiMuniBtnReset"
+            <Button Grid.Row="20" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,16" x:Name="uiMuniBtnReset"
                     HorizontalAlignment="Stretch"
                     Click="MuniBtnReset_Click"
                     ToolTipService.ToolTip="Reset the configuration of this munition to its defaults">
