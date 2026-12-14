@@ -163,9 +163,7 @@ https://www.gnu.org/licenses/.
         rows 1 and 2 : profile settings
         ===============================================================================================================
         -->
-        <TextBlock Grid.Row="1" Margin="16,0,16,0" Style="{StaticResource EditorTitleTextBlockStyle}">
-            Profile-Specific Settings:
-        </TextBlock>
+        <Border Grid.Row="1" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">PROFILE-SPECIFIC SETTINGS</TextBlock></Border>
 
         <ScrollView Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Center" 
                     Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush }" Margin="0,12,0,24"
@@ -463,9 +461,7 @@ https://www.gnu.org/licenses/.
                 <RowDefinition/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Margin="16,0,16,0" Style="{StaticResource EditorTitleTextBlockStyle}">
-                Common HMCS Settings:
-            </TextBlock>
+            <Border Grid.Row="0" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">COMMON HMCS SETTINGS</TextBlock></Border>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,12,0,24">
                 <TextBlock VerticalAlignment="Center">TGP Track</TextBlock>

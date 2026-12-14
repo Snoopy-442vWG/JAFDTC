@@ -83,10 +83,7 @@ https://www.gnu.org/licenses/.
             left column
             ==========================================
             -->
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TAD NET Settings:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TAD NET SETTINGS</TextBlock></Border>
 
             <!-- Group ID -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -123,10 +120,7 @@ https://www.gnu.org/licenses/.
                      LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="Callsign"/>
 
             
-            <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Display Options:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="4" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">DISPLAY OPTIONS</TextBlock></Border>
 
             <!-- Coordinate Display -->
             <TextBlock Grid.Row="5" Grid.Column="0" Margin="12,12,0,0"
@@ -260,10 +254,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
 
-            <TextBlock Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TAD Default Profile Settings:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="3" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TAD DEFAULT PROFILE SETTINGS</TextBlock></Border>
 
             <!-- Bullseye -->
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="12,12,0,0"

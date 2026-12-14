@@ -86,10 +86,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
             
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Display Modes:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">DISPLAY MODES</TextBlock></Border>
 
             <!-- AUTO DATA DISP -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -176,10 +173,7 @@ https://www.gnu.org/licenses/.
                     Tag="VertVel"
                     ToolTipService.ToolTip="Display vertical velocity on the left side of the HUD"/>
 
-            <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Other:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="8" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">OTHER</TextBlock></Border>
 
             <!-- CCIP Consent -->
             <TextBlock Grid.Row="9" Grid.Column="0" Margin="12,12,0,0"
@@ -206,10 +200,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
 
-            <TextBlock Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                AAS:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="3" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">AAS</TextBlock></Border>
 
             <!-- A-10 -->
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="12,12,0,0" VerticalAlignment="Center"
