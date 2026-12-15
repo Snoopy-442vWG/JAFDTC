@@ -27,7 +27,20 @@ https://www.gnu.org/licenses/.
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls">
+                    <XamlControlsResources.MergedDictionaries>
+                        <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                            <ResourceDictionary.ThemeDictionaries>
+                                <ResourceDictionary x:Key="Light">
+                                    <!-- DART: force ContentDialog surfaces gray/dark (resolved inside XamlControlsResources scope) -->
+                                    <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFC0C0C0"/>
+                                    <SolidColorBrush x:Key="ContentDialogForeground" Color="#FF101010"/>
+                                </ResourceDictionary>
+                            </ResourceDictionary.ThemeDictionaries>
+                        </ResourceDictionary>
+                    </XamlControlsResources.MergedDictionaries>
+                </XamlControlsResources>
                 <ResourceDictionary Source="DartTheme.xaml" />
                 <ResourceDictionary Source="AppResourceDict.xaml" />
                 <!-- Other merged dictionaries here -->

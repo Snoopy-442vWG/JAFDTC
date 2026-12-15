@@ -744,13 +744,16 @@ namespace JAFDTC.UI.App
         {
             string content = $"Just Another #%*@^!& DTC, {Globals.BuildJAFDTC}\n" +
                              $"\n" +
-                             $"Standing on the shoulders of DCS-DTC, DCSWE, and many others. You can find " +
-                             $"us on github. JAFDTC is free software released under GPLv3 (see gnu.org for " +
-                             $"more), share and enjoy!\n" +
+                             $"JAFDTC simulates the ability to upload data typically saved on a data transfer " +
+                             $"cartridge (DTC) into a DCS module during start-up.\n" +
                              $"\n" +
-                             $"On borrowed time until ED releases their native solution (2 weeks!)...\n" +
+                             $"JAFDTC (442 vWG build) is free software released under GPLv3 (see gnu.org for more " +
+                             $"information) - plan, share, and enjoy.\n" +
                              $"\n" +
-                             $"A Raven & fizzle & Rage / 51st VFW fork / 442 vWG fork by Snoopy";
+                             $"Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to " +
+                             $"Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is " +
+                             $"brought to you by the 442nd Virtual Wing built with Claude - visit our Discord at " +
+                             $"https://discord.gg/442vwg.";
             await Utilities.Message1BDialog(Content.XamlRoot, $"JAFDTC {Settings.VersionJAFDTC}", content);
         }
 

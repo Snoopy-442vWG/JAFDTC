@@ -151,14 +151,14 @@ namespace JAFDTC.UI.A10C
 
         // 442 vWG Battle Book munition standards, keyed by munition Name. Laser code is never touched. Values are the
         // config/UI strings: combo settings = the enum's integer index, AutoLase = "True"/"False".
-        //   HOFOptions: 1200=4, 1800=6.  RPMOptions: 0=0, 1000=2.  ReleaseModes: RIP_SGL=2.
+        //   CBUs set HOF + SPIN only.  HOFOptions: 1200=4, 1800=6.  RPMOptions: 0=0, 1000=2.
         private static readonly Dictionary<string, Action<MunitionSettings>> _vwgStandards = new()
         {
             ["GBU-54"]  = s => { s.AutoLase = "True"; s.LaseSeconds = "14"; s.ImpactAngle = "60"; },
-            ["CBU-87"]  = s => { s.HOFOption = "6"; s.RPMOption = "2"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
-            ["CBU-103"] = s => { s.HOFOption = "6"; s.RPMOption = "2"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
-            ["CBU-97"]  = s => { s.HOFOption = "4"; s.RPMOption = "0"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
-            ["CBU-105"] = s => { s.HOFOption = "4"; s.RPMOption = "0"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
+            ["CBU-87"]  = s => { s.HOFOption = "6"; s.RPMOption = "2"; },
+            ["CBU-103"] = s => { s.HOFOption = "6"; s.RPMOption = "2"; },
+            ["CBU-97"]  = s => { s.HOFOption = "4"; s.RPMOption = "0"; },
+            ["CBU-105"] = s => { s.HOFOption = "4"; s.RPMOption = "0"; },
         };
 
         /// <summary>
