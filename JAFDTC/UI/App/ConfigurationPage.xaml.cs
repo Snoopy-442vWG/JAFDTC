@@ -495,12 +495,12 @@ namespace JAFDTC.UI.App
             uiNavTxtAirframeName.Text = Globals.AirframeNames[Config.Airframe];
             string afIcon = Config.Airframe switch
             {
-                JAFDTC.AirframeTypes.A10C => "af_a10c_w.png",
-                JAFDTC.AirframeTypes.AH64D => "af_ah64d_w.png",
-                JAFDTC.AirframeTypes.C130J => "af_c130j_w.png",
-                JAFDTC.AirframeTypes.CH47F => "af_ch47f_w.png",
-                JAFDTC.AirframeTypes.F15E => "af_f15e_w.png",
-                JAFDTC.AirframeTypes.FA18C => "af_f18c_w.png",
+                JAFDTC.Models.Core.AirframeTypes.A10C => "af_a10c_w.png",
+                JAFDTC.Models.Core.AirframeTypes.AH64D => "af_ah64d_w.png",
+                JAFDTC.Models.Core.AirframeTypes.C130J => "af_c130j_w.png",
+                JAFDTC.Models.Core.AirframeTypes.CH47F => "af_ch47f_w.png",
+                JAFDTC.Models.Core.AirframeTypes.F15E => "af_f15e_w.png",
+                JAFDTC.Models.Core.AirframeTypes.FA18C => "af_f18c_w.png",
                 _ => null
             };
             if (afIcon != null)
