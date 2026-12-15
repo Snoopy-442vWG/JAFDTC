@@ -161,6 +161,7 @@ namespace JAFDTC.UI.App
             }
 
             uiBarComboAirframe.SelectedIndex = Settings.LastAirframeSelection;
+            UpdateAirframeIcon(CurAirframe);
 
             // this will rebuild interface state...
             //
@@ -472,6 +473,7 @@ namespace JAFDTC.UI.App
         {
             TextBlock item = (TextBlock)uiBarComboAirframe.SelectedItem;
             AirframeTypes newAirframe = (item != null) ? (AirframeTypes)int.Parse((string)item.Tag) : CurAirframe;
+            UpdateAirframeIcon(newAirframe);
             if (newAirframe != CurAirframe)
             {
                 ConfigFilterBox.Text = "";
@@ -480,6 +482,35 @@ namespace JAFDTC.UI.App
                 ConfigList.LoadConfigurationsForAirframe(CurAirframe);
                 Settings.LastAirframeSelection = uiBarComboAirframe.SelectedIndex;
                 RebuildInterfaceState();
+            }
+        }
+
+        /// <summary>
+        /// update the airframe silhouette shown at the left of the toolbar to match the airframe.
+        /// </summary>
+        private void UpdateAirframeIcon(AirframeTypes airframe)
+        {
+            if (uiAirframeIcon == null)
+                return;
+            string asset = airframe switch
+            {
+                AirframeTypes.A10C => "af_a10c.png",
+                AirframeTypes.AH64D => "af_ah64d.png",
+                AirframeTypes.C130J => "af_c130j.png",
+                AirframeTypes.CH47F => "af_ch47f.png",
+                AirframeTypes.F15E => "af_f15e.png",
+                AirframeTypes.FA18C => "af_f18c.png",
+                _ => null
+            };
+            if (asset != null)
+            {
+                uiAirframeIcon.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
+                    new Uri($"ms-appx:///Assets/{asset}"));
+                uiAirframeIcon.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                uiAirframeIcon.Visibility = Visibility.Collapsed;
             }
         }
 
