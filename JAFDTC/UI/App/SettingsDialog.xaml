@@ -40,6 +40,7 @@ https://www.gnu.org/licenses/.
     <ContentDialog.Resources>
         <Style TargetType="local:SettingsDialog" BasedOn="{StaticResource DefaultContentDialogStyle}"/>
         <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFC0C0C0"/>
+        <SolidColorBrush x:Key="ContentDialogForeground" Color="#FF101010"/>
     </ContentDialog.Resources>
 
     <Grid>
