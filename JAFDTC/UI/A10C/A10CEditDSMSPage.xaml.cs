@@ -24,6 +24,8 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using JAFDTC.Models;
 using JAFDTC.UI.Base;
 
@@ -122,6 +124,13 @@ namespace JAFDTC.UI.A10C
          
             _dsmsEditorNavArgs = new DSMSEditorNavArgs(args, this);
 
+            // snapshot the DSMS config on entry so "Revert all to previous" can restore it; show the
+            // DSMS-only footer buttons and wire their actions.
+            _dsmsPrevSnapshotJson = JsonSerializer.Serialize(DSMSConfig);
+            uiCtlLinkResetBtns.ShowDSMSButtons(true);
+            uiCtlLinkResetBtns.DoRevertToPrevious += RevertAllToPrevious;
+            uiCtlLinkResetBtns.DoResetToStandard += ResetAllToStandard;
+
             Config.ConfigurationSaved += ConfigurationSavedHandler;
             UpdateDefaultStateIndicators();
         }
@@ -129,8 +138,51 @@ namespace JAFDTC.UI.A10C
         protected override void OnNavigatedFrom(NavigationEventArgs e)
         {
             Config.ConfigurationSaved -= ConfigurationSavedHandler;
+            uiCtlLinkResetBtns.DoRevertToPrevious -= RevertAllToPrevious;
+            uiCtlLinkResetBtns.DoResetToStandard -= ResetAllToStandard;
 
             base.OnNavigatedFrom(e);
+        }
+
+        // ---- 442 vWG DSMS actions --------------------------------------------------------------------------------
+
+        // JSON snapshot of the DSMS config taken when DSMS was opened; used by "Revert all to previous".
+        private string _dsmsPrevSnapshotJson;
+
+        // 442 vWG Battle Book munition standards, keyed by munition Name. Laser code is never touched. Values are the
+        // config/UI strings: combo settings = the enum's integer index, AutoLase = "True"/"False".
+        //   HOFOptions: 1200=4, 1800=6.  RPMOptions: 0=0, 1000=2.  ReleaseModes: RIP_SGL=2.
+        private static readonly Dictionary<string, Action<MunitionSettings>> _vwgStandards = new()
+        {
+            ["GBU-54"]  = s => { s.AutoLase = "True"; s.LaseSeconds = "14"; s.ImpactAngle = "60"; },
+            ["CBU-87"]  = s => { s.HOFOption = "6"; s.RPMOption = "2"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
+            ["CBU-103"] = s => { s.HOFOption = "6"; s.RPMOption = "2"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
+            ["CBU-97"]  = s => { s.HOFOption = "4"; s.RPMOption = "0"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
+            ["CBU-105"] = s => { s.HOFOption = "4"; s.RPMOption = "0"; s.ReleaseMode = "2"; s.RippleQty = "2"; },
+        };
+
+        /// <summary>
+        /// restore all DSMS settings to the snapshot taken when DSMS was opened ("Revert all to previous").
+        /// </summary>
+        private void RevertAllToPrevious()
+        {
+            if (string.IsNullOrEmpty(_dsmsPrevSnapshotJson))
+                return;
+            DSMSSystem prev = JsonSerializer.Deserialize<DSMSSystem>(_dsmsPrevSnapshotJson);
+            DSMSConfig.LaserCode = prev.LaserCode;
+            DSMSConfig.MunitionSettingMap = prev.MunitionSettingMap;
+            DSMSConfig.CustomProfileMap = prev.CustomProfileMap;
+            DSMSConfig.ProfileOrder = prev.ProfileOrder;
+        }
+
+        /// <summary>
+        /// apply the 442 vWG Battle Book standard to every munition that has one defined (laser code untouched).
+        /// </summary>
+        private void ResetAllToStandard()
+        {
+            foreach (A10CMunition munition in A10CMunition.GetMunitions())
+                if (_vwgStandards.TryGetValue(munition.Name, out Action<MunitionSettings> apply))
+                    apply(DSMSConfig.GetMunitionSettings(munition));
         }
     }
 }
