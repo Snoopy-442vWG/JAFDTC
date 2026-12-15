@@ -71,24 +71,21 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       SelectionChanged="BarComboAirframe_SelectionChanged"
                       ToolTipService.ToolTip="Select Airframe Type">
-                <!-- Tag is enum JAFDTC.Models.Core.AirframeTypes -->
+                <!-- Tag is enum JAFDTC.Models.Core.AirframeTypes. Items are ordered alphabetically by
+                     display name; filtering keys off each item's Tag (not its position), and the stored
+                     last-airframe selection is a combo index guarded against overflow, so reordering only
+                     remaps the remembered filter once after upgrade. F-16C removed for 1.6.0 (ED native
+                     DTC surpassed JAFDTC). -->
                 <ComboBox.Items>
                     <TextBlock Text="A-10C Warthog" Tag="1"/>
-                    <!--
-                    <TextBlock Text="AH-64D Apache" Tag="2"/>
-                    <TextBlock Text="AV-8B Harrier" Tag="3"/>
-                    <TextBlock Text="F-14A/B Tomcat" Tag="8"/>
-                    -->
-                    <TextBlock Text="F-15E Strike Eagle" Tag="4"/>
-                    <!-- F-16C removed for 1.6.0 (ED native DTC surpassed JAFDTC). The last-airframe
-                         selection is a stored combo index guarded against overflow, so removing this
-                         item at worst resets the remembered filter to A-10C once after upgrade. -->
-                    <TextBlock Text="F/A-18C Hornet" Tag="6"/>
-                    <!-- AH-64D, C-130J, CH-47F are last so saved airframe selections (combo index) from earlier versions still map -->
                     <TextBlock Text="AH-64D Apache" Tag="2"/>
                     <TextBlock Text="C-130J Hercules" Tag="9"/>
                     <TextBlock Text="CH-47F Chinook" Tag="10"/>
-                    <!--
+                    <TextBlock Text="F-15E Strike Eagle" Tag="4"/>
+                    <TextBlock Text="F/A-18C Hornet" Tag="6"/>
+                    <!-- not yet supported:
+                    <TextBlock Text="AV-8B Harrier" Tag="3"/>
+                    <TextBlock Text="F-14A/B Tomcat" Tag="8"/>
                     <TextBlock Text="Mirage 2000C" Tag="7"/>
                     -->
                 </ComboBox.Items>
