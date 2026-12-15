@@ -743,70 +743,126 @@ namespace JAFDTC.UI.App
         /// </summary>
         private async void CmdAbout_Click(object sender, RoutedEventArgs args)
         {
-            // header: logo + title + subtitle (DART-style)
+            // ----- DART-style About: navy gradient title bar + gray body -----
+
+            ContentDialog dialog = new();
+
+            // title bar: navy gradient, white title, close (x) button  (mirrors DART .mtitle)
+            LinearGradientBrush titleGrad = new()
+            {
+                StartPoint = new Windows.Foundation.Point(0, 0.5),
+                EndPoint = new Windows.Foundation.Point(1, 0.5)
+            };
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x24, 0x6A), Offset = 0.0 });
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0x3A, 0x6E, 0xA5), Offset = 0.55 });
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0xA6, 0xCA, 0xF0), Offset = 1.0 });
+
+            TextBlock titleText = new()
+            {
+                Text = "About JAFDTC",
+                FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                FontSize = 13,
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.White),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(9, 0, 0, 0)
+            };
+            Grid.SetColumn(titleText, 0);
+
+            Button titleClose = new()
+            {
+                Content = "×",
+                FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                Width = 26, Height = 20, Padding = new Thickness(0), MinWidth = 0,
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right,
+                Margin = new Thickness(0, 0, 4, 0),
+                Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.Black),
+                CornerRadius = new CornerRadius(0)
+            };
+            titleClose.Click += (s, e) => dialog.Hide();
+            Grid.SetColumn(titleClose, 1);
+
+            Grid titleGrid = new() { Height = 28 };
+            titleGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            titleGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            titleGrid.Children.Add(titleText);
+            titleGrid.Children.Add(titleClose);
+
+            Border titleBar = new() { Background = titleGrad, Child = titleGrid };
+
+            // header: logo + title + subtitle (grid so the subtitle wraps instead of clipping)
             Image logo = new()
             {
                 Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/JAFDTC_Icon.png")),
-                Width = 64, Height = 64, VerticalAlignment = VerticalAlignment.Top
+                Width = 64, Height = 64, VerticalAlignment = VerticalAlignment.Top,
+                Margin = new Thickness(0, 0, 14, 0)
             };
-            StackPanel headerText = new() { Orientation = Orientation.Vertical, Margin = new Thickness(14, 0, 0, 0) };
+            Grid.SetColumn(logo, 0);
+
+            StackPanel headerText = new() { Orientation = Orientation.Vertical, VerticalAlignment = VerticalAlignment.Center };
             headerText.Children.Add(new TextBlock
             {
                 Text = $"JAFDTC {Settings.VersionJAFDTC}",
-                FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.Bold,
-                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x1A, 0x66, 0xCC))
+                FontSize = 18, FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x1A, 0xA0))
             });
             headerText.Children.Add(new TextBlock
             {
-                Text = $"Just Another #%*@^!& DTC - {Globals.BuildJAFDTC}",
-                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
+                Text = $"Just Another #%*@^!& DTC - {Settings.VersionJAFDTC} (442 vWG build)",
+                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0),
+                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x33, 0x33, 0x33))
             });
-            StackPanel header = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 14) };
+            Grid.SetColumn(headerText, 1);
+
+            Grid header = new() { Margin = new Thickness(0, 0, 0, 12) };
+            header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             header.Children.Add(logo);
             header.Children.Add(headerText);
 
-            // body narrative with links
+            // body narrative with links (DART blue)
+            SolidColorBrush linkBlue = new(Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x1A, 0xA0));
             TextBlock tb = new() { TextWrapping = TextWrapping.Wrap };
             tb.Inlines.Add(new Run { Text = "JAFDTC simulates the ability to upload data typically saved on a data transfer cartridge (DTC) into a DCS module during start-up." });
             tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
 
-            Hyperlink linkJAFDTC = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/JAFDTC/releases") };
+            Hyperlink linkJAFDTC = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/JAFDTC/releases"), Foreground = linkBlue };
             linkJAFDTC.Inlines.Add(new Run { Text = "JAFDTC (442 vWG build)" });
             tb.Inlines.Add(linkJAFDTC);
             tb.Inlines.Add(new Run { Text = " is free software released under " });
-            Hyperlink linkGpl = new() { NavigateUri = new Uri("https://www.gnu.org/licenses/gpl-3.0.html") };
+            Hyperlink linkGpl = new() { NavigateUri = new Uri("https://www.gnu.org/licenses/gpl-3.0.html"), Foreground = linkBlue };
             linkGpl.Inlines.Add(new Run { Text = "GPLv3" });
             tb.Inlines.Add(linkGpl);
             tb.Inlines.Add(new Run { Text = " - plan, share, and enjoy." });
             tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
 
             tb.Inlines.Add(new Run { Text = "Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is brought to you by the 442nd Virtual Wing built with " });
-            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://www.anthropic.com/claude") };
+            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://www.anthropic.com/claude"), Foreground = linkBlue };
             linkClaude.Inlines.Add(new Run { Text = "Claude" });
             tb.Inlines.Add(linkClaude);
             tb.Inlines.Add(new Run { Text = " - visit our Discord at " });
-            Hyperlink linkDiscord = new() { NavigateUri = new Uri("https://discord.gg/442vwg") };
+            Hyperlink linkDiscord = new() { NavigateUri = new Uri("https://discord.gg/442vwg"), Foreground = linkBlue };
             linkDiscord.Inlines.Add(new Run { Text = "https://discord.gg/442vwg" });
             tb.Inlines.Add(linkDiscord);
             tb.Inlines.Add(new Run { Text = "." });
 
+            StackPanel bodyPanel = new() { Padding = new Thickness(18, 14, 18, 16) };
+            bodyPanel.Children.Add(header);
+            bodyPanel.Children.Add(tb);
+
             StackPanel root = new()
             {
                 Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
-                Padding = new Thickness(24, 20, 24, 20),
                 MaxWidth = 560
             };
-            root.Children.Add(header);
-            root.Children.Add(tb);
+            root.Children.Add(titleBar);
+            root.Children.Add(bodyPanel);
 
-            ContentDialog dialog = new()
-            {
-                XamlRoot = Content.XamlRoot,
-                Content = root,
-                Padding = new Thickness(0),
-                PrimaryButtonText = "OK",
-                DefaultButton = ContentDialogButton.Primary
-            };
+            dialog.XamlRoot = Content.XamlRoot;
+            dialog.Content = root;
+            dialog.Padding = new Thickness(0);
+            dialog.PrimaryButtonText = "OK";
+            dialog.DefaultButton = ContentDialogButton.Primary;
             await dialog.ShowAsync(ContentDialogPlacement.Popup);
         }
 

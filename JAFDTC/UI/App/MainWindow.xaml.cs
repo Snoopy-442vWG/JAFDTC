@@ -175,7 +175,8 @@ namespace JAFDTC.UI.App
 
             nint hWnd = GetWindowHandleForCurrentWindow(this);
             double dpiWnd = GetDpiForWindow(hWnd);
-            SizeInt32 baseSize = Utilities.BuildWindowSize(dpiWnd, _windSizeBase, lastSetup);
+            // always open at the base (DART) size; do not restore a smaller saved window size
+            SizeInt32 baseSize = Utilities.BuildWindowSize(dpiWnd, _windSizeBase);
             AppWindow.Resize(baseSize);
 
             Microsoft.UI.WindowId windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hWnd);
