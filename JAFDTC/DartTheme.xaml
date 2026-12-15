@@ -24,6 +24,11 @@ RequestedTheme="Light") from App.xaml.
             <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFC0C0C0"/>
             <SolidColorBrush x:Key="ContentDialogForeground" Color="#FF101010"/>
 
+            <!-- DART look: Arial everywhere, square (0) corners on controls -->
+            <FontFamily x:Key="ContentControlThemeFontFamily">Arial</FontFamily>
+            <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
+
             <!-- DART-style editable fields: green when editable, gray when read-only/linked -->
             <SolidColorBrush x:Key="TextControlBackground" Color="#FF17C017"/>
             <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#FF1FD11F"/>

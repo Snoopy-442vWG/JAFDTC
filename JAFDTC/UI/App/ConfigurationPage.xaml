@@ -36,7 +36,24 @@ https://www.gnu.org/licenses/.
     <Page.Resources>
 
         <!-- data template for editor list -->
+        <!-- DART-style nav buttons -->
+        <Style x:Key="NavButtonFace" TargetType="Border">
+            <Setter Property="Background" Value="#2EFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#FF5A84C4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+        <Style x:Key="NavButtonItemStyle" TargetType="ListViewItem">
+            <Setter Property="Margin" Value="6,3,10,3"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="CornerRadius" Value="0"/>
+        </Style>
+
         <DataTemplate x:Key="NavListEditorsItemTemplate" x:DataType="local:ConfigEditorPageInfo">
+            <Border Style="{StaticResource NavButtonFace}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -56,10 +73,12 @@ https://www.gnu.org/licenses/.
                            VerticalAlignment="Center"
                            Text="{x:Bind Label}"/>
             </Grid>
+            </Border>
         </DataTemplate>
 
         <!-- data template for aux list -->
         <DataTemplate x:Key="NavListAuxItemTemplate" x:DataType="local:ConfigAuxCommandInfo">
+            <Border Style="{StaticResource NavButtonFace}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -73,6 +92,7 @@ https://www.gnu.org/licenses/.
                            VerticalAlignment="Center"
                            Text="{x:Bind Label}"/>
             </Grid>
+            </Border>
         </DataTemplate>
 
         <!-- brush for icons for editors without changes -->
@@ -204,7 +224,8 @@ https://www.gnu.org/licenses/.
                               RightTapped="NavListEditors_RightTapped"
                               SelectionChanged="NavListEditors_SelectionChanged"
                               ItemsSource="{x:Bind EditorPages}"
-                              ItemTemplate="{StaticResource NavListEditorsItemTemplate}">
+                              ItemTemplate="{StaticResource NavListEditorsItemTemplate}"
+                              ItemContainerStyle="{StaticResource NavButtonItemStyle}">
                         <ListView.Resources>
                             <SolidColorBrush x:Key="ListViewItemForeground" Color="#FFDBE7FB"/>
                             <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FFFFFFFF"/>
@@ -240,7 +261,8 @@ https://www.gnu.org/licenses/.
                               IsItemClickEnabled="True"
                               ItemClick="NavListAuxCmd_ItemClick"
                               ItemsSource="{x:Bind AuxCommands}"
-                              ItemTemplate="{StaticResource NavListAuxItemTemplate}">
+                              ItemTemplate="{StaticResource NavListAuxItemTemplate}"
+                              ItemContainerStyle="{StaticResource NavButtonItemStyle}">
                         <ListView.Resources>
                             <SolidColorBrush x:Key="ListViewItemForeground" Color="#FFDBE7FB"/>
                             <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FFFFFFFF"/>
