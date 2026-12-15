@@ -845,6 +845,13 @@ namespace JAFDTC.UI.App
             linkDiscord.Inlines.Add(new Run { Text = "https://discord.gg/442vwg" });
             tb.Inlines.Add(linkDiscord);
             tb.Inlines.Add(new Run { Text = "." });
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
+
+            tb.Inlines.Add(new Run { Text = "The companion application DART (A-10C Delivery Analysis & Ref Tool) can be downloaded " });
+            Hyperlink linkDart = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/DART/releases"), Foreground = linkBlue };
+            linkDart.Inlines.Add(new Run { Text = "here" });
+            tb.Inlines.Add(linkDart);
+            tb.Inlines.Add(new Run { Text = "." });
 
             StackPanel bodyPanel = new() { Padding = new Thickness(18, 14, 18, 16) };
             bodyPanel.Children.Add(header);

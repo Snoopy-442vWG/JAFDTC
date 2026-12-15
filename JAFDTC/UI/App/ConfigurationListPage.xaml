@@ -80,9 +80,9 @@ https://www.gnu.org/licenses/.
                     <TextBlock Text="F-14A/B Tomcat" Tag="8"/>
                     -->
                     <TextBlock Text="F-15E Strike Eagle" Tag="4"/>
-                    <!-- F-16C soft-hidden for 1.6.0 (ED native DTC surpassed JAFDTC); kept in the list as
-                         Collapsed so saved combo indices for the other jets still map. Full removal planned for 1.6.1. -->
-                    <TextBlock Text="F-16C Viper" Tag="5" Visibility="Collapsed"/>
+                    <!-- F-16C removed for 1.6.0 (ED native DTC surpassed JAFDTC). The last-airframe
+                         selection is a stored combo index guarded against overflow, so removing this
+                         item at worst resets the remembered filter to A-10C once after upgrade. -->
                     <TextBlock Text="F/A-18C Hornet" Tag="6"/>
                     <!-- AH-64D, C-130J, CH-47F are last so saved airframe selections (combo index) from earlier versions still map -->
                     <TextBlock Text="AH-64D Apache" Tag="2"/>
