@@ -173,13 +173,23 @@ https://www.gnu.org/licenses/.
                     FIXUP: Config Name
                 </TextBlock>
             </StackPanel>
-            <TextBlock Grid.Column="2" Margin="0,0,4,0"
-                       x:Name="uiNavTxtAirframeName" Foreground="White"
-                       Style="{StaticResource TableHeaderTextStyle}"
+            <StackPanel Grid.Column="2" Orientation="Horizontal"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <!-- white airframe silhouette; source set in code to match the config's airframe.
+                     Sized/margined so it clears the lighter-blue band above and gray content below. -->
+                <Image x:Name="uiNavImgAirframe"
                        VerticalAlignment="Center"
-                       HorizontalAlignment="Right">
-                FIXUP: Airframe Name
-            </TextBlock>
+                       Height="32" Width="40"
+                       Margin="0,4,10,4"
+                       Stretch="Uniform"/>
+                <TextBlock Margin="0,0,4,0"
+                           x:Name="uiNavTxtAirframeName" Foreground="White"
+                           Style="{StaticResource TableHeaderTextStyle}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right">
+                    FIXUP: Airframe Name
+                </TextBlock>
+            </StackPanel>
             <AppBarButton Grid.Column="3" Height="48" Margin="8,2,0,0"
                           x:Name="uiHdrBtnExport"
                           VerticalAlignment="Center"

@@ -493,6 +493,26 @@ namespace JAFDTC.UI.App
             uiHdrTxtConfigName.Text = Config.Name;
             uiHdrTxtConfigIsFav.Visibility = (Config.IsFavorite) ? Visibility.Visible : Visibility.Collapsed;
             uiNavTxtAirframeName.Text = Globals.AirframeNames[Config.Airframe];
+            string afIcon = Config.Airframe switch
+            {
+                JAFDTC.AirframeTypes.A10C => "af_a10c_w.png",
+                JAFDTC.AirframeTypes.AH64D => "af_ah64d_w.png",
+                JAFDTC.AirframeTypes.C130J => "af_c130j_w.png",
+                JAFDTC.AirframeTypes.CH47F => "af_ch47f_w.png",
+                JAFDTC.AirframeTypes.F15E => "af_f15e_w.png",
+                JAFDTC.AirframeTypes.FA18C => "af_f18c_w.png",
+                _ => null
+            };
+            if (afIcon != null)
+            {
+                uiNavImgAirframe.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
+                    new Uri($"ms-appx:///Assets/{afIcon}"));
+                uiNavImgAirframe.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                uiNavImgAirframe.Visibility = Visibility.Collapsed;
+            }
 
             // create a new frame to hold the editors and replace the split view content with the frame. setting
             // SelectedIndex above will trigger NavListEditors_SelectionChanged() and cause navigation to happen.
