@@ -170,6 +170,16 @@ https://www.gnu.org/licenses/.
                   DoubleTapped="CfgListView_DoubleClick"
                   ItemsSource="{x:Bind ConfigList.ConfigsFiltered}">
             <ui:ConfigurationListView.Resources>
+                <!-- selected config = dark-gray fill with light text; unselected keeps the translucent box -->
+                <SolidColorBrush x:Key="ListViewItemBackground" Color="#2EFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#3DFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#2EFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF585858"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF4E4E4E"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#FF454545"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="White"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="White"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelectedPressed" Color="White"/>
                 <MenuFlyout x:Name="uiCfgListCtxMenuFlyout">
                     <MenuFlyout.Items>
                         <MenuFlyoutItem Text="Edit" Icon="Edit" Click="CmdOpen_Click"/>
@@ -208,12 +218,14 @@ https://www.gnu.org/licenses/.
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="0"/>
                     <Setter Property="Margin" Value="0,0,0,6"/>
+                    <Setter Property="CornerRadius" Value="0"/>
                 </Style>
             </ui:ConfigurationListView.ItemContainerStyle>
             <ui:ConfigurationListView.ItemTemplate>
                 <DataTemplate x:DataType="local:IConfiguration">
-                    <!-- DART-style box: translucent face + border, square corners, like the nav buttons -->
-                    <Border Background="#2EFFFFFF"
+                    <!-- DART-style box: outline only; the list-item container paints the fill so the
+                         selected item can show a dark-gray background (see brush overrides below). -->
+                    <Border Background="Transparent"
                             BorderBrush="#FF5A84C4"
                             BorderThickness="1"
                             CornerRadius="0"
@@ -236,9 +248,11 @@ https://www.gnu.org/licenses/.
                                        FontSize="18"
                                        FontWeight="Bold"
                                        Text="{x:Bind Name}"/>
+                            <!-- no explicit Foreground: inherits the item's (black normally, white when
+                                 selected); Opacity keeps the dimmed look on either background -->
                             <TextBlock FontSize="12"
                                        FontStyle="Italic"
-                                       Foreground="{StaticResource TextFillColorTertiary}"
+                                       Opacity="0.75"
                                        Text="{x:Bind SystemInfoTextUI}"/>
                         </StackPanel>
                         <Grid Grid.Column="2">
