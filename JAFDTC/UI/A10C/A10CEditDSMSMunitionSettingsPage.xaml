@@ -67,9 +67,13 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0" Tag="icon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
-                        <Image Grid.Column="1" Margin="0,4,0,4" Source="{x:Bind ImageFullPath}" VerticalAlignment="Center"/>
+                        <Ellipse Grid.Column="1" Width="42" Height="42" Margin="0,2,0,2" VerticalAlignment="Center" Stroke="#FF1A66CC" StrokeThickness="2">
+                            <Ellipse.Fill>
+                                <ImageBrush ImageSource="{x:Bind ImageFullPath}" Stretch="UniformToFill"/>
+                            </Ellipse.Fill>
+                        </Ellipse>
                         <TextBlock Grid.Column="2" Text="{x:Bind Name}" VerticalAlignment="Center" 
                                    Style="{ThemeResource EditorParamStaticTextBlockStyle}" 
                                    Margin="6,0,0,0" />
@@ -81,7 +85,7 @@ https://www.gnu.org/licenses/.
         <!-- Munition Settings
           -->
         <ScrollViewer Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Grid.RowSpan="2"
-                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Auto"
                       VerticalScrollMode="Enabled" HorizontalScrollMode="Enabled">
         <Grid Margin="12,0,16,0" HorizontalAlignment="Stretch">
             <Grid.RowDefinitions>
@@ -112,13 +116,16 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition Width="128" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,-6"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="19" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,0"/>
 
             <!-- Munition Settings (Common)
               -->
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Common Munition Settings:
-            </TextBlock>
+            <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                    Style="{StaticResource DartSectionTab}">
+                <TextBlock Style="{StaticResource DartSectionTabText}">COMMON MUNITION SETTINGS</TextBlock>
+            </Border>
 
             <!-- Laser Settings -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" x:Name="uiLabelLaserCode"
@@ -137,10 +144,10 @@ https://www.gnu.org/licenses/.
 
             <!-- Munition Settings (Selected)
               -->
-            <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Selected Munition Settings:
-            </TextBlock>
+            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,24,0,0"
+                    Style="{StaticResource DartSectionTab}">
+                <TextBlock Style="{StaticResource DartSectionTabText}">SELECTED MUNITION SETTINGS</TextBlock>
+            </Border>
             <TextBlock Grid.Row="3" Grid.ColumnSpan="3" Margin="0,12,0,0" x:Name="uiTextMuniDesc"
                        HorizontalAlignment="Stretch"
                        Style="{StaticResource TableHeaderTextStyle}">
@@ -177,7 +184,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="6" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboDeliveryMode"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="DeliveryMode">
+                      ToolTipService.ToolTip="Delivery mode for this munition (CCIP, CCRP, etc.)" Tag="DeliveryMode">
                 <!-- Must match order of A10C.DSMSSystem.DeliveryModes -->
                 <ComboBoxItem>CCIP</ComboBoxItem>
                 <ComboBoxItem>CCRP</ComboBoxItem>
@@ -192,7 +199,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="7" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboReleaseMode"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ReleaseMode">
+                      ToolTipService.ToolTip="Release mode: single, pairs, or ripple" Tag="ReleaseMode">
                 <ComboBoxItem>SGL</ComboBoxItem>
                 <ComboBoxItem>PRS</ComboBoxItem>
                 <ComboBoxItem>RIP SGL</ComboBoxItem>
@@ -238,7 +245,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="8" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboEscMnvr"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="EscapeManeuver">
+                      ToolTipService.ToolTip="Escape-maneuver cue flown after release" Tag="EscapeManeuver">
                 <!-- Must match order of A10C.DSMSSystem.EscapeManeuvers -->
                 <ComboBoxItem>NONE</ComboBoxItem>
                 <ComboBoxItem>CLM</ComboBoxItem>
@@ -255,7 +262,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="9" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboHOF"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="HOFOption">
+                      ToolTipService.ToolTip="Height of function (HOF) for submunition dispense, in feet" Tag="HOFOption">
                 <ComboBoxItem>300</ComboBoxItem>
                 <ComboBoxItem>500</ComboBoxItem>
                 <ComboBoxItem>700</ComboBoxItem>
@@ -277,7 +284,7 @@ https://www.gnu.org/licenses/.
                 <ComboBox Margin="6,0,0,0" x:Name="uiComboRPM"
                           VerticalAlignment="Center"
                           SelectionChanged="ComboBox_SelectionChanged"
-                          Tag="RPMOption">
+                          ToolTipService.ToolTip="Dispenser spin rate (RPM) that sets the submunition pattern" Tag="RPMOption">
                     <ComboBoxItem>0</ComboBoxItem>
                     <ComboBoxItem>500</ComboBoxItem>
                     <ComboBoxItem>1000</ComboBoxItem>
@@ -296,7 +303,7 @@ https://www.gnu.org/licenses/.
             <ComboBox Grid.Row="10" Grid.Column="1" Margin="12,12,0,0" x:Name="uiComboFuze"
                       HorizontalAlignment="Stretch" VerticalAlignment="Center"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="FuzeOption">
+                      ToolTipService.ToolTip="Fuze arming selection for the munition (nose/tail)" Tag="FuzeOption">
                 <ComboBoxItem>N/T</ComboBoxItem>
                 <ComboBoxItem>N</ComboBoxItem>
                 <ComboBoxItem>T</ComboBoxItem>
@@ -312,7 +319,7 @@ https://www.gnu.org/licenses/.
                         Orientation="Horizontal">
                 <CheckBox Width="32" MinWidth="32" x:Name="uiCheckAutoLase"
                           Click="CheckBox_Clicked"
-                          Tag="AutoLase"/>
+                          ToolTipService.ToolTip="Automatically fire the laser ahead of impact for laser-guided weapons" Tag="AutoLase"/>
                 <TextBox Width="84" Margin="0,0,0,0" x:Name="uiTextLaseTime"
                          HorizontalAlignment="Left" VerticalAlignment="Center"
                          Style="{StaticResource EditorParamEditTextBoxStyle}"
@@ -469,7 +476,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
 
             <!-- Reset Munition -->
-            <Button Grid.Row="20" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,0" x:Name="uiMuniBtnReset"
+            <Button Grid.Row="20" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,16" x:Name="uiMuniBtnReset"
                     HorizontalAlignment="Stretch"
                     Click="MuniBtnReset_Click"
                     ToolTipService.ToolTip="Reset the configuration of this munition to its defaults">

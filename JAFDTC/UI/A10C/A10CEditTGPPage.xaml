@@ -75,10 +75,11 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TGP Laser Settings:
-            </TextBlock>
+            <!-- DART-style white cards behind each section -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="5" Grid.RowSpan="6" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-16,-8"/>
+
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TGP LASER SETTINGS</TextBlock></Border>
 
             <!-- Laser Code -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -114,7 +115,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboLaserDesignatorMode"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select designator"
+                      ToolTipService.ToolTip="Which designator the pod fires: laser (LSR), IR pointer (IR), or both (BTH)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="LaserDesignator">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -138,10 +139,7 @@ https://www.gnu.org/licenses/.
                       ToolTipService.ToolTip="When disabled, the laser fires only while the switch is depressed">
             </CheckBox>
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Other TGP Settings:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="5" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">OTHER TGP SETTINGS</TextBlock></Border>
 
             <!-- Video Mode -->
             <TextBlock Grid.Row="6" Grid.Column="0" Margin="12,12,0,0"
@@ -153,7 +151,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboVideoMode"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select video mode"
+                      ToolTipService.ToolTip="TGP video mode: CCD day TV, white-hot IR, or black-hot IR"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="VideoMode">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -173,7 +171,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboCoordDisplay"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select coordinate display"
+                      ToolTipService.ToolTip="Coordinate format shown in the TGP (lat/long, MGRS, or off)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="CoordDisplay">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
@@ -193,7 +191,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboYardstick"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      ToolTipService.ToolTip="Select coordinate display"
+                      ToolTipService.ToolTip="Yardstick distance units for TGP range readouts (metric or US)"
                       SelectionChanged="ComboBox_SelectionChanged" Tag="Yardstick">
                 <ComboBox.Items>
                     <!-- Must match enum order -->

@@ -79,6 +79,10 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="8" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="10" Grid.Column="3" Grid.ColumnSpan="5" Margin="0,0,-16,-8"/>
 
             <!--
             ==========================================
@@ -86,10 +90,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
             
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Display Modes:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">DISPLAY MODES</TextBlock></Border>
 
             <!-- AUTO DATA DISP -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -155,7 +156,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboAirspeed"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="Airspeed">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Airspeed source IFFCC uses for its ballistic solution" Tag="Airspeed">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="IAS"/>
@@ -176,10 +177,7 @@ https://www.gnu.org/licenses/.
                     Tag="VertVel"
                     ToolTipService.ToolTip="Display vertical velocity on the left side of the HUD"/>
 
-            <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Other:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="8" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">OTHER</TextBlock></Border>
 
             <!-- CCIP Consent -->
             <TextBlock Grid.Row="9" Grid.Column="0" Margin="12,12,0,0"
@@ -191,7 +189,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboCCIPConsent"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="CCIPConsent">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="CCIP consent option: how the pipper must be positioned to release (OFF, 5 MIL, or 3/9)" Tag="CCIPConsent">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="OFF"/>
@@ -206,10 +204,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
 
-            <TextBlock Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                AAS:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="3" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">AAS</TextBlock></Border>
 
             <!-- A-10 -->
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -330,7 +325,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="2"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="FxdWingspan"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed wingspan of a fixed-wing target for IFFCC ranging (feet)" Tag="FxdWingspan"/>
 
             <!-- FXD LENGTH -->
             <TextBlock Grid.Row="7" Grid.Column="3" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -341,7 +336,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="3"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="FxdLength"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed length of a fixed-wing target (feet)" Tag="FxdLength"/>
 
             <!-- FXD TGTSPEED -->
             <TextBlock Grid.Row="8" Grid.Column="3" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -352,7 +347,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="3"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="FxdTgtSpeed"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed speed of a fixed-wing target (knots)" Tag="FxdTgtSpeed"/>
 
             <!-- RTY WNGSPN -->
             <TextBlock Grid.Row="6" Grid.Column="6" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -363,7 +358,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="2"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="RtyWingspan"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed rotor span of a rotary-wing target for IFFCC ranging (feet)" Tag="RtyWingspan"/>
 
             <!-- RTY LENGTH -->
             <TextBlock Grid.Row="7" Grid.Column="6" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -375,7 +370,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="3"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="RtyLength"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed length of a rotary-wing target (feet)" Tag="RtyLength"/>
 
             <!-- RTY TGTSPEED -->
             <TextBlock Grid.Row="8" Grid.Column="6" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -386,7 +381,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Left" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="3"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="RtyTgtSpeed"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Assumed speed of a rotary-wing target (knots)" Tag="RtyTgtSpeed"/>
 
         </Grid>
 

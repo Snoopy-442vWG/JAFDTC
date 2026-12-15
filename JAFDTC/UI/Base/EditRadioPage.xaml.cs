@@ -491,6 +491,15 @@ namespace JAFDTC.UI.Base
         /// <summary>
         /// rebuild the radio misc control by setting visibility or title text as necessary.
         /// </summary>
+        // tooltips for the per-radio aux options, keyed by the option title (case-insensitive so an
+        // airframe that differs only by capitalization still matches). falls back to the title itself.
+        private static readonly Dictionary<string, string> _radioAuxToolTips = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Preset Mode"] = "Start the radio in preset (channel) mode instead of manual frequency",
+            ["Monitor Guard"] = "Monitor the guard frequency on this radio",
+            ["COM1 on HUD"] = "Show COM1 radio status on the HUD",
+        };
+
         private static void RebuildPerRadioMiscAuxControl(CheckBox checkbox, TextBlock titleBlock, string title)
         {
             if (string.IsNullOrEmpty(title))
@@ -501,6 +510,8 @@ namespace JAFDTC.UI.Base
             {
                 checkbox.Visibility = Visibility.Visible;
                 titleBlock.Text = title;
+                ToolTipService.SetToolTip(checkbox,
+                    _radioAuxToolTips.TryGetValue(title, out string tip) ? tip : title);
             }
         }
 

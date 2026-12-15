@@ -56,11 +56,7 @@ https://www.gnu.org/licenses/.
         row 0 : title
         ===============================================================================================================
         -->
-        <TextBlock Grid.Row="0" Margin="12,12,12,0"
-                   VerticalAlignment="Center"
-                   Style="{StaticResource EditorTitleTextBlockStyle}">
-            HTS Manual Threat Table Programming:
-        </TextBlock>
+        <Border Grid.Row="0" Margin="12,12,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">HTS MANUAL THREAT TABLE PROGRAMMING</TextBlock></Border>
 
         <!--
         ===============================================================================================================
@@ -136,7 +132,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="1" Grid.Column="1" Margin="0,6,0,0" x:Name="uiT1IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="1" Grid.Column="2" Margin="6,6,0,0" Tag="0.Code"  x:Name="uiT1ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -172,7 +168,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="2" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT2IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="2" Grid.Column="2" Margin="6,12,0,0" Tag="1.Code" x:Name="uiT2ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -208,7 +204,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="3" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT3IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="3" Grid.Column="2" Margin="6,12,0,0" Tag="2.Code" x:Name="uiT3ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -244,7 +240,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="4" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT4IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="4" Grid.Column="2" Margin="6,12,0,0" Tag="3.Code" x:Name="uiT4ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -280,7 +276,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="5" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT5IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="5" Grid.Column="2" Margin="6,12,0,0" Tag="4.Code" x:Name="uiT5ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -316,7 +312,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="6" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT6IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="6" Grid.Column="2" Margin="6,12,0,0" Tag="5.Code" x:Name="uiT6ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -352,7 +348,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="7" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT7IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="7" Grid.Column="2" Margin="6,12,0,0" Tag="6.Code" x:Name="uiT7ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"
@@ -388,7 +384,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <FontIcon Grid.Row="8" Grid.Column="1" Margin="0,12,0,0" x:Name="uiT8IconEdit"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Foreground="{ThemeResource SystemAccentColor}"
+                      Foreground="{StaticResource ChangedDotBrush}"
                       FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
             <TextBox Grid.Row="8" Grid.Column="2" Margin="6,12,0,0" Tag="7.Code" x:Name="uiT8ValueCode"
                      Style="{StaticResource EditorParamEditTextBoxStyle}" MaxLength="4"

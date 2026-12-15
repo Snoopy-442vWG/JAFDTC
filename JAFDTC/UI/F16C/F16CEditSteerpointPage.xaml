@@ -84,11 +84,7 @@ https://www.gnu.org/licenses/.
 
             <!-- select poi
               -->
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="4"
-                       HorizontalAlignment="Left"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Steerpoint Initial Setup
-            </TextBlock>
+            <Border Grid.ColumnSpan="4" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">STEERPOINT INITIAL SETUP</TextBlock></Border>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,12"
                        HorizontalTextAlignment="Right"
@@ -338,11 +334,7 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Row="0" Margin="0,6,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}"
-                       VerticalAlignment="Center">
-                Referenced Points
-            </TextBlock>
+            <Border Grid.Row="0" Margin="0,6,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">REFERENCED POINTS</TextBlock></Border>
 
             <!-- referenced points
               -->

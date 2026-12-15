@@ -65,7 +65,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0"
                                   x:Name="uiModeSelectItem1Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
                             Navigation – NAV
@@ -79,7 +79,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0"
                                   x:Name="uiModeSelectItem2Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
                             Air-to-ground – ICP AG
@@ -93,7 +93,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0"
                                   x:Name="uiModeSelectItem3Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
                             Air-to-air – ICP AA
@@ -107,7 +107,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0"
                                   x:Name="uiModeSelectItem4Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;" />
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
                             Dogfight missle override – DGFT MSL OVRD
@@ -121,7 +121,7 @@ https://www.gnu.org/licenses/.
                         <FontIcon Grid.Column="0"
                                   x:Name="uiModeSelectItem5Icon"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
                             Dogfight override – DGFT DOGFIGHT
@@ -149,11 +149,7 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
         <StackPanel Grid.Row="1" Margin="0,24,0,0">
-            <TextBlock Margin="0,0,12,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}"
-                       VerticalAlignment="Center">
-                MFD Display Format to OSB Mapping:
-            </TextBlock>
+            <Border Margin="0,0,12,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">MFD DISPLAY FORMAT TO OSB MAPPING</TextBlock></Border>
         </StackPanel>
 
         <!--

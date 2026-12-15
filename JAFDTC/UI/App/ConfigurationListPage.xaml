@@ -41,6 +41,8 @@ https://www.gnu.org/licenses/.
         <!-- brush for linked system icons -->
         <SolidColorBrush x:Key="LinkedSysIconBrush" Color="{StaticResource TextFillColorTertiary}"/>
 
+        <!-- Load-to-Jet toolbar button: blue when enabled; grays via ClearValue when disabled -->
+        <SolidColorBrush x:Key="LoadJetFgEnabled" Color="#FF1A66CC"/>
     </Page.Resources>
 
     <Grid Margin="12,0,0,0">
@@ -58,10 +60,20 @@ https://www.gnu.org/licenses/.
         row 0 : header row
         ===============================================================================================================
         -->
-        <StackPanel Grid.Row="0"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Center">
+        <Grid Grid.Row="0">
+
+            <!-- airframe silhouette in the toolbar's left area; source switches with the selected
+                 airframe (set in BarComboAirframe_SelectionChanged and on load) -->
+            <Image x:Name="uiAirframeIcon"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Width="50" Height="40"
+                   Margin="14,8,0,2"
+                   Stretch="Uniform"/>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center">
 
             <!-- airframe drop-down selection -->
             <ComboBox Width="180"
@@ -69,21 +81,21 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       SelectionChanged="BarComboAirframe_SelectionChanged"
                       ToolTipService.ToolTip="Select Airframe Type">
-                <!-- Tag is enum JAFDTC.Models.Core.AirframeTypes -->
+                <!-- Tag is enum JAFDTC.Models.Core.AirframeTypes. Items are ordered alphabetically by
+                     display name; filtering keys off each item's Tag (not its position), and the stored
+                     last-airframe selection is a combo index guarded against overflow, so reordering only
+                     remaps the remembered filter once after upgrade. F-16C removed for 1.6.0 (ED native
+                     DTC surpassed JAFDTC). -->
                 <ComboBox.Items>
                     <TextBlock Text="A-10C Warthog" Tag="1"/>
-                    <!--
-                    <TextBlock Text="AH-64D Apache" Tag="2"/>
-                    <TextBlock Text="AV-8B Harrier" Tag="3"/>
-                    <TextBlock Text="F-14A/B Tomcat" Tag="8"/>
-                    -->
-                    <TextBlock Text="F-15E Strike Eagle" Tag="4"/>
-                    <TextBlock Text="F/A-18C Hornet" Tag="6"/>
-                    <!-- AH-64D, C-130J, CH-47F are last so saved airframe selections (combo index) from earlier versions still map -->
                     <TextBlock Text="AH-64D Apache" Tag="2"/>
                     <TextBlock Text="C-130J Hercules" Tag="9"/>
                     <TextBlock Text="CH-47F Chinook" Tag="10"/>
-                    <!--
+                    <TextBlock Text="F-15E Strike Eagle" Tag="4"/>
+                    <TextBlock Text="F/A-18C Hornet" Tag="6"/>
+                    <!-- not yet supported:
+                    <TextBlock Text="AV-8B Harrier" Tag="3"/>
+                    <TextBlock Text="F-14A/B Tomcat" Tag="8"/>
                     <TextBlock Text="Mirage 2000C" Tag="7"/>
                     -->
                 </ComboBox.Items>
@@ -151,7 +163,8 @@ https://www.gnu.org/licenses/.
                     </AppBarButton>
                 </CommandBar.SecondaryCommands>
             </CommandBar>
-        </StackPanel>
+            </StackPanel>
+        </Grid>
 
         <!--
         ===============================================================================================================
@@ -160,7 +173,7 @@ https://www.gnu.org/licenses/.
         -->
         <ui:ConfigurationListView Grid.Row="1" Margin="0,4,0,0"
                   x:Name="uiCfgListView"
-                  VerticalAlignment="Center"
+                  VerticalAlignment="Top"
                   HorizontalAlignment="Stretch"
                   IsDoubleTapEnabled="True"
                   SelectionChanged="CfgListView_SelectionChanged"
@@ -168,6 +181,16 @@ https://www.gnu.org/licenses/.
                   DoubleTapped="CfgListView_DoubleClick"
                   ItemsSource="{x:Bind ConfigList.ConfigsFiltered}">
             <ui:ConfigurationListView.Resources>
+                <!-- selected config = dark-gray fill with light text; unselected keeps the translucent box -->
+                <SolidColorBrush x:Key="ListViewItemBackground" Color="#2EFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#3DFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#2EFFFFFF"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF585858"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF4E4E4E"/>
+                <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPressed" Color="#FF454545"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="White"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="White"/>
+                <SolidColorBrush x:Key="ListViewItemForegroundSelectedPressed" Color="White"/>
                 <MenuFlyout x:Name="uiCfgListCtxMenuFlyout">
                     <MenuFlyout.Items>
                         <MenuFlyoutItem Text="Edit" Icon="Edit" Click="CmdOpen_Click"/>
@@ -201,9 +224,25 @@ https://www.gnu.org/licenses/.
                     </MenuFlyout.Items>
                 </MenuFlyout>
             </ui:ConfigurationListView.Resources>
+            <ui:ConfigurationListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="0,0,0,6"/>
+                    <Setter Property="CornerRadius" Value="0"/>
+                </Style>
+            </ui:ConfigurationListView.ItemContainerStyle>
             <ui:ConfigurationListView.ItemTemplate>
                 <DataTemplate x:DataType="local:IConfiguration">
-                    <Grid Margin="7">
+                    <!-- DART-style box: outline only; the list-item container paints the fill so the
+                         selected item can show a dark-gray background (see brush overrides below). -->
+                    <Border Background="Transparent"
+                            BorderBrush="#FF5A84C4"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            Padding="8,6"
+                            HorizontalAlignment="Stretch">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="32"/>
                             <ColumnDefinition Width="*"/>
@@ -220,9 +259,11 @@ https://www.gnu.org/licenses/.
                                        FontSize="18"
                                        FontWeight="Bold"
                                        Text="{x:Bind Name}"/>
+                            <!-- no explicit Foreground: inherits the item's (black normally, white when
+                                 selected); Opacity keeps the dimmed look on either background -->
                             <TextBlock FontSize="12"
                                        FontStyle="Italic"
-                                       Foreground="{StaticResource TextFillColorTertiary}"
+                                       Opacity="0.75"
                                        Text="{x:Bind SystemInfoTextUI}"/>
                         </StackPanel>
                         <Grid Grid.Column="2">
@@ -254,6 +295,7 @@ https://www.gnu.org/licenses/.
                             </TextBlock>
                         </Grid>
                     </Grid>
+                    </Border>
                 </DataTemplate>
             </ui:ConfigurationListView.ItemTemplate>
         </ui:ConfigurationListView>

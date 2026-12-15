@@ -53,6 +53,14 @@ namespace JAFDTC.UI.Controls
         public event Action DoReset;
         private void OnDoReset() => DoReset?.Invoke();
 
+        /// <summary>fires asking the page to revert the system to its on-entry snapshot.</summary>
+        public event Action DoRevertToPrevious;
+        private void OnDoRevertToPrevious() => DoRevertToPrevious?.Invoke();
+
+        /// <summary>fires asking the page to reset the system to the 442 vWG Battle Book standard.</summary>
+        public event Action DoResetToStandard;
+        private void OnDoResetToStandard() => DoResetToStandard?.Invoke();
+
         public LinkResetBtnsControl()
         {
             InitializeComponent();
@@ -78,6 +86,14 @@ namespace JAFDTC.UI.Controls
             uiPageBtnReset.IsEnabled = enabled;
         }
 
+        // show/hide the DSMS-only buttons (revert-to-previous, reset-to-standard).
+        public void ShowDSMSButtons(bool show)
+        {
+            Visibility v = show ? Visibility.Visible : Visibility.Collapsed;
+            uiPageBtnRevertPrev.Visibility = v;
+            uiPageBtnResetStd.Visibility = v;
+        }
+
         private void UpdateLinkControls()
         {
             Utilities.RebuildLinkControls(_config, _systemTag, _uidToConfigMap, uiPageBtnTxtLink, uiPageTxtLink);
@@ -96,6 +112,34 @@ namespace JAFDTC.UI.Controls
                 _config.UnlinkSystem(_systemTag);
                 UpdateLinkControls();
                 OnDoReset();
+                _config.Save(_parentPage, _systemTag);
+                OnAfterConfigLinkedOrReset();
+            }
+        }
+
+        private async void PageBtnRevertPrev_Click(object _, RoutedEventArgs __)
+        {
+            ContentDialogResult result = await Utilities.Message2BDialog(Content.XamlRoot,
+                "Revert All to Previous?",
+                "Revert all munition settings to what they were when you opened DSMS? Edits made since will be lost.",
+                "Revert");
+            if (result == ContentDialogResult.Primary)
+            {
+                OnDoRevertToPrevious();
+                _config.Save(_parentPage, _systemTag);
+                OnAfterConfigLinkedOrReset();
+            }
+        }
+
+        private async void PageBtnResetStd_Click(object _, RoutedEventArgs __)
+        {
+            ContentDialogResult result = await Utilities.Message2BDialog(Content.XamlRoot,
+                "Reset to 442 vWG Standard?",
+                "Reset all munition settings (except laser code) to the 442 vWG Battle Book standard? This cannot be undone.",
+                "Reset");
+            if (result == ContentDialogResult.Primary)
+            {
+                OnDoResetToStandard();
                 _config.Save(_parentPage, _systemTag);
                 OnAfterConfigLinkedOrReset();
             }

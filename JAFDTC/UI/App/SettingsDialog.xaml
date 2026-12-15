@@ -26,17 +26,23 @@ https://www.gnu.org/licenses/.
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-    Title="JAFDTC Settings"
+    Background="#FFC0C0C0"
+    Padding="0"
     DefaultButton="Primary"
     PrimaryButtonText="OK"
-    CloseButtonText="Cancel"
-    Background="Gray">
+    CloseButtonText="Cancel">
 
     <ContentDialog.Resources>
         <Style TargetType="local:SettingsDialog" BasedOn="{StaticResource DefaultContentDialogStyle}"/>
+        <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFC0C0C0"/>
+        <SolidColorBrush x:Key="ContentDialogForeground" Color="#FF101010"/>
     </ContentDialog.Resources>
 
-    <Grid>
+    <StackPanel Background="#FFC0C0C0" Padding="24,12,24,16">
+        <Border Background="#FF0B0B0B" Padding="14,4,16,4" CornerRadius="0" HorizontalAlignment="Left" Margin="0,0,0,14">
+            <TextBlock Foreground="White" FontWeight="SemiBold" FontSize="15" CharacterSpacing="90">JAFDTC SETTINGS</TextBlock>
+        </Border>
+        <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -143,4 +149,5 @@ https://www.gnu.org/licenses/.
             <TextBlock TextWrapping="Wrap">Copy my existing files to the new folder (JAFDTC restarts to switch)</TextBlock>
         </CheckBox>
     </Grid>
+    </StackPanel>
 </ContentDialog>

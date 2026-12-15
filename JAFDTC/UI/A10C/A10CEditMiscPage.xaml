@@ -80,10 +80,11 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition/>
             </Grid.ColumnDefinitions>
 
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                CDU Miscellaneous Configuration:
-            </TextBlock>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-12,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="5" Grid.RowSpan="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-12,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="8" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-12,-8"/>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">CDU MISCELLANEOUS CONFIGURATION</TextBlock></Border>
 
             <!-- Coordinate System setup -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0"
@@ -160,10 +161,7 @@ https://www.gnu.org/licenses/.
                 </ComboBox.Items>
             </ComboBox>
 
-            <TextBlock Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                AAP Configuration:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="5" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">AAP CONFIGURATION</TextBlock></Border>
 
             <!-- STEER PT Knob setup -->
             <TextBlock Grid.Row="6" Grid.Column="0" Margin="12,12,0,0"
@@ -208,10 +206,7 @@ https://www.gnu.org/licenses/.
                 </ComboBox.Items>
             </ComboBox>
 
-            <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Autopilot Configuration:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="8" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">AUTOPILOT CONFIGURATION</TextBlock></Border>
 
             <!-- Autopilot Mode Switch setup -->
             <TextBlock Grid.Row="9" Grid.Column="0" Margin="12,12,0,0"
@@ -264,10 +259,11 @@ https://www.gnu.org/licenses/.
 
             <!-- Altitude Warnings -->
 
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Altitude Warnings:
-            </TextBlock>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-12,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="4" Grid.RowSpan="3" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-12,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="7" Grid.RowSpan="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-12,-8"/>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">ALTITUDE WARNINGS</TextBlock></Border>
 
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0"
                        Style="{StaticResource EditorParamStaticTextBlockStyle}"
@@ -318,10 +314,7 @@ https://www.gnu.org/licenses/.
             
             <!-- TACAN setup -->
 
-            <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TACAN Configuration:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="4" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TACAN CONFIGURATION</TextBlock></Border>
             
             <TextBlock Grid.Row="5" Grid.Column="0" Margin="12,12,0,0"
                        Style="{StaticResource EditorParamStaticTextBlockStyle}"
@@ -375,10 +368,7 @@ https://www.gnu.org/licenses/.
 
             <!-- IFF setup -->
 
-            <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                IFF Configuration:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="7" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">IFF CONFIGURATION</TextBlock></Border>
             
             <TextBlock Grid.Row="8" Grid.Column="0" Margin="12,12,0,0"
                        Style="{StaticResource EditorParamStaticTextBlockStyle}"
@@ -406,7 +396,7 @@ https://www.gnu.org/licenses/.
             </TextBlock>
             <CheckBox Margin="12,12,0,0" Grid.Row="9" Grid.Column="1"
                       x:Name="uiCheckIFFMode4On"
-                      Tag="IFFMode4On"
+                      ToolTipService.ToolTip="Turn IFF Mode 4 on when the tape loads" Tag="IFFMode4On"
                       Click="CheckBox_Clicked"/>
             
             <TextBlock Grid.Row="10" Grid.Column="0" Margin="12,12,0,0"
@@ -431,10 +421,9 @@ https://www.gnu.org/licenses/.
         ===============================================================================================================
         -->
 
-        <StackPanel Grid.Row="0" Grid.Column="3" Margin="30,8,16,8" VerticalAlignment="Top" HorizontalAlignment="Left">
-        <TextBlock Style="{StaticResource EditorTitleTextBlockStyle}">
-            MFCD Layout:
-        </TextBlock>
+        <Border Grid.Row="0" Grid.Column="3" Margin="30,8,16,8" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource DartCard}" Padding="4,4,14,14">
+        <StackPanel>
+        <Border Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">MFCD LAYOUT</TextBlock></Border>
         <Grid Margin="0,12,0,0" HorizontalAlignment="Left">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -662,6 +651,7 @@ https://www.gnu.org/licenses/.
             </ComboBox>
         </Grid>
         </StackPanel>
+        </Border>
 
         <!--
         ===============================================================================================================

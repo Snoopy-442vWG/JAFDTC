@@ -666,6 +666,14 @@ namespace JAFDTC.UI.Base
         //
         // ------------------------------------------------------------------------------------------------------------
 
+        // tooltips for the airframe extra-option checkboxes, keyed by the option label. falls back to
+        // the label itself so the control is always tipped.
+        private static readonly Dictionary<string, string> _extraOptToolTips = new()
+        {
+            ["Use waypoints to create flight plan"] = "Build the jet flight plan from these waypoints when the tape loads",
+            ["Set Flight Plan Sequencing Mode to Manual"] = "Set CDU flight-plan sequencing to manual instead of automatic",
+        };
+
         /// <summary>
         /// on navigating to this page, set up our internal and ui state based on the configuration we are editing.
         ///
@@ -688,11 +696,15 @@ namespace JAFDTC.UI.Base
             string extraLabel = PageHelper.ExtraOptionLabel;
             uiCkboxExtraOption.Visibility = (extraLabel == null) ? Visibility.Collapsed : Visibility.Visible;
             uiCkboxExtraOption.Content = extraLabel;
+            ToolTipService.SetToolTip(uiCkboxExtraOption,
+                (extraLabel != null) ? _extraOptToolTips.GetValueOrDefault(extraLabel, extraLabel) : null);
             uiCkboxExtraOption.IsChecked = (extraLabel != null) && PageHelper.GetExtraOption(Config);
 
             string extraLabel2 = PageHelper.ExtraOption2Label;
             uiCkboxExtraOption2.Visibility = (extraLabel2 == null) ? Visibility.Collapsed : Visibility.Visible;
             uiCkboxExtraOption2.Content = extraLabel2;
+            ToolTipService.SetToolTip(uiCkboxExtraOption2,
+                (extraLabel2 != null) ? _extraOptToolTips.GetValueOrDefault(extraLabel2, extraLabel2) : null);
             uiCkboxExtraOption2.IsChecked = (extraLabel2 != null) && PageHelper.GetExtraOption2(Config);
 
             EditNavpt.CollectionChanged += CollectionChangedHandler;

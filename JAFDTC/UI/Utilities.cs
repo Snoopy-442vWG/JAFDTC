@@ -149,6 +149,30 @@ namespace JAFDTC.UI
         // ------------------------------------------------------------------------------------------------------------
 
         /// <summary>
+        /// wrap dialog content in a gray (#C0C0C0) panel with an optional bold title (DART look). needed because the
+        /// WinUI ContentDialog content presenter defaults to a white background in the light theme.
+        /// </summary>
+        public static Grid MakeGrayDialogPanel(string title, UIElement body)
+        {
+            StackPanel sp = new() { Orientation = Orientation.Vertical };
+            if (!string.IsNullOrEmpty(title))
+                sp.Children.Add(new TextBlock
+                {
+                    Text = title,
+                    FontSize = 20,
+                    FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
+                    Margin = new Thickness(0, 0, 0, 12)
+                });
+            sp.Children.Add(body);
+            return new Grid
+            {
+                Background = new SolidColorBrush(Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
+                Padding = new Thickness(24, 18, 24, 18),
+                Children = { sp }
+            };
+        }
+
+        /// <summary>
         /// return a ContentDialog dialog with an single button ready for presentation via await.
         /// </summary>
         public static IAsyncOperation<ContentDialogResult> Message1BDialog(XamlRoot root, string title,
@@ -157,8 +181,8 @@ namespace JAFDTC.UI
             return new ContentDialog()
             {
                 XamlRoot = root,
-                Title = title,
-                Content = message,
+                Content = MakeGrayDialogPanel(title, new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap }),
+                Padding = new Thickness(0),
                 PrimaryButtonText = button,
                 DefaultButton = ContentDialogButton.Primary
             }.ShowAsync(ContentDialogPlacement.Popup);
@@ -174,8 +198,8 @@ namespace JAFDTC.UI
             return new ContentDialog()
             {
                 XamlRoot = root,
-                Title = title,
-                Content = message,
+                Content = MakeGrayDialogPanel(title, new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap }),
+                Padding = new Thickness(0),
                 PrimaryButtonText = btnPrimary,
                 CloseButtonText = btnClose,
                 DefaultButton = ContentDialogButton.Primary
@@ -193,8 +217,8 @@ namespace JAFDTC.UI
             return new ContentDialog()
             {
                 XamlRoot = root,
-                Title = title,
-                Content = message,
+                Content = MakeGrayDialogPanel(title, new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap }),
+                Padding = new Thickness(0),
                 PrimaryButtonText = btnPrimary,
                 SecondaryButtonText = btnSecondary,
                 CloseButtonText = btnClose,

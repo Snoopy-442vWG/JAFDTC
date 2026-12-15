@@ -58,6 +58,22 @@ https://www.gnu.org/licenses/.
         <StackPanel Grid.Column="1"
                         VerticalAlignment="Bottom"
                         Orientation="Horizontal">
+            <Button x:Name="uiPageBtnResetStd" Visibility="Collapsed" Margin="0,0,8,0"
+                        Click="PageBtnResetStd_Click"
+                        ToolTipService.ToolTip="Reset all munition settings (except laser code) to the 442 vWG Battle Book standard">
+                <StackPanel Orientation="Horizontal">
+                    <FontIcon Margin="0,0,6,0" FontFamily="Segoe Fluent Icons" FontSize="14" Glyph="&#xE930;"/>
+                    <TextBlock VerticalAlignment="center">Reset to 442 vWG Standard</TextBlock>
+                </StackPanel>
+            </Button>
+            <Button x:Name="uiPageBtnRevertPrev" Visibility="Collapsed" Margin="0,0,8,0"
+                        Click="PageBtnRevertPrev_Click"
+                        ToolTipService.ToolTip="Revert all munition settings to what they were when you opened DSMS">
+                <StackPanel Orientation="Horizontal">
+                    <FontIcon Margin="0,0,6,0" FontFamily="Segoe Fluent Icons" FontSize="14" Glyph="&#xE7A7;"/>
+                    <TextBlock VerticalAlignment="center">Revert all to previous</TextBlock>
+                </StackPanel>
+            </Button>
             <Button x:Name="uiPageBtnReset"
                         Click="PageBtnReset_Click"
                         ToolTipService.ToolTip="Reset the configuration of this system to its defaults">

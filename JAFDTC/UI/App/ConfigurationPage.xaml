@@ -36,7 +36,24 @@ https://www.gnu.org/licenses/.
     <Page.Resources>
 
         <!-- data template for editor list -->
+        <!-- DART-style nav buttons -->
+        <Style x:Key="NavButtonFace" TargetType="Border">
+            <Setter Property="Background" Value="#2EFFFFFF"/>
+            <Setter Property="BorderBrush" Value="#FF5A84C4"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="0"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+        <Style x:Key="NavButtonItemStyle" TargetType="ListViewItem">
+            <Setter Property="Margin" Value="6,3,10,3"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MinHeight" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="CornerRadius" Value="0"/>
+        </Style>
+
         <DataTemplate x:Key="NavListEditorsItemTemplate" x:DataType="local:ConfigEditorPageInfo">
+            <Border Style="{StaticResource NavButtonFace}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -56,10 +73,12 @@ https://www.gnu.org/licenses/.
                            VerticalAlignment="Center"
                            Text="{x:Bind Label}"/>
             </Grid>
+            </Border>
         </DataTemplate>
 
         <!-- data template for aux list -->
         <DataTemplate x:Key="NavListAuxItemTemplate" x:DataType="local:ConfigAuxCommandInfo">
+            <Border Style="{StaticResource NavButtonFace}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -73,20 +92,37 @@ https://www.gnu.org/licenses/.
                            VerticalAlignment="Center"
                            Text="{x:Bind Label}"/>
             </Grid>
+            </Border>
         </DataTemplate>
 
         <!-- brush for icons for editors without changes -->
-        <SolidColorBrush x:Key="EditorListIconNormalBrush" Color="{ThemeResource TextFillColorPrimary}"/>
+        <SolidColorBrush x:Key="EditorListIconNormalBrush" Color="#FFDBE7FB"/>
 
         <!-- brush for iconds for editors with changes -->
-        <SolidColorBrush x:Key="EditorListIconHighlightBrush" Color="{ThemeResource SystemAccentColor}"/>
+        <SolidColorBrush x:Key="EditorListIconHighlightBrush" Color="#FF5BE38A"/>
 
         <!-- brush for icons for editors without changes -->
-        <SolidColorBrush x:Key="ItemEnabled" Color="{ThemeResource TextFillColorPrimary}"/>
+        <SolidColorBrush x:Key="ItemEnabled" Color="#FFDBE7FB"/>
 
         <!-- brush for icons for editors without changes -->
-        <SolidColorBrush x:Key="ItemDisabled" Color="{ThemeResource TextFillColorTertiary}"/>
+        <SolidColorBrush x:Key="ItemDisabled" Color="#80DBE7FB"/>
 
+        <!-- Load-to-Jet pill fill, enabled vs disabled -->
+        <SolidColorBrush x:Key="LoadJetFillEnabled" Color="#FF1A66CC"/>
+        <SolidColorBrush x:Key="LoadJetFillDisabled" Color="#FF3A4556"/>
+
+
+        <!-- DART-style gradient brushes (Stage 1) -->
+        <LinearGradientBrush x:Key="DartHeaderBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FF0A1F5C" Offset="0.0"/>
+            <GradientStop Color="#FF2A5CA8" Offset="0.55"/>
+            <GradientStop Color="#FF92B6EA" Offset="1.0"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DartPaneBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FF0A1F5C" Offset="0.0"/>
+            <GradientStop Color="#FF2A5CA8" Offset="1.0"/>
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="DartNavTextBrush" Color="#FFDBE7FB"/>
 
     </Page.Resources>
 
@@ -101,7 +137,7 @@ https://www.gnu.org/licenses/.
         row 0 : header row
         ===============================================================================================================
         -->
-        <Grid Grid.Row="0" Margin="8,8,8,4"
+        <Grid Grid.Row="0" Margin="0" Background="#FF13294B"
               VerticalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -119,39 +155,50 @@ https://www.gnu.org/licenses/.
                           IsEnabled="True"
                           Click="HdrBtnBack_Click"
                           ToolTipService.ToolTip="Return to configuration list">
-                <SymbolIcon Symbol="Back"/>
+                <SymbolIcon Symbol="Back" Foreground="White"/>
             </AppBarButton>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="8,0,0,0">
                 <TextBlock Margin="0,0,4,0"
-                           x:Name="uiHdrTxtConfigIsFav"
+                           x:Name="uiHdrTxtConfigIsFav" Foreground="White"
                            VerticalAlignment="Center"
                            FontFamily="Segoe Fluent Icons" 
                            FontSize="14">
                     &#xE735;
                 </TextBlock>
                 <TextBlock Margin="4,0,0,4"
-                           x:Name="uiHdrTxtConfigName"
+                           x:Name="uiHdrTxtConfigName" Foreground="White"
                            VerticalAlignment="Center"
                            FontSize="20"
                            FontWeight="SemiBold">
                     FIXUP: Config Name
                 </TextBlock>
             </StackPanel>
-            <TextBlock Grid.Column="2" Margin="0,0,4,0"
-                       x:Name="uiNavTxtAirframeName"
-                       Style="{StaticResource TableHeaderTextStyle}"
+            <StackPanel Grid.Column="2" Orientation="Horizontal"
+                        HorizontalAlignment="Right" VerticalAlignment="Center">
+                <!-- white airframe silhouette; source set in code to match the config's airframe.
+                     Sized/margined so it clears the lighter-blue band above and gray content below. -->
+                <Image x:Name="uiNavImgAirframe"
                        VerticalAlignment="Center"
-                       HorizontalAlignment="Right">
-                FIXUP: Airframe Name
-            </TextBlock>
+                       Height="32" Width="40"
+                       Margin="0,4,10,4"
+                       Stretch="Uniform"/>
+                <TextBlock Margin="0,0,4,0"
+                           x:Name="uiNavTxtAirframeName" Foreground="White"
+                           Style="{StaticResource TableHeaderTextStyle}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Right">
+                    FIXUP: Airframe Name
+                </TextBlock>
+            </StackPanel>
             <AppBarButton Grid.Column="3" Height="48" Margin="8,2,0,0"
                           x:Name="uiHdrBtnExport"
                           VerticalAlignment="Center"
                           IsEnabled="True"
                           Click="HdrBtnExport_Click"
                           ToolTipService.ToolTip="Export configuration to JAFDTC file">
-                <SymbolIcon Symbol="Upload"/>
+                <SymbolIcon Symbol="Upload" Foreground="White"/>
             </AppBarButton>
+            <Border Grid.Column="0" Grid.ColumnSpan="5" VerticalAlignment="Bottom" Height="1" Background="#FF0B0B0B"/>
         </Grid>
 
         <!--
@@ -161,7 +208,7 @@ https://www.gnu.org/licenses/.
         -->
         <SplitView Grid.Row="1"
                    x:Name="uiNavSplitView"
-                   PaneBackground="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+                   PaneBackground="{StaticResource DartPaneBrush}"
                    IsPaneOpen="True"
                    OpenPaneLength="200"
                    CompactPaneLength="48"
@@ -187,8 +234,19 @@ https://www.gnu.org/licenses/.
                               RightTapped="NavListEditors_RightTapped"
                               SelectionChanged="NavListEditors_SelectionChanged"
                               ItemsSource="{x:Bind EditorPages}"
-                              ItemTemplate="{StaticResource NavListEditorsItemTemplate}">
+                              ItemTemplate="{StaticResource NavListEditorsItemTemplate}"
+                              ItemContainerStyle="{StaticResource NavButtonItemStyle}">
                         <ListView.Resources>
+                            <SolidColorBrush x:Key="ListViewItemForeground" Color="#FFDBE7FB"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
+                            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
                             <MenuFlyout x:Name="uiNavListEditorsCtxMenuFlyout">
                                 <MenuFlyout.Items>
                                     <MenuFlyoutItem Text="Copy" Icon="Copy" Click="CmdCopy_Click"/>
@@ -213,7 +271,20 @@ https://www.gnu.org/licenses/.
                               IsItemClickEnabled="True"
                               ItemClick="NavListAuxCmd_ItemClick"
                               ItemsSource="{x:Bind AuxCommands}"
-                              ItemTemplate="{StaticResource NavListAuxItemTemplate}">
+                              ItemTemplate="{StaticResource NavListAuxItemTemplate}"
+                              ItemContainerStyle="{StaticResource NavButtonItemStyle}">
+                        <ListView.Resources>
+                            <SolidColorBrush x:Key="ListViewItemForeground" Color="#FFDBE7FB"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
+                            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
+                        </ListView.Resources>
                     </ListView>
                     
                     <!-- load to jet button
@@ -225,7 +296,20 @@ https://www.gnu.org/licenses/.
                               IsItemClickEnabled="True"
                               IsEnabled="True"
                               ItemClick="NavListLoadToJet_ItemClick">
+                        <ListView.Resources>
+                            <SolidColorBrush x:Key="ListViewItemForeground" Color="#FFDBE7FB"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelected" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemForegroundPressed" Color="#FFFFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPointerOver" Color="#26FFFFFF"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundPressed" Color="#FF285AA6"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelected" Color="#FF2E63B5"/>
+                            <SolidColorBrush x:Key="ListViewItemBackgroundSelectedPointerOver" Color="#FF3A72C8"/>
+                            <SolidColorBrush x:Key="ListViewItemSelectionIndicatorBrush" Color="#FF5BE38A"/>
+                        </ListView.Resources>
                         <ListView.Items>
+                            <Border x:Name="uiBorderLoadToJet" Background="{StaticResource LoadJetFillEnabled}" CornerRadius="6" Padding="10,6" Margin="8,2,8,2">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -243,6 +327,7 @@ https://www.gnu.org/licenses/.
                                     Load Tape to Jet
                                 </TextBlock>
                             </Grid>
+                            </Border>
                         </ListView.Items>
                     </ListView>
                 </Grid>

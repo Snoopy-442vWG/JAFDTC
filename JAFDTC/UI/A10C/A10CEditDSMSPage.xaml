@@ -31,6 +31,19 @@ https://www.gnu.org/licenses/.
 
     <NavigationView PaneDisplayMode="Top" IsSettingsVisible="False" IsBackButtonVisible="Collapsed"
                     SelectionChanged="NavigationView_SelectionChanged">
+        <NavigationView.Resources>
+            <SolidColorBrush x:Key="TopNavigationViewItemForeground" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemForegroundPointerOver" Color="#FF0A1F44"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemForegroundPressed" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelected" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelectedPointerOver" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemForegroundSelectedPressed" Color="#FFFFFFFF"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelected" Color="#FF0B0B0B"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPointerOver" Color="#FF0B0B0B"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemBackgroundSelectedPressed" Color="#FF0B0B0B"/>
+            <SolidColorBrush x:Key="TopNavigationViewItemBackgroundPointerOver" Color="#33000000"/>
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FF5BE38A"/>
+        </NavigationView.Resources>
         <NavigationView.MenuItems>
             <NavigationViewItem x:Name="uiMunitionTab" IsSelected="True">
                 <Grid>
@@ -41,7 +54,7 @@ https://www.gnu.org/licenses/.
                     <FontIcon Grid.Column="0"
                                   x:Name="uiIconMunitionTab"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                     <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -59,7 +72,7 @@ https://www.gnu.org/licenses/.
                     <FontIcon Grid.Column="0"
                                   x:Name="uiIconProfileTab"
                                   VerticalAlignment="Center"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                     <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">

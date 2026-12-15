@@ -26,6 +26,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
@@ -127,6 +128,14 @@ namespace JAFDTC.UI.App
             TextBlock item = (TextBlock)uiBarComboAirframe.Items[Settings.LastAirframeSelection];
             CurAirframe = (AirframeTypes)int.Parse((string)item.Tag);
 
+            // F-16C is soft-hidden for 1.6.0; if a saved selection resolves to it, fall back to the A-10C.
+            if (CurAirframe == AirframeTypes.F16C)
+            {
+                Settings.LastAirframeSelection = 0;
+                item = (TextBlock)uiBarComboAirframe.Items[0];
+                CurAirframe = (AirframeTypes)int.Parse((string)item.Tag);
+            }
+
             ConfigList = new ConfigurationList(CurAirframe);
 
             if (!string.IsNullOrEmpty(Settings.LastConfigFilenameSelection))
@@ -152,6 +161,7 @@ namespace JAFDTC.UI.App
             }
 
             uiBarComboAirframe.SelectedIndex = Settings.LastAirframeSelection;
+            UpdateAirframeIcon(CurAirframe);
 
             // this will rebuild interface state...
             //
@@ -399,6 +409,10 @@ namespace JAFDTC.UI.App
                     uiBarBtnExport.IsEnabled = isEnabled;
                     uiBarBtnLoadJet.IsEnabled = (isEnabled && CurApp.IsDCSAvailable && isJetMatched && 
                                                  !CurApp.IsDCSUploadInFlight);
+                    if (uiBarBtnLoadJet.IsEnabled)
+                        uiBarBtnLoadJet.Foreground = (SolidColorBrush)Resources["LoadJetFgEnabled"];
+                    else
+                        uiBarBtnLoadJet.ClearValue(Microsoft.UI.Xaml.Controls.Control.ForegroundProperty);
                     uiBarBtnLoadJetIcon.Glyph = (CurApp.IsDCSUploadInFlight) ? "\xEB4C" : "\xE709";
                     uiBarBtnFocusDCS.IsEnabled = CurApp.IsDCSAvailable;
                     IsRebuildPending = false;
@@ -459,6 +473,7 @@ namespace JAFDTC.UI.App
         {
             TextBlock item = (TextBlock)uiBarComboAirframe.SelectedItem;
             AirframeTypes newAirframe = (item != null) ? (AirframeTypes)int.Parse((string)item.Tag) : CurAirframe;
+            UpdateAirframeIcon(newAirframe);
             if (newAirframe != CurAirframe)
             {
                 ConfigFilterBox.Text = "";
@@ -467,6 +482,35 @@ namespace JAFDTC.UI.App
                 ConfigList.LoadConfigurationsForAirframe(CurAirframe);
                 Settings.LastAirframeSelection = uiBarComboAirframe.SelectedIndex;
                 RebuildInterfaceState();
+            }
+        }
+
+        /// <summary>
+        /// update the airframe silhouette shown at the left of the toolbar to match the airframe.
+        /// </summary>
+        private void UpdateAirframeIcon(AirframeTypes airframe)
+        {
+            if (uiAirframeIcon == null)
+                return;
+            string asset = airframe switch
+            {
+                AirframeTypes.A10C => "af_a10c.png",
+                AirframeTypes.AH64D => "af_ah64d.png",
+                AirframeTypes.C130J => "af_c130j.png",
+                AirframeTypes.CH47F => "af_ch47f.png",
+                AirframeTypes.F15E => "af_f15e.png",
+                AirframeTypes.FA18C => "af_f18c.png",
+                _ => null
+            };
+            if (asset != null)
+            {
+                uiAirframeIcon.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
+                    new Uri($"ms-appx:///Assets/{asset}"));
+                uiAirframeIcon.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                uiAirframeIcon.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -730,24 +774,133 @@ namespace JAFDTC.UI.App
         /// </summary>
         private async void CmdAbout_Click(object sender, RoutedEventArgs args)
         {
-            string content = $"Just Another #%*@^!& DTC, {Globals.BuildJAFDTC}\n" +
-                             $"\n" +
-                             $"Standing on the shoulders of DCS-DTC, DCSWE, and many others. You can find " +
-                             $"us on github. JAFDTC is free software released under GPLv3 (see gnu.org for " +
-                             $"more), share and enjoy!\n" +
-                             $"\n" +
-                             $"On borrowed time until ED releases their native solution (2 weeks!)...\n" +
-                             $"\n" +
-                             $"A Raven & fizzle & Rage / 51st VFW fork / 442 vWG fork by Snoopy";
-            ContentDialog dialog = new()
+            // ----- DART-style About: navy gradient title bar + gray body -----
+
+            ContentDialog dialog = new();
+
+            // title bar: navy gradient, white title, close (x) button  (mirrors DART .mtitle)
+            LinearGradientBrush titleGrad = new()
             {
-                XamlRoot = Content.XamlRoot,
-                Title = $"JAFDTC {Settings.VersionJAFDTC}",
-                Content = content,
-                PrimaryButtonText = "OK",
-                DefaultButton = ContentDialogButton.Primary,
-                Background = new SolidColorBrush(Microsoft.UI.Colors.Gray)
+                StartPoint = new Windows.Foundation.Point(0, 0.5),
+                EndPoint = new Windows.Foundation.Point(1, 0.5)
             };
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x24, 0x6A), Offset = 0.0 });
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0x3A, 0x6E, 0xA5), Offset = 0.55 });
+            titleGrad.GradientStops.Add(new GradientStop { Color = Windows.UI.Color.FromArgb(0xFF, 0xA6, 0xCA, 0xF0), Offset = 1.0 });
+
+            TextBlock titleText = new()
+            {
+                Text = "About JAFDTC",
+                FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                FontSize = 13,
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.White),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(9, 0, 0, 0)
+            };
+            Grid.SetColumn(titleText, 0);
+
+            Button titleClose = new()
+            {
+                Content = "×",
+                FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                Width = 26, Height = 20, Padding = new Thickness(0), MinWidth = 0,
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Right,
+                Margin = new Thickness(0, 0, 4, 0),
+                Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
+                Foreground = new SolidColorBrush(Microsoft.UI.Colors.Black),
+                CornerRadius = new CornerRadius(0)
+            };
+            titleClose.Click += (s, e) => dialog.Hide();
+            Grid.SetColumn(titleClose, 1);
+
+            Grid titleGrid = new() { Height = 28 };
+            titleGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            titleGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            titleGrid.Children.Add(titleText);
+            titleGrid.Children.Add(titleClose);
+
+            Border titleBar = new() { Background = titleGrad, Child = titleGrid };
+
+            // header: logo + title + subtitle (grid so the subtitle wraps instead of clipping)
+            Image logo = new()
+            {
+                Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/JAFDTC_Icon.png")),
+                Width = 64, Height = 64, VerticalAlignment = VerticalAlignment.Top,
+                Margin = new Thickness(0, 0, 14, 0)
+            };
+            Grid.SetColumn(logo, 0);
+
+            StackPanel headerText = new() { Orientation = Orientation.Vertical, VerticalAlignment = VerticalAlignment.Center };
+            headerText.Children.Add(new TextBlock
+            {
+                Text = $"JAFDTC {Settings.VersionJAFDTC}",
+                FontSize = 18, FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x1A, 0xA0))
+            });
+            headerText.Children.Add(new TextBlock
+            {
+                Text = $"Just Another #%*@^!& DTC - {Settings.VersionJAFDTC} (442 vWG build)",
+                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0),
+                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x33, 0x33, 0x33))
+            });
+            Grid.SetColumn(headerText, 1);
+
+            Grid header = new() { Margin = new Thickness(0, 0, 0, 12) };
+            header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            header.Children.Add(logo);
+            header.Children.Add(headerText);
+
+            // body narrative with links (DART blue)
+            SolidColorBrush linkBlue = new(Windows.UI.Color.FromArgb(0xFF, 0x0A, 0x1A, 0xA0));
+            TextBlock tb = new() { TextWrapping = TextWrapping.Wrap };
+            tb.Inlines.Add(new Run { Text = "JAFDTC simulates the ability to upload data typically saved on a data transfer cartridge (DTC) into a DCS module during start-up." });
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
+
+            Hyperlink linkJAFDTC = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/JAFDTC/releases"), Foreground = linkBlue };
+            linkJAFDTC.Inlines.Add(new Run { Text = "JAFDTC (442 vWG build)" });
+            tb.Inlines.Add(linkJAFDTC);
+            tb.Inlines.Add(new Run { Text = " is free software released under " });
+            Hyperlink linkGpl = new() { NavigateUri = new Uri("https://www.gnu.org/licenses/gpl-3.0.html"), Foreground = linkBlue };
+            linkGpl.Inlines.Add(new Run { Text = "GPLv3" });
+            tb.Inlines.Add(linkGpl);
+            tb.Inlines.Add(new Run { Text = " - plan, share, and enjoy." });
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
+
+            tb.Inlines.Add(new Run { Text = "Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is brought to you by the 442nd Virtual Wing built with " });
+            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://www.anthropic.com/claude"), Foreground = linkBlue };
+            linkClaude.Inlines.Add(new Run { Text = "Claude" });
+            tb.Inlines.Add(linkClaude);
+            tb.Inlines.Add(new Run { Text = " - visit our Discord at " });
+            Hyperlink linkDiscord = new() { NavigateUri = new Uri("https://discord.gg/442vwg"), Foreground = linkBlue };
+            linkDiscord.Inlines.Add(new Run { Text = "https://discord.gg/442vwg" });
+            tb.Inlines.Add(linkDiscord);
+            tb.Inlines.Add(new Run { Text = "." });
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
+
+            tb.Inlines.Add(new Run { Text = "The companion application DART (A-10C Delivery Analysis & Ref Tool) can be downloaded " });
+            Hyperlink linkDart = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/DART/releases"), Foreground = linkBlue };
+            linkDart.Inlines.Add(new Run { Text = "here" });
+            tb.Inlines.Add(linkDart);
+            tb.Inlines.Add(new Run { Text = "." });
+
+            StackPanel bodyPanel = new() { Padding = new Thickness(18, 14, 18, 16) };
+            bodyPanel.Children.Add(header);
+            bodyPanel.Children.Add(tb);
+
+            StackPanel root = new()
+            {
+                Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
+                MaxWidth = 560
+            };
+            root.Children.Add(titleBar);
+            root.Children.Add(bodyPanel);
+
+            dialog.XamlRoot = Content.XamlRoot;
+            dialog.Content = root;
+            dialog.Padding = new Thickness(0);
+            dialog.PrimaryButtonText = "OK";
+            dialog.DefaultButton = ContentDialogButton.Primary;
             await dialog.ShowAsync(ContentDialogPlacement.Popup);
         }
 

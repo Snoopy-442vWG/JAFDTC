@@ -220,6 +220,7 @@ namespace JAFDTC.UI.App
                 uiIconLoadToJet.Glyph = "\xE709";
                 uiIconLoadToJet.Foreground = (SolidColorBrush)Resources["ItemEnabled"];
                 uiTextLoadToJet.Foreground = (SolidColorBrush)Resources["ItemEnabled"];
+                uiBorderLoadToJet.Background = (SolidColorBrush)Resources["LoadJetFillEnabled"];
             }
             else
             {
@@ -227,6 +228,7 @@ namespace JAFDTC.UI.App
                 uiIconLoadToJet.Glyph = (CurApp.IsDCSUploadInFlight) ? "\xEB4C" : "\xE709";
                 uiIconLoadToJet.Foreground = (SolidColorBrush)Resources["ItemDisabled"];
                 uiTextLoadToJet.Foreground = (SolidColorBrush)Resources["ItemDisabled"];
+                uiBorderLoadToJet.Background = (SolidColorBrush)Resources["LoadJetFillDisabled"];
             }
         }
 
@@ -491,6 +493,26 @@ namespace JAFDTC.UI.App
             uiHdrTxtConfigName.Text = Config.Name;
             uiHdrTxtConfigIsFav.Visibility = (Config.IsFavorite) ? Visibility.Visible : Visibility.Collapsed;
             uiNavTxtAirframeName.Text = Globals.AirframeNames[Config.Airframe];
+            string afIcon = Config.Airframe switch
+            {
+                JAFDTC.Models.Core.AirframeTypes.A10C => "af_a10c_w.png",
+                JAFDTC.Models.Core.AirframeTypes.AH64D => "af_ah64d_w.png",
+                JAFDTC.Models.Core.AirframeTypes.C130J => "af_c130j_w.png",
+                JAFDTC.Models.Core.AirframeTypes.CH47F => "af_ch47f_w.png",
+                JAFDTC.Models.Core.AirframeTypes.F15E => "af_f15e_w.png",
+                JAFDTC.Models.Core.AirframeTypes.FA18C => "af_f18c_w.png",
+                _ => null
+            };
+            if (afIcon != null)
+            {
+                uiNavImgAirframe.Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(
+                    new Uri($"ms-appx:///Assets/{afIcon}"));
+                uiNavImgAirframe.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                uiNavImgAirframe.Visibility = Visibility.Collapsed;
+            }
 
             // create a new frame to hold the editors and replace the split view content with the frame. setting
             // SelectedIndex above will trigger NavListEditors_SelectionChanged() and cause navigation to happen.

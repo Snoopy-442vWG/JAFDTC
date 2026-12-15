@@ -81,6 +81,9 @@ https://www.gnu.org/licenses/.
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+        <!-- DART white cards -->
+        <Border Style="{StaticResource DartCard}" Grid.Row="1" Grid.RowSpan="2" Grid.Column="0" Margin="12,0,12,8"/>
+        <Border Style="{StaticResource DartCard}" Grid.Row="3" Grid.Column="0" Margin="12,8,12,12"/>
 
         <!--
         ===============================================================================================================
@@ -103,7 +106,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile1SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -119,7 +122,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile2SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -135,7 +138,7 @@ https://www.gnu.org/licenses/.
                                   x:Name="uiProfile3SelectIcon"
                                   VerticalAlignment="Center"
                                   Visibility="Collapsed"
-                                  Foreground="{ThemeResource SystemAccentColor}"
+                                  Foreground="{StaticResource ChangedDotBrush}"
                                   FontFamily="Segoe Fluent Icons" Glyph="&#xE915;"/>
                         <TextBlock Grid.Column="1" Margin="8,0,0,0"
                                    VerticalAlignment="Center">
@@ -163,14 +166,13 @@ https://www.gnu.org/licenses/.
         rows 1 and 2 : profile settings
         ===============================================================================================================
         -->
-        <TextBlock Grid.Row="1" Margin="16,0,16,0" Style="{StaticResource EditorTitleTextBlockStyle}">
-            Profile-Specific Settings:
-        </TextBlock>
+        <Border Grid.Row="1" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">PROFILE-SPECIFIC SETTINGS</TextBlock></Border>
 
         <ScrollView Grid.Row="2" VerticalAlignment="Stretch" HorizontalAlignment="Center" 
                     Background="{ThemeResource SystemControlBackgroundChromeMediumLowBrush }" Margin="0,12,0,24"
+                    VerticalScrollBarVisibility="Visible"
                     Name="uiSettingsScrollView">
-            <Grid Name="uiSettingsGrid">
+            <Grid Name="uiSettingsGrid" Margin="0,0,24,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="110"/>
@@ -278,7 +280,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="9" Grid.Column="2" Style="{StaticResource ValueBase}" Name="uiTextFlightMembers"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="FlightMembersRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for flight-member symbols" Tag="FlightMembersRange"/>
 
                 <TextBlock Grid.Row="10" Grid.Column="0" Style="{StaticResource TextBase}">FM SPI</TextBlock>
                 <ComboBox Grid.Row="10" Grid.Column="1" Style="{StaticResource ComboBase}" Name="uiComboFMSPI"
@@ -289,7 +291,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="10" Grid.Column="2" Style="{StaticResource ValueBase}" Name="uiTextFMSPI"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="FMSPIRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for a flight member SPI" Tag="FMSPIRange"/>
 
                 <TextBlock Grid.Row="11" Grid.Column="0" Style="{StaticResource TextBase}">Donor Air PPLI</TextBlock>
                 <ComboBox Grid.Row="11" Grid.Column="1" Style="{StaticResource ComboBase}" Name="uiComboDonorAirPPLI"
@@ -300,7 +302,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="11" Grid.Column="2" Style="{StaticResource ValueBase}" Name="uiTextDonorAirPPLI"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="DonorAirPPLIRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for donor air PPLI contacts" Tag="DonorAirPPLIRange"/>
 
                 <TextBlock Grid.Row="12" Grid.Column="0" Style="{StaticResource TextBase}">Donor SPI</TextBlock>
                 <ComboBox Grid.Row="12" Grid.Column="1" Style="{StaticResource ComboBase}" Name="uiComboDonorSPI"
@@ -311,7 +313,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="12" Grid.Column="2" Style="{StaticResource ValueBase}" Name="uiTextDonorSPI"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="DonorSPIRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for the donor SPI" Tag="DonorSPIRange"/>
 
                 <TextBlock Grid.Row="13" Grid.Column="0" Style="{StaticResource TextBase}">Current MA</TextBlock>
                 <ComboBox Grid.Row="13" Grid.Column="1" Style="{StaticResource ComboBase}" Name="uiComboCurrentMA"
@@ -322,7 +324,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="13" Grid.Column="2" Style="{StaticResource ValueBase}" Name="uiTextCurrentMA"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="CurrentMARange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for the current MA symbol" Tag="CurrentMARange"/>
 
                 <TextBlock Grid.Row="1" Grid.Column="4" Style="{StaticResource TopRowText}">Air Environment</TextBlock>
                 <ComboBox Grid.Row="1" Grid.Column="5" Style="{StaticResource TopRowCombo}" Name="uiComboAirEnvir"
@@ -342,7 +344,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="2" Grid.Column="6" Style="{StaticResource ValueBase}" Name="uiTextAirPPLINonDonor"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="AirPPLINonDonorRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for non-donor air PPLI contacts" Tag="AirPPLINonDonorRange"/>
 
                 <TextBlock Grid.Row="3" Grid.Column="4" Style="{StaticResource TextBase}">Ground Environment</TextBlock>
                 <ComboBox Grid.Row="3" Grid.Column="5" Style="{StaticResource ComboBase}" Name="uiComboGndEnvironment"
@@ -362,7 +364,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="4" Grid.Column="6" Style="{StaticResource ValueBase}" Name="uiTextGndVMFFriend"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="GndVMFFriendRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for ground VMF friendly symbols" Tag="GndVMFFriendRange"/>
 
                 <TextBlock Grid.Row="5" Grid.Column="4" Style="{StaticResource TextBase}">Steerpoint</TextBlock>
                 <ComboBox Grid.Row="5" Grid.Column="5" Style="{StaticResource ComboBase}" Name="uiComboSteerpoint"
@@ -373,7 +375,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="5" Grid.Column="6" Style="{StaticResource ValueBase}" Name="uiTextSteerpoint"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="SteerpointRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for the steerpoint symbol" Tag="SteerpointRange"/>
 
                 <TextBlock Grid.Row="6" Grid.Column="4" Style="{StaticResource TextBase}">Mission/Markpoints</TextBlock>
                 <ComboBox Grid.Row="6" Grid.Column="5" Style="{StaticResource ComboBase}" Name="uiComboMsnMarkpoints"
@@ -384,7 +386,7 @@ https://www.gnu.org/licenses/.
                     <ComboBoxItem>ON</ComboBoxItem>
                 </ComboBox>
                 <TextBox Grid.Row="6" Grid.Column="6" Style="{StaticResource ValueBase}" Name="uiTextMsnMarkpoints"
-                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="MsnMarkpointsRange"/>
+                         LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="HMCS declutter range for mission and markpoint symbols" Tag="MsnMarkpointsRange"/>
 
                 <TextBlock Grid.Row="7" Grid.Column="4" Style="{StaticResource TextBase}">Mission/Mark Labels</TextBlock>
                 <ComboBox Grid.Row="7" Grid.Column="5" Style="{StaticResource ComboBase}" Name="uiComboMsnMarkLabels"
@@ -463,14 +465,12 @@ https://www.gnu.org/licenses/.
                 <RowDefinition/>
             </Grid.RowDefinitions>
 
-            <TextBlock Grid.Row="0" Margin="16,0,16,0" Style="{StaticResource EditorTitleTextBlockStyle}">
-                Common HMCS Settings:
-            </TextBlock>
+            <Border Grid.Row="0" Margin="16,0,16,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">COMMON HMCS SETTINGS</TextBlock></Border>
 
             <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,12,0,24">
                 <TextBlock VerticalAlignment="Center">TGP Track</TextBlock>
                 <ComboBox VerticalAlignment="Center" Margin="12,0,0,0" Name="uiComboTGPTrack" Width="90"
-                          SelectionChanged="ComboBox_SelectionChanged" Tag="TGPTrack">
+                          SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Show the TGP track cue on the HMCS" Tag="TGPTrack">
                     <ComboBoxItem>INR</ComboBoxItem>
                     <ComboBoxItem>Area</ComboBoxItem>
                     <ComboBoxItem>Point</ComboBoxItem>
@@ -478,7 +478,7 @@ https://www.gnu.org/licenses/.
 
                 <TextBlock VerticalAlignment="Center" Margin="36,0,0,0">Active Profile</TextBlock>
                 <ComboBox VerticalAlignment="Center" Margin="12,0,0,0" Name="uiComboActiveProfile" Width="105"
-                          SelectionChanged="ComboBox_SelectionChanged" Tag="ActiveProfile">
+                          SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="HMCS profile made active when the tape loads" Tag="ActiveProfile">
                     <ComboBoxItem>Profile 1</ComboBoxItem>
                     <ComboBoxItem>Profile 2</ComboBoxItem>
                     <ComboBoxItem>Profile 3</ComboBoxItem>
@@ -486,7 +486,7 @@ https://www.gnu.org/licenses/.
 
                 <TextBlock VerticalAlignment="Center" Margin="36,0,0,0">Brightness</TextBlock>
                 <ComboBox VerticalAlignment="Center" Margin="12,0,0,0" Name="uiComboBrightnessSetting" Width="100"
-                          SelectionChanged="ComboBox_SelectionChanged" Tag="BrightnessSetting">
+                          SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="HMCS display brightness" Tag="BrightnessSetting">
                     <ComboBoxItem>Default</ComboBoxItem>
                     <ComboBoxItem>Day</ComboBoxItem>
                     <ComboBoxItem>Night</ComboBoxItem>

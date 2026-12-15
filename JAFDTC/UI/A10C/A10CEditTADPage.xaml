@@ -77,16 +77,17 @@ https://www.gnu.org/licenses/.
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
+            <!-- DART white cards -->
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="4" Grid.RowSpan="7" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,-16,-8"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="11" Grid.Column="3" Grid.ColumnSpan="2" Margin="0,0,-16,-8"/>
 
             <!--
             ==========================================
             left column
             ==========================================
             -->
-            <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TAD NET Settings:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TAD NET SETTINGS</TextBlock></Border>
 
             <!-- Group ID -->
             <TextBlock Grid.Row="1" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -97,7 +98,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Stretch" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="2"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="GrpID"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="SADL datalink group number shared by your flight" Tag="GrpID"/>
 
             <!-- Own ID -->
             <TextBlock Grid.Row="2" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -108,7 +109,7 @@ https://www.gnu.org/licenses/.
                      HorizontalAlignment="Stretch" VerticalAlignment="Center"
                      Style="{StaticResource EditorParamEditTextBoxStyle}"
                      MaxLength="2"
-                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="OwnID"/>
+                     LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" ToolTipService.ToolTip="Your ownship member number within the datalink group" Tag="OwnID"/>
 
             <!-- Callsign -->
             <TextBlock Grid.Row="3" Grid.Column="0" Margin="12,12,0,0" VerticalAlignment="Center"
@@ -123,10 +124,7 @@ https://www.gnu.org/licenses/.
                      LostFocus="TextBox_LostFocus" GotFocus="TextBox_GotFocus" Tag="Callsign"/>
 
             
-            <TextBlock Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,24,0,0"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                Display Options:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="4" Grid.Column="0" Margin="0,24,0,0" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">DISPLAY OPTIONS</TextBlock></Border>
 
             <!-- Coordinate Display -->
             <TextBlock Grid.Row="5" Grid.Column="0" Margin="12,12,0,0"
@@ -138,7 +136,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboCoordDisplay"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="CoordDisplay">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Coordinate format shown on the TAD (lat/long, MGRS, or off)" Tag="CoordDisplay">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="LL"/>
@@ -157,7 +155,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center" 
                       HorizontalAlignment="Stretch" 
                       SelectionChanged="ComboBox_SelectionChanged" 
-                      Tag="MapRangeLevel">
+                      ToolTipService.ToolTip="Default TAD map scale, in nautical miles" Tag="MapRangeLevel">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="0.06"/>
@@ -186,7 +184,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       HorizontalAlignment="Stretch"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="MapOption">
+                      ToolTipService.ToolTip="TAD moving-map mode (auto, off, or manual)" Tag="MapOption">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="AUTO"/>
@@ -208,7 +206,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center" 
                       HorizontalAlignment="Stretch" 
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="CenterDepress">
+                      ToolTipService.ToolTip="Ownship symbol placement on the TAD (centered or depressed)" Tag="CenterDepress">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="Center"/>
@@ -227,7 +225,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center" 
                       HorizontalAlignment="Left" 
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="HookOption">
+                      ToolTipService.ToolTip="Which two data readouts appear when a TAD symbol is hooked" Tag="HookOption">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="HOOK OWN"/>
@@ -260,10 +258,7 @@ https://www.gnu.org/licenses/.
             ==========================================
             -->
 
-            <TextBlock Grid.Row="0" Grid.Column="3" Grid.ColumnSpan="2"
-                       Style="{StaticResource EditorTitleTextBlockStyle}">
-                TAD Default Profile Settings:
-            </TextBlock>
+            <Border Grid.ColumnSpan="2" Grid.Row="0" Grid.Column="3" Style="{StaticResource DartSectionTab}"><TextBlock Style="{StaticResource DartSectionTabText}">TAD DEFAULT PROFILE SETTINGS</TextBlock></Border>
 
             <!-- Bullseye -->
             <TextBlock Grid.Row="1" Grid.Column="3" Margin="12,12,0,0"
@@ -277,7 +272,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ProfileBullseye">
+                      ToolTipService.ToolTip="Show the bullseye symbol on the TAD by default" Tag="ProfileBullseye">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -297,7 +292,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ProfileRangeRings">
+                      ToolTipService.ToolTip="Show range rings on the TAD by default" Tag="ProfileRangeRings">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -317,7 +312,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ProfileHookInfo">
+                      ToolTipService.ToolTip="Show the hook info block (on, only when active, or off)" Tag="ProfileHookInfo">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -338,7 +333,7 @@ https://www.gnu.org/licenses/.
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
                       SelectionChanged="ComboBox_SelectionChanged"
-                      Tag="ProfileWaypointLines">
+                      ToolTipService.ToolTip="Draw lines connecting waypoints on the TAD" Tag="ProfileWaypointLines">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -357,7 +352,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboWaypointLabel"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="ProfileWaypointLabel">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Show waypoint labels on the TAD" Tag="ProfileWaypointLabel">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -376,7 +371,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboWaypoints"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="ProfileWaypoints">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Show waypoint symbols on the TAD" Tag="ProfileWaypoints">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ON"/>
@@ -395,7 +390,7 @@ https://www.gnu.org/licenses/.
                       x:Name="uiComboSPIDisplay"
                       VerticalAlignment="Center"
                       HorizontalAlignment="Left"
-                      SelectionChanged="ComboBox_SelectionChanged" Tag="ProfileSPIDisplay">
+                      SelectionChanged="ComboBox_SelectionChanged" ToolTipService.ToolTip="Whose SPI is shown on the TAD (all datalink members or ownship only)" Tag="ProfileSPIDisplay">
                 <ComboBox.Items>
                     <!-- Must match enum order -->
                     <TextBlock Text="ALL"/>

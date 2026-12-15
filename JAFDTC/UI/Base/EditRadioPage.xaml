@@ -149,7 +149,7 @@ https://www.gnu.org/licenses/.
                                      VerticalAlignment="Center"
                                      HorizontalTextAlignment="Center"
                                      MaxLength="2"
-                                     Tag="Preset"
+                                     ToolTipService.ToolTip="Preset channel number" Tag="Preset"
                                      GotFocus="TextBox_GotFocus"
                                      IsEnabled="{x:Bind IsEnabled, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                      Text="{x:Bind Preset, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
@@ -157,19 +157,19 @@ https://www.gnu.org/licenses/.
                                      VerticalAlignment="Center"
                                      HorizontalTextAlignment="Left"
                                      MaxLength="7"
-                                     Tag="Frequency"
+                                     ToolTipService.ToolTip="Preset frequency" Tag="Frequency"
                                      GotFocus="TextBox_GotFocus"
                                      IsEnabled="{x:Bind IsEnabled, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
                                      Text="{x:Bind Frequency, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"/>
                             <ComboBox Grid.Column="2" Width="72" Margin="6,1,0,0"
-                                      Tag="Modulation"
+                                      ToolTipService.ToolTip="Modulation for this preset (AM/FM)" Tag="Modulation"
                                       Visibility="{x:Bind ModulationVisibility, Mode=OneTime}"
                                       ItemsSource="{x:Bind ModulationItems, Mode=OneWay}"
                                       SelectedIndex="{x:Bind ModulationIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBox Grid.Column="3" Margin="6,0,0,0"
                                      VerticalAlignment="Center"
                                      HorizontalTextAlignment="Center"
-                                     Tag="Description"
+                                     ToolTipService.ToolTip="Optional label for this preset" Tag="Description"
                                      FontWeight="Medium"
                                      GotFocus="TextBox_GotFocus"
                                      FontSize="16"
@@ -210,7 +210,7 @@ https://www.gnu.org/licenses/.
                     Initial freq./preset
                 </TextBlock>
                 <TextBox Grid.Column="1" Margin="12,0,0,0"
-                         x:Name="uiMiscValueDefaultFreq"
+                         x:Name="uiMiscValueDefaultFreq" ToolTipService.ToolTip="Frequency or preset the radio starts tuned to"
                          VerticalAlignment="Center"
                          PlaceholderText="None set"
                          MaxLength="7"

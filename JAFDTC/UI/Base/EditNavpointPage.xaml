@@ -93,7 +93,7 @@ https://www.gnu.org/licenses/.
                        Style="{StaticResource EditorParamStaticTextBlockStyle}">
                 Points of Interest
             </TextBlock>
-            <AutoSuggestBox Grid.Row="1" Grid.Column="1" Margin="12,12,0,12" x:Name="uiPoINameFilterBox"
+            <AutoSuggestBox Grid.Row="1" Grid.Column="1" Margin="12,12,0,12" x:Name="uiPoINameFilterBox" ToolTipService.ToolTip="Filter the points-of-interest list by name"
                             VerticalAlignment="Center"
                             HorizontalAlignment="Stretch"
                             PlaceholderText="Select Point of Interest by Name"
