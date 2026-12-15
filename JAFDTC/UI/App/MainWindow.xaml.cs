@@ -138,7 +138,7 @@ namespace JAFDTC.UI.App
         private static WinProc _newWndProc = null;
         private static IntPtr _oldWndProc = IntPtr.Zero;
 
-        private static readonly SizeInt32 _windSizeBase = new() { Width = 1000, Height = 700 };
+        private static readonly SizeInt32 _windSizeBase = new() { Width = 1480, Height = 980 };
         private static readonly SizeInt32 _windSizeMin = new() { Width = 1000, Height = 675 };
         private static SizeInt32 _windSizeMax = new() { Width = 1800, Height = 1600 };
 
@@ -186,6 +186,13 @@ namespace JAFDTC.UI.App
                 DisplayArea dispArea = DisplayArea.GetFromWindowId(windowId, DisplayAreaFallback.Primary);
                 if (dispArea != null)
                 {
+                    // clamp the initial window to 96% of the work area so it fits small screens (DART does the same)
+                    int capW = (int)(dispArea.WorkArea.Width * 0.96);
+                    int capH = (int)(dispArea.WorkArea.Height * 0.96);
+                    if (baseSize.Width > capW) baseSize.Width = capW;
+                    if (baseSize.Height > capH) baseSize.Height = capH;
+                    AppWindow.Resize(baseSize);
+
                     PointInt32 posn = Utilities.BuildWindowPosition(dpiWnd, dispArea.WorkArea, baseSize, lastSetup);
                     appWind.Move(posn);
                     _windSizeMax.Width = Math.Max(_windSizeMax.Width, dispArea.WorkArea.Width);

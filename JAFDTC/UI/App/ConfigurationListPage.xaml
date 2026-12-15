@@ -165,7 +165,7 @@ https://www.gnu.org/licenses/.
         -->
         <ui:ConfigurationListView Grid.Row="1" Margin="0,4,0,0"
                   x:Name="uiCfgListView"
-                  VerticalAlignment="Center"
+                  VerticalAlignment="Top"
                   HorizontalAlignment="Stretch"
                   IsDoubleTapEnabled="True"
                   SelectionChanged="CfgListView_SelectionChanged"
@@ -206,9 +206,23 @@ https://www.gnu.org/licenses/.
                     </MenuFlyout.Items>
                 </MenuFlyout>
             </ui:ConfigurationListView.Resources>
+            <ui:ConfigurationListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="0,0,0,6"/>
+                </Style>
+            </ui:ConfigurationListView.ItemContainerStyle>
             <ui:ConfigurationListView.ItemTemplate>
                 <DataTemplate x:DataType="local:IConfiguration">
-                    <Grid Margin="7">
+                    <!-- DART-style box: translucent face + border, square corners, like the nav buttons -->
+                    <Border Background="#2EFFFFFF"
+                            BorderBrush="#FF5A84C4"
+                            BorderThickness="1"
+                            CornerRadius="0"
+                            Padding="8,6"
+                            HorizontalAlignment="Stretch">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="32"/>
                             <ColumnDefinition Width="*"/>
@@ -259,6 +273,7 @@ https://www.gnu.org/licenses/.
                             </TextBlock>
                         </Grid>
                     </Grid>
+                    </Border>
                 </DataTemplate>
             </ui:ConfigurationListView.ItemTemplate>
         </ui:ConfigurationListView>
