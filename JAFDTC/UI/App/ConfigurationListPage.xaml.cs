@@ -771,8 +771,8 @@ namespace JAFDTC.UI.App
             ContentDialog dialog = new()
             {
                 XamlRoot = Content.XamlRoot,
-                Title = $"JAFDTC {Settings.VersionJAFDTC}",
-                Content = tb,
+                Content = Utilities.MakeGrayDialogPanel($"JAFDTC {Settings.VersionJAFDTC}", tb),
+                Padding = new Thickness(0),
                 PrimaryButtonText = "OK",
                 DefaultButton = ContentDialogButton.Primary
             };
