@@ -26,6 +26,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Animation;
@@ -742,19 +743,40 @@ namespace JAFDTC.UI.App
         /// </summary>
         private async void CmdAbout_Click(object sender, RoutedEventArgs args)
         {
-            string content = $"Just Another #%*@^!& DTC, {Globals.BuildJAFDTC}\n" +
-                             $"\n" +
-                             $"JAFDTC simulates the ability to upload data typically saved on a data transfer " +
-                             $"cartridge (DTC) into a DCS module during start-up.\n" +
-                             $"\n" +
-                             $"JAFDTC (442 vWG build) is free software released under GPLv3 (see gnu.org for more " +
-                             $"information) - plan, share, and enjoy.\n" +
-                             $"\n" +
-                             $"Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to " +
-                             $"Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is " +
-                             $"brought to you by the 442nd Virtual Wing built with Claude - visit our Discord at " +
-                             $"https://discord.gg/442vwg.";
-            await Utilities.Message1BDialog(Content.XamlRoot, $"JAFDTC {Settings.VersionJAFDTC}", content);
+            TextBlock tb = new() { TextWrapping = TextWrapping.Wrap };
+            tb.Inlines.Add(new Run { Text = $"Just Another #%*@^!& DTC, {Globals.BuildJAFDTC}" });
+            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new Run { Text = "JAFDTC simulates the ability to upload data typically saved on a data transfer cartridge (DTC) into a DCS module during start-up." });
+            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new LineBreak());
+
+            Hyperlink linkJAFDTC = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/JAFDTC/releases") };
+            linkJAFDTC.Inlines.Add(new Run { Text = "JAFDTC (442 vWG build)" });
+            tb.Inlines.Add(linkJAFDTC);
+            tb.Inlines.Add(new Run { Text = " is free software released under GPLv3 (see gnu.org for more information) - plan, share, and enjoy." });
+            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new LineBreak());
+
+            tb.Inlines.Add(new Run { Text = "Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is brought to you by the 442nd Virtual Wing built with " });
+            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://claude.ai") };
+            linkClaude.Inlines.Add(new Run { Text = "Claude" });
+            tb.Inlines.Add(linkClaude);
+            tb.Inlines.Add(new Run { Text = " - visit our Discord at " });
+            Hyperlink linkDiscord = new() { NavigateUri = new Uri("https://discord.gg/442vwg") };
+            linkDiscord.Inlines.Add(new Run { Text = "https://discord.gg/442vwg" });
+            tb.Inlines.Add(linkDiscord);
+            tb.Inlines.Add(new Run { Text = "." });
+
+            ContentDialog dialog = new()
+            {
+                XamlRoot = Content.XamlRoot,
+                Title = $"JAFDTC {Settings.VersionJAFDTC}",
+                Content = tb,
+                PrimaryButtonText = "OK",
+                DefaultButton = ContentDialogButton.Primary
+            };
+            await dialog.ShowAsync(ContentDialogPlacement.Popup);
         }
 
         // ---- configuration list ------------------------------------------------------------------------------------
