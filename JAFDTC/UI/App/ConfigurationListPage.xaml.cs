@@ -743,23 +743,45 @@ namespace JAFDTC.UI.App
         /// </summary>
         private async void CmdAbout_Click(object sender, RoutedEventArgs args)
         {
+            // header: logo + title + subtitle (DART-style)
+            Image logo = new()
+            {
+                Source = new Microsoft.UI.Xaml.Media.Imaging.BitmapImage(new Uri("ms-appx:///Assets/JAFDTC_Icon.png")),
+                Width = 64, Height = 64, VerticalAlignment = VerticalAlignment.Top
+            };
+            StackPanel headerText = new() { Orientation = Orientation.Vertical, Margin = new Thickness(14, 0, 0, 0) };
+            headerText.Children.Add(new TextBlock
+            {
+                Text = $"JAFDTC {Settings.VersionJAFDTC}",
+                FontSize = 20, FontWeight = Microsoft.UI.Text.FontWeights.Bold,
+                Foreground = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0x1A, 0x66, 0xCC))
+            });
+            headerText.Children.Add(new TextBlock
+            {
+                Text = $"Just Another #%*@^!& DTC - {Globals.BuildJAFDTC}",
+                TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0)
+            });
+            StackPanel header = new() { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 14) };
+            header.Children.Add(logo);
+            header.Children.Add(headerText);
+
+            // body narrative with links
             TextBlock tb = new() { TextWrapping = TextWrapping.Wrap };
-            tb.Inlines.Add(new Run { Text = $"Just Another #%*@^!& DTC, {Globals.BuildJAFDTC}" });
-            tb.Inlines.Add(new LineBreak());
-            tb.Inlines.Add(new LineBreak());
             tb.Inlines.Add(new Run { Text = "JAFDTC simulates the ability to upload data typically saved on a data transfer cartridge (DTC) into a DCS module during start-up." });
-            tb.Inlines.Add(new LineBreak());
-            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
 
             Hyperlink linkJAFDTC = new() { NavigateUri = new Uri("https://github.com/Snoopy-442vWG/JAFDTC/releases") };
             linkJAFDTC.Inlines.Add(new Run { Text = "JAFDTC (442 vWG build)" });
             tb.Inlines.Add(linkJAFDTC);
-            tb.Inlines.Add(new Run { Text = " is free software released under GPLv3 (see gnu.org for more information) - plan, share, and enjoy." });
-            tb.Inlines.Add(new LineBreak());
-            tb.Inlines.Add(new LineBreak());
+            tb.Inlines.Add(new Run { Text = " is free software released under " });
+            Hyperlink linkGpl = new() { NavigateUri = new Uri("https://www.gnu.org/licenses/gpl-3.0.html") };
+            linkGpl.Inlines.Add(new Run { Text = "GPLv3" });
+            tb.Inlines.Add(linkGpl);
+            tb.Inlines.Add(new Run { Text = " - plan, share, and enjoy." });
+            tb.Inlines.Add(new LineBreak()); tb.Inlines.Add(new LineBreak());
 
             tb.Inlines.Add(new Run { Text = "Standing on the shoulders of DCS-DTC, DCSWE, and other tools with a big thank you to Raven, fizzle, Rage, and the developers of the 51st VFW fork the 442 vWG build is brought to you by the 442nd Virtual Wing built with " });
-            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://claude.ai") };
+            Hyperlink linkClaude = new() { NavigateUri = new Uri("https://www.anthropic.com/claude") };
             linkClaude.Inlines.Add(new Run { Text = "Claude" });
             tb.Inlines.Add(linkClaude);
             tb.Inlines.Add(new Run { Text = " - visit our Discord at " });
@@ -768,10 +790,19 @@ namespace JAFDTC.UI.App
             tb.Inlines.Add(linkDiscord);
             tb.Inlines.Add(new Run { Text = "." });
 
+            StackPanel root = new()
+            {
+                Background = new SolidColorBrush(Windows.UI.Color.FromArgb(0xFF, 0xC0, 0xC0, 0xC0)),
+                Padding = new Thickness(24, 20, 24, 20),
+                MaxWidth = 560
+            };
+            root.Children.Add(header);
+            root.Children.Add(tb);
+
             ContentDialog dialog = new()
             {
                 XamlRoot = Content.XamlRoot,
-                Content = Utilities.MakeGrayDialogPanel($"JAFDTC {Settings.VersionJAFDTC}", tb),
+                Content = root,
                 Padding = new Thickness(0),
                 PrimaryButtonText = "OK",
                 DefaultButton = ContentDialogButton.Primary
