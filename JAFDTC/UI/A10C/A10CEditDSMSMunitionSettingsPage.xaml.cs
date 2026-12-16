@@ -191,6 +191,22 @@ namespace JAFDTC.UI.A10C
             uiComboFuze.Visibility = fuzeVisible;
             if (selectedMunition.Fuze) SetLabelColorMatchingControlEnabledState(uiLabelFuse, uiComboFuze);
 
+            // Nose fuze well (DSMS INV page) -- GP bombs only
+            Visibility noseFuzeVisible = (selectedMunition.NoseFuzeWell) ? Visibility.Visible : Visibility.Collapsed;
+            uiLabelNoseFuze.Visibility = noseFuzeVisible;
+            uiTextNoseFuze.Visibility = noseFuzeVisible;
+            uiStackNoseSet.Visibility = noseFuzeVisible;
+            if (selectedMunition.NoseFuzeWell)
+                SetLabelColorMatchingControlEnabledState(new TextBlock[] { uiLabelNoseFuze, uiLabelNoseSet, uiLabelNoseSetUnits }, uiTextNoseFuze);
+
+            // Tail fuze well (DSMS INV page) -- GP bombs and LGBs
+            Visibility tailFuzeVisible = (selectedMunition.TailFuzeWell) ? Visibility.Visible : Visibility.Collapsed;
+            uiLabelTailFuze.Visibility = tailFuzeVisible;
+            uiTextTailFuze.Visibility = tailFuzeVisible;
+            uiStackTailSet.Visibility = tailFuzeVisible;
+            if (selectedMunition.TailFuzeWell)
+                SetLabelColorMatchingControlEnabledState(new TextBlock[] { uiLabelTailFuze, uiLabelTailSet, uiLabelTailSetUnits }, uiTextTailFuze);
+
             // Impact Azimuth
             Visibility impactAzimuthVisible = (selectedMunition.ImpactParams) ? Visibility.Visible : Visibility.Collapsed;
             uiLabelImpactAzimuth.Visibility = impactAzimuthVisible;

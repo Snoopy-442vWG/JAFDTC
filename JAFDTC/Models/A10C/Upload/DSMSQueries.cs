@@ -137,5 +137,62 @@ namespace JAFDTC.Models.A10C.Upload
                 base.Build();
             }
         }
+
+        /// <summary>
+        /// Reads the current NOSE FZ / NOSE SET / TAIL FZ / TAIL SET shown on the DSMS INV page for the
+        /// station that is currently selected on that page. Used by the upload builder so it can cycle
+        /// the fuze field from whatever it is actually on to the target value, rather than assuming the
+        /// field starts on a fixed default.
+        ///
+        /// Response format (one record): "noseFz|noseSet|tailFz|tailSet", e.g. "M904|4.0|M905|4.0".
+        /// Empty / absent fields come back as "---".
+        ///
+        /// NOTE (DCS-side dependency): the Lua function JAFDTC_A10C_Fn_QueryInvFuze() must read the four
+        /// INV-page fuze values out of the LMFD indication table. The exact indication key names (or the
+        /// device argument ids) for NOSE FZ / NOSE SET / TAIL FZ / TAIL SET are not yet known and must be
+        /// captured from the sim; the Lua stub documents what is needed. Until that is filled in, this
+        /// query returns placeholders and must not be relied on for driving the jet.
+        /// </summary>
+        private class FuzeInvQueryBuilder : QueryBuilderBase, IBuilder
+        {
+            // parsed result for the station the INV page is currently showing
+            public string NoseFuze { get; private set; }
+            public string NoseSet { get; private set; }
+            public string TailFuze { get; private set; }
+            public string TailSet { get; private set; }
+
+            private bool _queried;
+
+            public void Refresh()
+            {
+                _queried = false;
+                EnsureQueried();
+            }
+
+            private void EnsureQueried()
+            {
+                if (_queried)
+                    return;
+                _queried = true;
+
+                Build();
+                string resp = Query() ?? "";
+                string[] parts = resp.Split('|');
+                NoseFuze = (parts.Length > 0 && parts[0] != "---") ? parts[0] : null;
+                NoseSet  = (parts.Length > 1 && parts[1] != "---") ? parts[1] : null;
+                TailFuze = (parts.Length > 2 && parts[2] != "---") ? parts[2] : null;
+                TailSet  = (parts.Length > 3 && parts[3] != "---") ? parts[3] : null;
+            }
+
+            public FuzeInvQueryBuilder(IAirframeDeviceManager adm, StringBuilder sb, string query, List<string> argsQuery)
+                : base(adm, sb, query, argsQuery) { }
+
+            public override void Build(Dictionary<string, object> state = null)
+            {
+                // the INV page must already be showing the station of interest when this query fires;
+                // the upload builder selects the station before refreshing.
+                base.Build();
+            }
+        }
     }
 }

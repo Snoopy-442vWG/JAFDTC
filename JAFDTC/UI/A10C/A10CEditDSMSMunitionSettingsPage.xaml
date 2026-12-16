@@ -108,6 +108,8 @@ https://www.gnu.org/licenses/.
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
@@ -118,7 +120,7 @@ https://www.gnu.org/licenses/.
             </Grid.ColumnDefinitions>
             <!-- DART white cards -->
             <Border Style="{StaticResource DartCard}" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,-6"/>
-            <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="19" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,0"/>
+            <Border Style="{StaticResource DartCard}" Grid.Row="2" Grid.RowSpan="21" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,16,0,0"/>
 
             <!-- Munition Settings (Common)
               -->
@@ -475,8 +477,76 @@ https://www.gnu.org/licenses/.
                 seconds
             </TextBlock>
 
+            <!-- Nose Fuze Well (DSMS INV page) -->
+            <TextBlock Grid.Row="19" Grid.Column="0" Margin="12,12,0,0" x:Name="uiLabelNoseFuze"
+                       VerticalAlignment="Center"
+                       Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                Nose Fuze
+            </TextBlock>
+            <TextBox Grid.Row="19" Grid.Column="1" Margin="12,12,0,0" x:Name="uiTextNoseFuze"
+                     HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                     Style="{StaticResource EditorParamEditTextBoxStyle}"
+                     MaxLength="10" PlaceholderText="--"
+                     LosingFocus="TextBox_LosingFocus"
+                     GotFocus="TextBox_GotFocus"
+                     Tag="NoseFuze"
+                     ToolTipService.ToolTip="DSMS INV-page nose fuze well (e.g. M904, DSU33, FMU139LD, NONE)"/>
+            <StackPanel Grid.Row="19" Grid.Column="2" Margin="12,12,0,0" x:Name="uiStackNoseSet"
+                        Orientation="Horizontal">
+                <TextBlock x:Name="uiLabelNoseSet" VerticalAlignment="Center"
+                           Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                    Set
+                </TextBlock>
+                <TextBox Width="64" Margin="6,0,0,0" x:Name="uiTextNoseSet"
+                         VerticalAlignment="Center"
+                         Style="{StaticResource EditorParamEditTextBoxStyle}"
+                         MaxLength="5" PlaceholderText="--"
+                         LosingFocus="TextBox_LosingFocus"
+                         GotFocus="TextBox_GotFocus"
+                         Tag="NoseArmDelay"
+                         ToolTipService.ToolTip="NOSE SET arming delay (seconds)"/>
+                <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" x:Name="uiLabelNoseSetUnits"
+                           Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                    sec
+                </TextBlock>
+            </StackPanel>
+
+            <!-- Tail Fuze Well (DSMS INV page) -->
+            <TextBlock Grid.Row="20" Grid.Column="0" Margin="12,12,0,0" x:Name="uiLabelTailFuze"
+                       VerticalAlignment="Center"
+                       Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                Tail Fuze
+            </TextBlock>
+            <TextBox Grid.Row="20" Grid.Column="1" Margin="12,12,0,0" x:Name="uiTextTailFuze"
+                     HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                     Style="{StaticResource EditorParamEditTextBoxStyle}"
+                     MaxLength="10" PlaceholderText="--"
+                     LosingFocus="TextBox_LosingFocus"
+                     GotFocus="TextBox_GotFocus"
+                     Tag="TailFuze"
+                     ToolTipService.ToolTip="DSMS INV-page tail fuze well (e.g. M905, FMU139LD, NONE)"/>
+            <StackPanel Grid.Row="20" Grid.Column="2" Margin="12,12,0,0" x:Name="uiStackTailSet"
+                        Orientation="Horizontal">
+                <TextBlock x:Name="uiLabelTailSet" VerticalAlignment="Center"
+                           Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                    Set
+                </TextBlock>
+                <TextBox Width="64" Margin="6,0,0,0" x:Name="uiTextTailSet"
+                         VerticalAlignment="Center"
+                         Style="{StaticResource EditorParamEditTextBoxStyle}"
+                         MaxLength="5" PlaceholderText="--"
+                         LosingFocus="TextBox_LosingFocus"
+                         GotFocus="TextBox_GotFocus"
+                         Tag="TailArmDelay"
+                         ToolTipService.ToolTip="TAIL SET arming delay (seconds)"/>
+                <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" x:Name="uiLabelTailSetUnits"
+                           Style="{ThemeResource EditorParamStaticTextBlockStyle}">
+                    sec
+                </TextBlock>
+            </StackPanel>
+
             <!-- Reset Munition -->
-            <Button Grid.Row="20" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,16" x:Name="uiMuniBtnReset"
+            <Button Grid.Row="22" Grid.Column="0" Grid.ColumnSpan="2" Margin="12,24,0,16" x:Name="uiMuniBtnReset"
                     HorizontalAlignment="Stretch"
                     Click="MuniBtnReset_Click"
                     ToolTipService.ToolTip="Reset the configuration of this munition to its defaults">

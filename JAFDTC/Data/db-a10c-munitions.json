@@ -19,7 +19,9 @@
 		"DesTOFButton": "19",
 		"MinAltField": true,
 		"MinAltButton": "18",
-		"INV_Keys": [ "CBU-87" ]
+		"INV_Keys": [
+			"CBU-87"
+		]
 	},
 	{
 		"ID": 2,
@@ -37,7 +39,9 @@
 		"HOF": true,
 		"RPM": false,
 		"Fuze": true,
-		"INV_Keys": [ "CBU-97" ]
+		"INV_Keys": [
+			"CBU-97"
+		]
 	},
 	{
 		"ID": 3,
@@ -55,7 +59,9 @@
 		"HOF": true,
 		"RPM": true,
 		"Fuze": false,
-		"INV_Keys": [ "CBU-103" ]
+		"INV_Keys": [
+			"CBU-103"
+		]
 	},
 	{
 		"ID": 4,
@@ -73,7 +79,9 @@
 		"HOF": true,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "CBU-105" ]
+		"INV_Keys": [
+			"CBU-105"
+		]
 	},
 	{
 		"ID": 5,
@@ -92,7 +100,15 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
-		"INV_Keys": [ "GBU-10" ]
+		"NoseFuzeWell": false,
+		"TailFuzeWell": true,
+		"TailFuzeOptions": [
+			"FMU139LD",
+			"NONE"
+		],
+		"INV_Keys": [
+			"GBU-10"
+		]
 	},
 	{
 		"ID": 6,
@@ -111,7 +127,15 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
-		"INV_Keys": [ "GBU-12" ]
+		"NoseFuzeWell": false,
+		"TailFuzeWell": true,
+		"TailFuzeOptions": [
+			"FMU139LD",
+			"NONE"
+		],
+		"INV_Keys": [
+			"GBU-12"
+		]
 	},
 	{
 		"ID": 7,
@@ -129,7 +153,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "GBU-31" ]
+		"INV_Keys": [
+			"GBU-31"
+		]
 	},
 	{
 		"ID": 8,
@@ -147,7 +173,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "GBU-38" ]
+		"INV_Keys": [
+			"GBU-38"
+		]
 	},
 	{
 		"ID": 21,
@@ -168,7 +196,9 @@
 		"Fuze": false,
 		"MinAltField": true,
 		"MinAltButton": "18",
-		"INV_Keys": [ "GBU-39" ]
+		"INV_Keys": [
+			"GBU-39"
+		]
 	},
 	{
 		"ID": 9,
@@ -188,7 +218,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "GBU-54" ]
+		"INV_Keys": [
+			"GBU-54"
+		]
 	},
 	{
 		"ID": 10,
@@ -207,7 +239,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "M-151L" ]
+		"INV_Keys": [
+			"M-151L"
+		]
 	},
 	{
 		"ID": 11,
@@ -226,7 +260,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "M-282L" ]
+		"INV_Keys": [
+			"M-282L"
+		]
 	},
 	{
 		"ID": 12,
@@ -244,7 +280,12 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "AGM-65D", "AGM-65G", "AGM-65H", "AGM-65K" ]
+		"INV_Keys": [
+			"AGM-65D",
+			"AGM-65G",
+			"AGM-65H",
+			"AGM-65K"
+		]
 	},
 	{
 		"ID": 13,
@@ -263,7 +304,9 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": false,
-		"INV_Keys": [ "AGM-65L" ]
+		"INV_Keys": [
+			"AGM-65L"
+		]
 	},
 	{
 		"ID": 14,
@@ -281,13 +324,33 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": true,
+		"TailFuzeWell": true,
+		"NoseFuzeOptions": [
+			"M904",
+			"DSU33",
+			"FMU-113B",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
+		"TailFuzeOptions": [
+			"M905",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
 		"DesTOF": true,
 		"DesTOFButton": "19",
 		"MinAltField": true,
 		"MinAltButton": "18",
 		"MinTOF": false,
 		"DragTOF": false,
-		"INV_Keys": [ "MK-82" ]
+		"INV_Keys": [
+			"MK-82"
+		]
 	},
 	{
 		"ID": 15,
@@ -305,6 +368,24 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": true,
+		"TailFuzeWell": true,
+		"NoseFuzeOptions": [
+			"M904",
+			"DSU33",
+			"FMU-113B",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
+		"TailFuzeOptions": [
+			"M905",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
 		"DesTOF": false,
 		"MinAltField": true,
 		"MinAltButton": "18",
@@ -312,7 +393,9 @@
 		"DragTOF": true,
 		"HDTOFButton": "17",
 		"LDTOFButton": "16",
-		"INV_Keys": [ "MK82APO" ]
+		"INV_Keys": [
+			"MK82APO"
+		]
 	},
 	{
 		"ID": 16,
@@ -330,13 +413,33 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": true,
+		"TailFuzeWell": true,
+		"NoseFuzeOptions": [
+			"M904",
+			"DSU33",
+			"FMU-113B",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
+		"TailFuzeOptions": [
+			"M905",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
 		"DesTOF": true,
 		"DesTOFButton": "19",
 		"MinAltField": true,
 		"MinAltButton": "18",
 		"MinTOF": false,
 		"DragTOF": false,
-		"INV_Keys": [ "MK-84" ]
+		"INV_Keys": [
+			"MK-84"
+		]
 	},
 	{
 		"ID": 17,
@@ -361,7 +464,9 @@
 		"MinTOF": true,
 		"MinTOFButton": "17",
 		"DragTOF": false,
-		"INV_Keys": [ "BDU-33" ]
+		"INV_Keys": [
+			"BDU-33"
+		]
 	},
 	{
 		"ID": 18,
@@ -379,13 +484,33 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": true,
+		"TailFuzeWell": true,
+		"NoseFuzeOptions": [
+			"M904",
+			"DSU33",
+			"FMU-113B",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
+		"TailFuzeOptions": [
+			"M905",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
 		"DesTOF": true,
 		"DesTOFButton": "19",
 		"MinAltField": true,
 		"MinAltButton": "18",
 		"MinTOF": false,
 		"DragTOF": false,
-		"INV_Keys": [ "BDU-50LD" ]
+		"INV_Keys": [
+			"BDU-50LD"
+		]
 	},
 	{
 		"ID": 19,
@@ -403,6 +528,24 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": true,
+		"TailFuzeWell": true,
+		"NoseFuzeOptions": [
+			"M904",
+			"DSU33",
+			"FMU-113B",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
+		"TailFuzeOptions": [
+			"M905",
+			"FMU139LD",
+			"FMU26BB",
+			"FMU72B",
+			"NONE"
+		],
 		"DesTOF": true,
 		"DesTOFButton": "19",
 		"MinAltField": true,
@@ -411,7 +554,9 @@
 		"DragTOF": true,
 		"HDTOFButton": "17",
 		"LDTOFButton": "16",
-		"INV_Keys": [ "BDU-50PO" ]
+		"INV_Keys": [
+			"BDU-50PO"
+		]
 	},
 	{
 		"ID": 20,
@@ -430,12 +575,20 @@
 		"HOF": false,
 		"RPM": false,
 		"Fuze": true,
+		"NoseFuzeWell": false,
+		"TailFuzeWell": true,
+		"TailFuzeOptions": [
+			"FMU139LD",
+			"NONE"
+		],
 		"DesTOF": true,
 		"DesTOFButton": "19",
 		"MinAltField": true,
 		"MinAltButton": "18",
 		"MinTOF": false,
 		"DragTOF": false,
-		"INV_Keys": [ "BDU-50LGB" ]
+		"INV_Keys": [
+			"BDU-50LGB"
+		]
 	}
 ]
