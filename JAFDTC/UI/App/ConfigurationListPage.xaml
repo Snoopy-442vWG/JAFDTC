@@ -282,6 +282,7 @@ https://www.gnu.org/licenses/.
                                        Foreground="{ThemeResource SystemAccentColor}"
                                        FontFamily="Segoe Fluent Icons"
                                        FontSize="20"
+                                       Tag="uiCfgListViewItemIcons"
                                        Text="{x:Bind SystemInfoIconsUI}"/>
                             <TextBlock VerticalAlignment="Center"
                                        HorizontalAlignment="Right"
