@@ -515,7 +515,7 @@
 	{
 		"ID": 19,
 		"Name": "BDU-50HD",
-		"Profile": "BDU-50HD",
+		"Profile": "BDU-50PO",
 		"DescrUI": "BDU-50 High/Low-Drag (Air) Practice Bomb",
 		"Image": "bdu-50po.png",
 		"CCIP": true,

@@ -373,6 +373,14 @@ namespace JAFDTC.UI.A10C
         }
 
         /// <summary>
+        /// display-only remap of a jet default profile name for the dropdown. the jet names the
+        /// BDU-50HD's default profile "BDU-50PO"; everything behind the scenes keeps that name (it must
+        /// match what the jet reports), but the dropdown shows the clearer "BDU-50HD".
+        /// </summary>
+        private static string ProfileDisplayName(string profileName)
+            => (profileName == "BDU-50PO") ? "BDU-50HD" : profileName;
+
+        /// <summary>
         /// rebuild the contents of the profile selection dropdown for the munition, selecting the
         /// current profile.
         /// </summary>
@@ -381,7 +389,7 @@ namespace JAFDTC.UI.A10C
             _isProfileListRebuilding = true;
 
             _profileListNames = DSMSConfig.GetCustomProfileNames(munition);
-            List<string> items = new() { $"{munition.Profile}  (jet default profile)" };
+            List<string> items = new() { $"{ProfileDisplayName(munition.Profile)}  (jet default profile)" };
             items.AddRange(_profileListNames);
             uiComboProfile.ItemsSource = items;
             int index = string.IsNullOrEmpty(_selectedProfileName) ? 0 : (_profileListNames.IndexOf(_selectedProfileName) + 1);

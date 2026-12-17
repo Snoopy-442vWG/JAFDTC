@@ -309,7 +309,7 @@ namespace JAFDTC.Models.A10C.Upload
                     AddAction(lmfd, "LMFD_" + settings.Munition.MinTOFButton);
                 }
 
-                // High-Drag Time of Fall (Mk-82 Air, BDU-50HD)
+                // High-Drag Time of Fall (Mk-82 Air, BDU-50PO)
                 if (settings.Munition.DragTOF && !settings.IsHDTOFDefault)
                 {
                     AddAction(cdu, "CLR");
@@ -317,7 +317,7 @@ namespace JAFDTC.Models.A10C.Upload
                     AddAction(lmfd, "LMFD_" + settings.Munition.HDTOFButton);
                 }
 
-                // Low-Drag Time of Fall (Mk-82 Air, BDU-50HD)
+                // Low-Drag Time of Fall (Mk-82 Air, BDU-50PO)
                 if (settings.Munition.DragTOF && !settings.IsLDTOFDefault)
                 {
                     AddAction(cdu, "CLR");
@@ -440,7 +440,7 @@ namespace JAFDTC.Models.A10C.Upload
         // default profiles that are moved to the end of the profile list
         private static readonly HashSet<string> _tailProfiles = new()
         {
-            "MK-82", "MK82APO", "BDU-33", "BDU-50HD", "BDU-50LD", "BDU-50LGB"
+            "MK-82", "MK82APO", "BDU-33", "BDU-50PO", "BDU-50LD", "BDU-50LGB"
         };
 
         private static readonly Regex _sledNameRegex = new(@"(\d{2})(LD|DB|HA|HD)(\d)\s*$");
@@ -460,7 +460,7 @@ namespace JAFDTC.Models.A10C.Upload
         /// <summary>
         /// Sort the profile list: weapons precision, general purpose, rockets, maverick (or the configured profile
         /// order, if set); within a weapon, TOSS, diving high-altitude to low, steep to shallow, and release quantity
-        /// high to low. The default profiles named MK-82, MK82APO, BDU-33, BDU-50HD, BDU-50LD and BDU-50LGB are always
+        /// high to low. The default profiles named MK-82, MK82APO, BDU-33, BDU-50PO, BDU-50LD and BDU-50LGB are always
         /// moved to the end of the list. Without custom profiles only that move is made (the list is otherwise left
         /// as is). New profiles are on the end of the list when created.
         /// </summary>
