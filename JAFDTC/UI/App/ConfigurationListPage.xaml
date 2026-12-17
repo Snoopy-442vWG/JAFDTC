@@ -244,16 +244,26 @@ https://www.gnu.org/licenses/.
                             HorizontalAlignment="Stretch">
                     <Grid>
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="32"/>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock VerticalAlignment="Center"
+
+                        <!-- row checkbox: mark this configuration for the "Delete Selected" bulk action -->
+                        <CheckBox Grid.Column="0" Margin="0,0,8,0"
+                                  MinWidth="0"
+                                  VerticalAlignment="Center"
+                                  IsChecked="{x:Bind IsCheckedForDelete, Mode=TwoWay}"
+                                  ToolTipService.ToolTip="Check to include in Delete Selected Configuration(s)"/>
+
+                        <TextBlock Grid.Column="1" VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    FontFamily="Segoe Fluent Icons"
                                    FontSize="14"
                                    Text="{x:Bind FavoriteGlyphUI}"/>
-                        <StackPanel Grid.Column="1"
+                        <StackPanel Grid.Column="2"
                                     VerticalAlignment="Center">
                             <TextBlock Margin="0,0,0,1"
                                        FontSize="18"
@@ -266,7 +276,15 @@ https://www.gnu.org/licenses/.
                                        Opacity="0.75"
                                        Text="{x:Bind SystemInfoTextUI}"/>
                         </StackPanel>
-                        <Grid Grid.Column="2">
+                        <!-- per-row delete button -->
+                        <Button Grid.Column="3" Margin="8,0,8,0"
+                                VerticalAlignment="Center"
+                                Click="CmdDeleteRow_Click"
+                                ToolTipService.ToolTip="Delete this configuration">
+                            Delete
+                        </Button>
+
+                        <Grid Grid.Column="4">
                             <!--
                             these TextBlocks will overlay on top of each other, given all SFI glyphs are the same
                             width by design. we will use the Loaded event from the top-most TextBlock to show/hide
@@ -363,6 +381,15 @@ https://www.gnu.org/licenses/.
                        VerticalAlignment="Center">
                 FIXUP
             </TextBlock>
+
+            <Button Grid.Column="8" Margin="12,2,12,2"
+                    x:Name="uiBtnDeleteSelected"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Click="CmdDeleteSelected_Click"
+                    ToolTipService.ToolTip="Delete all configurations whose row checkbox is checked">
+                Delete Selected Configuration(s)
+            </Button>
 
             <TextBlock Grid.Column="9" Margin="0,0,12,0"
                        x:Name="uiStatsValuePilot"

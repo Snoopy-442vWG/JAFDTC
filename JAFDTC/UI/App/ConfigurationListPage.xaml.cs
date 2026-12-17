@@ -604,6 +604,64 @@ namespace JAFDTC.UI.App
         }
 
         /// <summary>
+        /// per-row delete button: confirm and delete the configuration for the row whose button was
+        /// pressed (the button's data context is the row's IConfiguration).
+        /// </summary>
+        private async void CmdDeleteRow_Click(object sender, RoutedEventArgs args)
+        {
+            if ((sender as FrameworkElement)?.DataContext is IConfiguration config)
+            {
+                ContentDialogResult result = await Utilities.Message2BDialog(
+                    Content.XamlRoot,
+                    "Delete Configuration?",
+                    $"Are you sure you want to delete the configuration “{config.Name}”? This action cannot be undone.",
+                    "Delete"
+                );
+                if (result == ContentDialogResult.Primary)
+                {
+                    ConfigList.Delete(config);
+                    RebuildInterfaceState();
+
+                    Settings.LastConfigFilenameSelection = "";
+                }
+            }
+        }
+
+        /// <summary>
+        /// delete selected command: delete every displayed configuration whose row checkbox is checked,
+        /// after a single confirmation. no-op (with a note) if nothing is checked.
+        /// </summary>
+        private async void CmdDeleteSelected_Click(object sender, RoutedEventArgs args)
+        {
+            List<IConfiguration> marked = new();
+            foreach (IConfiguration config in ConfigList.ConfigsFiltered)
+                if (config.IsCheckedForDelete)
+                    marked.Add(config);
+
+            if (marked.Count == 0)
+            {
+                await Utilities.Message1BDialog(Content.XamlRoot, "Delete Selected Configuration(s)",
+                    "No configurations are checked. Check the box next to a configuration to mark it for deletion.");
+                return;
+            }
+
+            ContentDialogResult result = await Utilities.Message2BDialog(
+                Content.XamlRoot,
+                "Delete Selected Configurations?",
+                $"Are you sure you want to delete all selected profiles? This will permanently delete {marked.Count} configuration(s) and cannot be undone.",
+                "Delete"
+            );
+            if (result == ContentDialogResult.Primary)
+            {
+                foreach (IConfiguration config in marked)
+                    ConfigList.Delete(config);
+                RebuildInterfaceState();
+
+                Settings.LastConfigFilenameSelection = "";
+            }
+        }
+
+        /// <summary>
         /// favorite command: toggle favorite status of selected configuration.
         /// </summary>
         private void CmdFavorite_Click(object sender, RoutedEventArgs args)
