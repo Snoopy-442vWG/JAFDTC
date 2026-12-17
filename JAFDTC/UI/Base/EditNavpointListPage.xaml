@@ -46,59 +46,109 @@ https://www.gnu.org/licenses/.
         row 0 : command bar
         ===============================================================================================================
         -->
-        <CommandBar Grid.Row="0" Margin="0,8,0,0"
-                    HorizontalAlignment="Center">
-            <AppBarButton x:Name="uiBarAdd" Icon="Add" Label="Add"
-                          Click="CmdAdd_Click"
-                          ToolTipService.ToolTip="Add new navpoint"/>
-            <AppBarButton x:Name="uiBarEdit" Icon="Edit" Label="Edit"
-                          Click="CmdOpen_Click"
-                          ToolTipService.ToolTip="Edit selected navpoint"/>
-            <AppBarButton x:Name="uiBarCopy" Icon="Copy" Label="Copy"
-                          Click="CmdCopy_Click"
-                          ToolTipService.ToolTip="Copy selected navpoints"/>
-            <AppBarButton x:Name="uiBarPaste" Icon="Paste" Label="Paste"
-                          Click="CmdPaste_Click"
-                          ToolTipService.ToolTip="Paste navpoints from clipboard"/>
-            <AppBarSeparator/>
-            <AppBarButton x:Name="uiBarDelete" Icon="Delete" Label="Delete"
-                          Click="CmdDelete_Click"
-                          ToolTipService.ToolTip="Delete selected navpoints"/>
-            <AppBarSeparator/>
-            <AppBarButton x:Name="uiBarMap" Label="Map"
-                          Click="CmdMap_Click"
-                          ToolTipService.ToolTip="Show map window to edit locations">
-                <AppBarButton.Icon>
-                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE707;"/>
-                </AppBarButton.Icon>
-            </AppBarButton>
-            <AppBarButton x:Name="uiBarImportPOIs" Label="Add From POIs"
-                          Click="CmdImportPOIs_Click"
-                          ToolTipService.ToolTip="Add navpoints from POIs">
-                <AppBarButton.Icon>
-                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE826;"/>
-                </AppBarButton.Icon>
-            </AppBarButton>
-            <AppBarButton x:Name="uiBarExportPOIs" Label="Save to POIs"
-                          Click="CmdExportPOIs_Click"
-                          ToolTipService.ToolTip="Copy navpoints to POIs">
-                <AppBarButton.Icon>
-                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7AC;"/>
-                </AppBarButton.Icon>
-            </AppBarButton>
-            <AppBarButton x:Name="uiBarImport" Icon="Download" Label="Import"
-                          Click="CmdImport_Click"
-                          ToolTipService.ToolTip="Import navpoints from a file"/>
-            <CommandBar.SecondaryCommands>
-                <AppBarButton x:Name="uiBarCapture" Label="Capture"
-                          Click="CmdCapture_Click"
-                          ToolTipService.ToolTip="Capture LAT, LON, ELEV for navpoints from DCS">
-                    <AppBarButton.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7B7;"/>
-                    </AppBarButton.Icon>
-                </AppBarButton>
-            </CommandBar.SecondaryCommands>
-        </CommandBar>
+        <!--
+            custom command toolbar: plain Buttons laid out icon-over-label so the labels are visible
+            at all times (a WinUI CommandBar only shows bottom labels while it is open). the former
+            "Capture" overflow command is promoted onto the bar as its own labeled button.
+        -->
+        <StackPanel x:Name="uiNavptToolbar" Grid.Row="0" Margin="0,8,0,0"
+                    Orientation="Horizontal" HorizontalAlignment="Center">
+            <StackPanel.Resources>
+                <Style x:Key="NavptToolBarButton" TargetType="Button">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="10,4,10,4"/>
+                    <Setter Property="MinWidth" Value="58"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+            </StackPanel.Resources>
+
+            <Button x:Name="uiBarAdd" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdAdd_Click" ToolTipService.ToolTip="Add new navpoint">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Add" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Add" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarEdit" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdOpen_Click" ToolTipService.ToolTip="Edit selected navpoint">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Edit" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Edit" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarCopy" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdCopy_Click" ToolTipService.ToolTip="Copy selected navpoints">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Copy" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Copy" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarPaste" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdPaste_Click" ToolTipService.ToolTip="Paste navpoints from clipboard">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Paste" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Paste" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+            <Button x:Name="uiBarDelete" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdDelete_Click" ToolTipService.ToolTip="Delete selected navpoints">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Delete" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Delete" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+            <Button x:Name="uiBarMap" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdMap_Click" ToolTipService.ToolTip="Show map window to edit locations">
+                <StackPanel HorizontalAlignment="Center">
+                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE707;" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Map" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarImportPOIs" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdImportPOIs_Click" ToolTipService.ToolTip="Add navpoints from POIs">
+                <StackPanel HorizontalAlignment="Center">
+                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE826;" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Add From POIs" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarExportPOIs" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdExportPOIs_Click" ToolTipService.ToolTip="Copy navpoints to POIs">
+                <StackPanel HorizontalAlignment="Center">
+                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7AC;" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Save to POIs" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Button x:Name="uiBarImport" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdImport_Click" ToolTipService.ToolTip="Import navpoints from a file">
+                <StackPanel HorizontalAlignment="Center">
+                    <SymbolIcon Symbol="Download" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Import" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+
+            <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+            <Button x:Name="uiBarCapture" Style="{StaticResource NavptToolBarButton}"
+                    Click="CmdCapture_Click" ToolTipService.ToolTip="Capture LAT, LON, ELEV for navpoints from DCS">
+                <StackPanel HorizontalAlignment="Center">
+                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7B7;" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Capture" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+        </StackPanel>
 
         <!--
         ===============================================================================================================
