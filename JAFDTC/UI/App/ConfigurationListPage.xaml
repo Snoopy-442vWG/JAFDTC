@@ -101,68 +101,142 @@ https://www.gnu.org/licenses/.
                 </ComboBox.Items>
             </ComboBox>
 
-            <CommandBar Margin="12,0,0,0" DefaultLabelPosition="Bottom" IsOpen="False">
-                <AppBarButton x:Name="uiBarBtnAdd" Icon="Add" Label="Add"
-                              Click="CmdAdd_Click"
-                              ToolTipService.ToolTip="Add new configuration"/>
-                <AppBarButton x:Name="uiBarBtnEdit" Icon="Edit" Label="Edit"
-                              Click="CmdOpen_Click"
-                              ToolTipService.ToolTip="Edit selected configuration"/>
-                <AppBarButton x:Name="uiBarBtnCopy" Label="Duplicate"
-                              Click="CmdCopy_Click"
-                              ToolTipService.ToolTip="Duplicate selected configuration">
-                    <AppBarButton.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7C4;"/>
-                    </AppBarButton.Icon>
-                </AppBarButton>
-                <AppBarButton x:Name="uiBarBtnRename" Icon="Rename" Label="Rename"
-                              Click="CmdRename_Click"
-                              ToolTipService.ToolTip="Rename selected configuration"/>
-                <AppBarSeparator/>
-                <AppBarButton x:Name="uiBarBtnDelete" Icon="Delete" Label="Delete"
-                              Click="CmdDelete_Click"
-                              ToolTipService.ToolTip="Delete selected configuration"/>
-                <AppBarSeparator/>
-                <AppBarButton x:Name="uiBarBtnImport" Icon="Download" Label="Import"
-                              Click="CmdImport_Click"
-                              ToolTipService.ToolTip="Import new configuration from file"/>
-                <AppBarButton x:Name="uiBarBtnExport" Icon="Upload" Label="Export"
-                              Click="CmdExport_Click"
-                              ToolTipService.ToolTip="Export selected configuration to JAFDTC file"/>
-                <AppBarSeparator/>
-                <AppBarButton x:Name="uiBarBtnLoadJet" Label="Load to Jet"
-                              Click="CmdLoadJet_Click"
-                              ToolTipService.ToolTip="Upload selected configuration to jet">
-                    <AppBarButton.Icon>
-                        <FontIcon x:Name="uiBarBtnLoadJetIcon" FontFamily="Segoe Fluent Icons" Glyph="&#xE709;"/>
-                    </AppBarButton.Icon>
-                </AppBarButton>
-                <AppBarButton x:Name="uiBarBtnFocusDCS" Label="Focus DCS"
-                              Click="CmdFocusDCS_Click"
-                              ToolTipService.ToolTip="Bring DCS to foreground">
-                    <AppBarButton.Icon>
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xF5ED;"/>
-                    </AppBarButton.Icon>
-                </AppBarButton>
+            <!--
+                custom command toolbar: plain Buttons laid out icon-over-label so the labels are
+                visible at all times (a WinUI CommandBar only shows bottom labels while it is open).
+                the five less-used commands live behind the trailing "More" button's menu flyout.
+            -->
+            <StackPanel x:Name="uiCmdToolbar" Orientation="Horizontal" Margin="12,0,0,0"
+                        VerticalAlignment="Center">
+                <StackPanel.Resources>
+                    <Style x:Key="CfgToolBarButton" TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="10,4,10,4"/>
+                        <Setter Property="MinWidth" Value="58"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                    </Style>
+                </StackPanel.Resources>
 
-                <CommandBar.SecondaryCommands>
-                    <AppBarButton Label="Pilots" Click="CmdPilots_Click">
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE77B;"/>
-                    </AppBarButton>
-                    <AppBarButton Label="Points of Interest" Click="CmdPoI_Click">
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xECAF;"/>
-                    </AppBarButton>
-                    <AppBarButton Label="Threats" Click="CmdThreat_Click">
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE945;"/>
-                    </AppBarButton>
-                    <AppBarSeparator/>
-                    <AppBarButton Label="Settings" Icon="Setting" Click="CmdSettings_Click"/>
-                    <AppBarSeparator/>
-                    <AppBarButton Label="About" Click="CmdAbout_Click">
-                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE946;"/>
-                    </AppBarButton>
-                </CommandBar.SecondaryCommands>
-            </CommandBar>
+                <Button x:Name="uiBarBtnAdd" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdAdd_Click" ToolTipService.ToolTip="Add new configuration">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Add" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Add" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="uiBarBtnEdit" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdOpen_Click" ToolTipService.ToolTip="Edit selected configuration">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Edit" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Edit" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="uiBarBtnCopy" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdCopy_Click" ToolTipService.ToolTip="Duplicate selected configuration">
+                    <StackPanel HorizontalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE7C4;" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Duplicate" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="uiBarBtnRename" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdRename_Click" ToolTipService.ToolTip="Rename selected configuration">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Rename" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Rename" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+                <Button x:Name="uiBarBtnDelete" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdDelete_Click" ToolTipService.ToolTip="Delete selected configuration">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Delete" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Delete" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+                <Button x:Name="uiBarBtnImport" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdImport_Click" ToolTipService.ToolTip="Import new configuration from file">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Download" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Import" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="uiBarBtnExport" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdExport_Click" ToolTipService.ToolTip="Export selected configuration to JAFDTC file">
+                    <StackPanel HorizontalAlignment="Center">
+                        <SymbolIcon Symbol="Upload" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Export" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+                <Button x:Name="uiBarBtnLoadJet" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdLoadJet_Click" ToolTipService.ToolTip="Upload selected configuration to jet">
+                    <StackPanel HorizontalAlignment="Center">
+                        <FontIcon x:Name="uiBarBtnLoadJetIcon" FontFamily="Segoe Fluent Icons" Glyph="&#xE709;" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Load to Jet" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="uiBarBtnFocusDCS" Style="{StaticResource CfgToolBarButton}"
+                        Click="CmdFocusDCS_Click" ToolTipService.ToolTip="Bring DCS to foreground">
+                    <StackPanel HorizontalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xF5ED;" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Focus DCS" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Border Width="1" Margin="4,6,4,6" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+
+                <Button x:Name="uiBarBtnMore" Style="{StaticResource CfgToolBarButton}"
+                        ToolTipService.ToolTip="More commands">
+                    <StackPanel HorizontalAlignment="Center">
+                        <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE712;" HorizontalAlignment="Center"/>
+                        <TextBlock Text="More" FontSize="11" Margin="0,2,0,0" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                    <Button.Flyout>
+                        <MenuFlyout>
+                            <MenuFlyoutItem Text="Pilots" Click="CmdPilots_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE77B;"/>
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Points of Interest" Click="CmdPoI_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xECAF;"/>
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem Text="Threats" Click="CmdThreat_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE945;"/>
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator/>
+                            <MenuFlyoutItem Text="Settings" Click="CmdSettings_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <SymbolIcon Symbol="Setting"/>
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator/>
+                            <MenuFlyoutItem Text="About" Click="CmdAbout_Click">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon FontFamily="Segoe Fluent Icons" Glyph="&#xE946;"/>
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                        </MenuFlyout>
+                    </Button.Flyout>
+                </Button>
+            </StackPanel>
             </StackPanel>
         </Grid>
 
