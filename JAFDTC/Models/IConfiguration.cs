@@ -72,6 +72,12 @@ namespace JAFDTC.Models
         public bool IsFavorite { get; set; }
 
         /// <summary>
+        /// transient (not persisted) ui state: the configuration's row checkbox is checked for the
+        /// "Delete Selected Configuration(s)" bulk action.
+        /// </summary>
+        public bool IsCheckedForDelete { get; set; }
+
+        /// <summary>
         /// provides the name of the configuration. this must be unique within an airframe (name comparisons are
         /// always case-insensitive).
         /// </summary>

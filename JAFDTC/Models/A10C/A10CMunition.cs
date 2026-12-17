@@ -53,6 +53,20 @@ namespace JAFDTC.Models.A10C
         
         public bool Fuze { get; set; }
 
+        // DSMS INV-page nose/tail fuze wells. NoseFuzeWell/TailFuzeWell gate whether the weapon
+        // exposes the well on the INV page (GP bombs have both; LGBs have tail only). The option
+        // lists hold the DCS INV fuze names; when used to drive the jet they must be in the exact
+        // cycle order the INV page steps through. The Button fields are the left-bezel OSB numbers
+        // for the NOSE FZ / NOSE SET / TAIL FZ / TAIL SET fields (filled in for the upload builder).
+        public bool NoseFuzeWell { get; set; }
+        public bool TailFuzeWell { get; set; }
+        public List<string> NoseFuzeOptions { get; set; }
+        public List<string> TailFuzeOptions { get; set; }
+        public string NoseFuzeButton { get; set; }
+        public string NoseSetButton { get; set; }
+        public string TailFuzeButton { get; set; }
+        public string TailSetButton { get; set; }
+
         // dual-mode laser JDAM impact steering (IMP AZ / IMP ANG), GBU-54 only today
         public bool ImpactParams { get; set; }
 

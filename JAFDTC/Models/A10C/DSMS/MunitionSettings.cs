@@ -202,6 +202,83 @@ namespace JAFDTC.Models.A10C.DSMS
             }
         }
 
+        // ---- DSMS INV-page nose/tail fuze wells (imported from DART) ----------------------------
+        //
+        // Fuze wells hold the DCS INV-page fuze *name* (e.g. "M904", "FMU139LD", "NONE"), not an
+        // index, so the value is independent of the per-munition cycle order. "" = leave alone.
+        // The arm/func delays are the NOSE SET / TAIL SET seconds. Func delay is carried for
+        // fidelity with DART but is not (yet) driven on upload (pending confirmation that the INV
+        // page exposes a separate function-delay field).
+
+        private string _noseFuze;                            // DCS INV nose fuze name, "" = unset
+        public string NoseFuze
+        {
+            get => _noseFuze;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _fuzeRegex)) ? null : "Invalid format";
+                SetProperty(ref _noseFuze, value, error);
+            }
+        }
+
+        private string _noseArmDelay;                        // NOSE SET seconds, decimal, "" = unset
+        public string NoseArmDelay
+        {
+            get => _noseArmDelay;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _tofRegex)) ? null : "Invalid format";
+                SetProperty(ref _noseArmDelay, value, error);
+            }
+        }
+
+        private string _noseFuncDelay;                       // nose function delay seconds (reference), "" = unset
+        public string NoseFuncDelay
+        {
+            get => _noseFuncDelay;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _tofRegex)) ? null : "Invalid format";
+                SetProperty(ref _noseFuncDelay, value, error);
+            }
+        }
+
+        private string _tailFuze;                            // DCS INV tail fuze name, "" = unset
+        public string TailFuze
+        {
+            get => _tailFuze;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _fuzeRegex)) ? null : "Invalid format";
+                SetProperty(ref _tailFuze, value, error);
+            }
+        }
+
+        private string _tailArmDelay;                        // TAIL SET seconds, decimal, "" = unset
+        public string TailArmDelay
+        {
+            get => _tailArmDelay;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _tofRegex)) ? null : "Invalid format";
+                SetProperty(ref _tailArmDelay, value, error);
+            }
+        }
+
+        private string _tailFuncDelay;                       // tail function delay seconds (reference), "" = unset
+        public string TailFuncDelay
+        {
+            get => _tailFuncDelay;
+            set
+            {
+                string error = (string.IsNullOrEmpty(value) || IsRegexFieldValid(value, _tofRegex)) ? null : "Invalid format";
+                SetProperty(ref _tailFuncDelay, value, error);
+            }
+        }
+
+        // fuze name: 1-10 chars of letters, digits, dash or slash (e.g. "M904", "FMU139LD", "FMU-113B", "NONE")
+        private static readonly Regex _fuzeRegex = new(@"^[A-Za-z0-9\-/]{1,10}$");
+
         private string _impactAzimuth;                          // integer [0, 359] degrees, "" = unset
         public string ImpactAzimuth
         {
@@ -286,14 +363,18 @@ namespace JAFDTC.Models.A10C.DSMS
         public override bool IsDefault =>
             IsAutoLaseDefault && IsLaseSecondsDefault && IsDeliveryModeDefault && IsEscapeManeuverDefault &&
             IsReleaseModeDefault && IsHOFOptionDefault && IsRPMOptionDefault && IsFuzeOptionDefault &&
+            IsNoseFuzeDefault && IsNoseArmDelayDefault && IsNoseFuncDelayDefault &&
+            IsTailFuzeDefault && IsTailArmDelayDefault && IsTailFuncDelayDefault &&
             IsImpactAzimuthDefault && IsImpactAngleDefault && IsDesTOFDefault && IsMinAltDefault && IsMinTOFDefault && IsHDTOFDefault && IsLDTOFDefault;
 
         /// <summary>
-        /// Does this configuration require changes on the DSMS INV page?
+        /// Does this configuration require changes on the DSMS INV page? Nose/tail fuze + arm delay
+        /// are INV-page settings. Func delay is reference-only (not driven), so it is excluded here.
         /// </summary>
         [JsonIgnore]
         public bool IsInvDefault =>
-            IsHOFOptionDefault && IsRPMOptionDefault;
+            IsHOFOptionDefault && IsRPMOptionDefault &&
+            IsNoseFuzeDefault && IsNoseArmDelayDefault && IsTailFuzeDefault && IsTailArmDelayDefault;
 
         /// <summary>
         /// Does this configuration require changes to the DSMS Profile?
@@ -351,6 +432,18 @@ namespace JAFDTC.Models.A10C.DSMS
         [JsonIgnore]
         public bool IsFuzeOptionDefault => string.IsNullOrEmpty(FuzeOption) || FuzeOption == ExplicitDefaults.FuzeOption;
         [JsonIgnore]
+        public bool IsNoseFuzeDefault => string.IsNullOrEmpty(NoseFuze) || NoseFuze == ExplicitDefaults.NoseFuze;
+        [JsonIgnore]
+        public bool IsNoseArmDelayDefault => string.IsNullOrEmpty(NoseArmDelay) || NoseArmDelay == ExplicitDefaults.NoseArmDelay;
+        [JsonIgnore]
+        public bool IsNoseFuncDelayDefault => string.IsNullOrEmpty(NoseFuncDelay) || NoseFuncDelay == ExplicitDefaults.NoseFuncDelay;
+        [JsonIgnore]
+        public bool IsTailFuzeDefault => string.IsNullOrEmpty(TailFuze) || TailFuze == ExplicitDefaults.TailFuze;
+        [JsonIgnore]
+        public bool IsTailArmDelayDefault => string.IsNullOrEmpty(TailArmDelay) || TailArmDelay == ExplicitDefaults.TailArmDelay;
+        [JsonIgnore]
+        public bool IsTailFuncDelayDefault => string.IsNullOrEmpty(TailFuncDelay) || TailFuncDelay == ExplicitDefaults.TailFuncDelay;
+        [JsonIgnore]
         public bool IsImpactAzimuthDefault => string.IsNullOrEmpty(ImpactAzimuth) || ImpactAzimuth == ExplicitDefaults.ImpactAzimuth;
         [JsonIgnore]
         public bool IsImpactAngleDefault => string.IsNullOrEmpty(ImpactAngle) || ImpactAngle == ExplicitDefaults.ImpactAngle;
@@ -402,6 +495,12 @@ namespace JAFDTC.Models.A10C.DSMS
             settings.HOFOption = "6";        // 1800
             settings.RPMOption = "3";        // 1500
             settings.FuzeOption = "0";       // N/T
+            settings.NoseFuze = "";          // "" = leave the INV nose fuze well alone
+            settings.NoseArmDelay = "";
+            settings.NoseFuncDelay = "";
+            settings.TailFuze = "";          // "" = leave the INV tail fuze well alone
+            settings.TailArmDelay = "";
+            settings.TailFuncDelay = "";
             settings.ImpactAzimuth = "";
             settings.ImpactAngle = "";
             settings.DesTOF = "";

@@ -95,6 +95,26 @@ function JAFDTC_A10C_Fn_QueryLoadout()
     return response;
 end
 
+-- Reads the NOSE FZ / NOSE SET / TAIL FZ / TAIL SET currently shown on the DSMS INV page for the
+-- station that page is displaying. Returns "noseFz|noseSet|tailFz|tailSet" (e.g. "M904|4.0|M905|4.0"),
+-- with "---" for any value that is blank or not present.
+--
+-- TODO (needs the DCS install): the four indication key names below are PLACEHOLDERS. Capture the real
+-- keys by selecting a GP bomb station on the DSMS INV page in the sim and dumping the LMFD indication
+-- table (the same table JAFDTC_A10C_GetLMFD() returns, which is where "STORE_NAME_n" comes from). Look
+-- for the entries that carry the NOSE FZ, NOSE SET, TAIL FZ and TAIL SET text, and replace the keys.
+-- If those values are not in the indication table, they may need to be read as device arguments instead.
+function JAFDTC_A10C_Fn_QueryInvFuze()
+    local lmfd = JAFDTC_A10C_GetLMFD();
+    local noseFz  = lmfd["NOSE_FUZE"]     or "---";   -- TODO: confirm real indication key
+    local noseSet = lmfd["NOSE_FUZE_SET"] or "---";   -- TODO: confirm real indication key
+    local tailFz  = lmfd["TAIL_FUZE"]     or "---";   -- TODO: confirm real indication key
+    local tailSet = lmfd["TAIL_FUZE_SET"] or "---";   -- TODO: confirm real indication key
+    local response = noseFz .. "|" .. noseSet .. "|" .. tailFz .. "|" .. tailSet;
+    JAFDTC_Log("QueryInvFuze: " .. response);
+    return response;
+end
+
 function JAFDTC_A10C_Fn_QueryDSMSProfiles()
     local lmfd = JAFDTC_A10C_GetLMFD();
     local outputTable = { };

@@ -115,6 +115,21 @@ namespace JAFDTC.Models
             }
         }
 
+        private bool _isCheckedForDelete;
+        [JsonIgnore]
+        public bool IsCheckedForDelete
+        {
+            get => _isCheckedForDelete;
+            set
+            {
+                if (_isCheckedForDelete != value)
+                {
+                    _isCheckedForDelete = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         private string _favoriteGlyphUI;
         [JsonIgnore]
         public string FavoriteGlyphUI

@@ -50,6 +50,31 @@ namespace JAFDTC.UI.App
 
         private readonly string _badgeTag = "uiCfgListViewItemBadges";
 
+        // the accent-colored system icons on each row are hard to read on the dark-gray selected row,
+        // so they are flipped to white while the row is selected (the row text does this via theme
+        // brushes, but these icons carry an explicit accent Foreground and must be recolored in code).
+        private readonly string _iconsTag = "uiCfgListViewItemIcons";
+        private static readonly SolidColorBrush _iconBrushSelected = new(Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF));
+        private static SolidColorBrush _iconBrushNormal;
+        private static SolidColorBrush IconBrushNormal
+        {
+            get
+            {
+                if (_iconBrushNormal == null)
+                {
+                    Color c = (Application.Current.Resources.TryGetValue("SystemAccentColor", out object o) && o is Color col)
+                              ? col : Color.FromArgb(0xFF, 0x1A, 0x66, 0xCC);
+                    _iconBrushNormal = new SolidColorBrush(c);
+                }
+                return _iconBrushNormal;
+            }
+        }
+
+        public ConfigurationListView()
+        {
+            SelectionChanged += CfgListView_SelectionChanged;
+        }
+
         // ------------------------------------------------------------------------------------------------------------
         //
         // support
@@ -96,6 +121,31 @@ namespace JAFDTC.UI.App
             ListViewItem listViewItem = (ListViewItem)sender;
             TextBlock txtBlock = Utilities.FindControl<TextBlock>(listViewItem, typeof(TextBlock), _badgeTag) as TextBlock;
             SetupTblockHighlightsToBadge(txtBlock);
+            UpdateItemIconColor(listViewItem);
+        }
+
+        /// <summary>
+        /// set the system-icon color for one item container to match its selection state: white while
+        /// selected (readable on the dark-gray selected row), accent otherwise.
+        /// </summary>
+        private void UpdateItemIconColor(ListViewItem listViewItem)
+        {
+            if (listViewItem == null)
+                return;
+            TextBlock icons = Utilities.FindControl<TextBlock>(listViewItem, typeof(TextBlock), _iconsTag) as TextBlock;
+            if (icons != null)
+                icons.Foreground = listViewItem.IsSelected ? _iconBrushSelected : IconBrushNormal;
+        }
+
+        /// <summary>
+        /// recolor the system icons of the rows that just gained or lost selection.
+        /// </summary>
+        private void CfgListView_SelectionChanged(object sender, SelectionChangedEventArgs args)
+        {
+            foreach (object item in args.RemovedItems)
+                UpdateItemIconColor(ContainerFromItem(item) as ListViewItem);
+            foreach (object item in args.AddedItems)
+                UpdateItemIconColor(ContainerFromItem(item) as ListViewItem);
         }
 
         /// <summary>
@@ -111,6 +161,7 @@ namespace JAFDTC.UI.App
             listViewItem.Loaded += CfgListViewItem_Loaded;
             TextBlock txtBlock = Utilities.FindControl<TextBlock>(listViewItem, typeof(TextBlock), _badgeTag) as TextBlock;
             SetupTblockHighlightsToBadge(txtBlock, (IConfiguration)item);
+            UpdateItemIconColor(listViewItem);
         }
     }
 }
