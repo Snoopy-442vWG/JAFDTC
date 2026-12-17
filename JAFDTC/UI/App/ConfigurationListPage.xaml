@@ -101,7 +101,7 @@ https://www.gnu.org/licenses/.
                 </ComboBox.Items>
             </ComboBox>
 
-            <CommandBar Margin="12,0,0,0">
+            <CommandBar Margin="12,0,0,0" DefaultLabelPosition="Bottom" IsOpen="False">
                 <AppBarButton x:Name="uiBarBtnAdd" Icon="Add" Label="Add"
                               Click="CmdAdd_Click"
                               ToolTipService.ToolTip="Add new configuration"/>
@@ -244,11 +244,11 @@ https://www.gnu.org/licenses/.
                             HorizontalAlignment="Stretch">
                     <Grid>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="32"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>   <!-- checkbox -->
+                            <ColumnDefinition Width="Auto"/>   <!-- delete button -->
+                            <ColumnDefinition Width="32"/>     <!-- favorite glyph -->
+                            <ColumnDefinition Width="*"/>      <!-- name / description -->
+                            <ColumnDefinition Width="Auto"/>   <!-- badges -->
                         </Grid.ColumnDefinitions>
 
                         <!-- row checkbox: mark this configuration for the "Delete Selected" bulk action -->
@@ -258,12 +258,20 @@ https://www.gnu.org/licenses/.
                                   IsChecked="{x:Bind IsCheckedForDelete, Mode=TwoWay}"
                                   ToolTipService.ToolTip="Check to include in Delete Selected Configuration(s)"/>
 
-                        <TextBlock Grid.Column="1" VerticalAlignment="Center"
+                        <!-- per-row delete button (next to the checkbox) -->
+                        <Button Grid.Column="1" Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Click="CmdDeleteRow_Click"
+                                ToolTipService.ToolTip="Delete this configuration">
+                            Delete
+                        </Button>
+
+                        <TextBlock Grid.Column="2" VerticalAlignment="Center"
                                    HorizontalAlignment="Left"
                                    FontFamily="Segoe Fluent Icons"
                                    FontSize="14"
                                    Text="{x:Bind FavoriteGlyphUI}"/>
-                        <StackPanel Grid.Column="2"
+                        <StackPanel Grid.Column="3"
                                     VerticalAlignment="Center">
                             <TextBlock Margin="0,0,0,1"
                                        FontSize="18"
@@ -276,13 +284,6 @@ https://www.gnu.org/licenses/.
                                        Opacity="0.75"
                                        Text="{x:Bind SystemInfoTextUI}"/>
                         </StackPanel>
-                        <!-- per-row delete button -->
-                        <Button Grid.Column="3" Margin="8,0,8,0"
-                                VerticalAlignment="Center"
-                                Click="CmdDeleteRow_Click"
-                                ToolTipService.ToolTip="Delete this configuration">
-                            Delete
-                        </Button>
 
                         <Grid Grid.Column="4">
                             <!--
@@ -327,16 +328,17 @@ https://www.gnu.org/licenses/.
         <Grid Grid.Row="2" Margin="0,4,0,4"
               Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>   <!-- 0  DCS Status: -->
+                <ColumnDefinition Width="Auto"/>   <!-- 1  Lua Installed -->
+                <ColumnDefinition Width="Auto"/>   <!-- 2  Lua icon -->
+                <ColumnDefinition Width="Auto"/>   <!-- 3  Running -->
+                <ColumnDefinition Width="Auto"/>   <!-- 4  Running icon -->
+                <ColumnDefinition Width="Auto"/>   <!-- 5  Pilot in Pit -->
+                <ColumnDefinition Width="Auto"/>   <!-- 6  Pilot icon -->
+                <ColumnDefinition Width="Auto"/>   <!-- 7  Delete Selected button -->
+                <ColumnDefinition Width="Auto"/>   <!-- 8  airframe -->
+                <ColumnDefinition Width="*"/>      <!-- 9  spacer -->
+                <ColumnDefinition Width="Auto"/>   <!-- 10 wing | callsign -->
             </Grid.ColumnDefinitions>
 
             <TextBlock Grid.Column="0" Margin="12,6,0,6"
@@ -375,23 +377,24 @@ https://www.gnu.org/licenses/.
                       x:Name="uiStatsIconExport"
                       VerticalAlignment="Center"
                       FontSize="14" FontFamily="Segoe Fluent Icons"/>
-            <TextBlock Grid.Column="7" Margin="2,6,0,6"
-                       x:Name="uiStatsAirframe"
-                       Foreground="{ThemeResource TextFillColorTertiary}"
-                       VerticalAlignment="Center">
-                FIXUP
-            </TextBlock>
 
-            <Button Grid.Column="8" Margin="12,2,12,2"
+            <Button Grid.Column="7" Margin="16,2,0,2"
                     x:Name="uiBtnDeleteSelected"
-                    HorizontalAlignment="Center"
+                    HorizontalAlignment="Left"
                     VerticalAlignment="Center"
                     Click="CmdDeleteSelected_Click"
                     ToolTipService.ToolTip="Delete all configurations whose row checkbox is checked">
                 Delete Selected Configuration(s)
             </Button>
 
-            <TextBlock Grid.Column="9" Margin="0,0,12,0"
+            <TextBlock Grid.Column="8" Margin="12,6,0,6"
+                       x:Name="uiStatsAirframe"
+                       Foreground="{ThemeResource TextFillColorTertiary}"
+                       VerticalAlignment="Center">
+                FIXUP
+            </TextBlock>
+
+            <TextBlock Grid.Column="10" Margin="0,0,12,0"
                        x:Name="uiStatsValuePilot"
                        Foreground="{ThemeResource TextFillColorTertiary}"
                        VerticalAlignment="Center">
