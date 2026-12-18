@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="screenF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf3a"/><stop offset="1" stop-color="#e59a12"/>
+    </linearGradient>
+  </defs>
+  <!-- document page with folded top-right corner -->
+  <path d="M56,24 H164 L212,72 V220 Q212,230 202,230 H56 Q46,230 46,220 V34 Q46,24 56,24 Z"
+        fill="#eef2f6" stroke="#b7c0cb" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M164,24 L212,72 H176 Q164,72 164,60 Z" fill="#d2d9e2" stroke="#b7c0cb" stroke-width="4" stroke-linejoin="round"/>
+  <!-- new-style DTC cartridge (gray body, amber readout, cyan connector pins) -->
+  <rect x="112" y="84" width="34" height="16" rx="6" fill="#6f7f90" stroke="#38424e" stroke-width="4"/>
+  <rect x="82" y="96" width="94" height="92" rx="12" fill="#8d9cac" stroke="#38424e" stroke-width="5"/>
+  <rect x="96" y="112" width="66" height="36" rx="5" fill="url(#screenF)" stroke="#7a5200" stroke-width="3"/>
+  <rect x="103" y="120" width="52" height="5" rx="2" fill="#7a5200"/>
+  <rect x="103" y="130" width="52" height="5" rx="2" fill="#7a5200"/>
+  <rect x="103" y="140" width="34" height="5" rx="2" fill="#7a5200"/>
+  <g fill="#58e8ff" stroke="#246b7d" stroke-width="2">
+    <rect x="94"  y="158" width="9" height="18" rx="2"/>
+    <rect x="109" y="158" width="9" height="18" rx="2"/>
+    <rect x="124" y="158" width="9" height="18" rx="2"/>
+    <rect x="139" y="158" width="9" height="18" rx="2"/>
+    <rect x="154" y="158" width="9" height="18" rx="2"/>
+  </g>
+  <text x="60" y="70" font-family="DejaVu Sans" font-size="36" font-weight="bold" fill="#38424e">db</text>
+</svg>
