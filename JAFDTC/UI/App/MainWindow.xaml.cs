@@ -498,7 +498,10 @@ namespace JAFDTC.UI.App
             try
             {
                 using HttpClient client = new();
-                githubVersion = await client.GetStringAsync("https://raw.githubusercontent.com/Snoopy-442vWG/JAFDTC/442-vWG-1.5.0/VERSION.txt");
+                // Trim() guards against a stray trailing newline/whitespace in VERSION.txt (e.g. the
+                // final newline GitHub's web editor keeps), which would otherwise be compared and
+                // used verbatim in the release-asset URL and break the download.
+                githubVersion = (await client.GetStringAsync("https://raw.githubusercontent.com/Snoopy-442vWG/JAFDTC/442-vWG-1.5.0/VERSION.txt")).Trim();
             }
             catch (System.Exception ex)
             {
